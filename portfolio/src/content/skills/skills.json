@@ -1,0 +1,169 @@
+{
+  "categories": [
+    {
+      "id": "frontend",
+      "name": "Frontend",
+      "nameEn": "Frontend",
+      "icon": "Layout",
+      "color": "from-blue-500 to-cyan-500",
+      "skills": [
+        { "name": "React", "level": 5, "years": 3, "projects": ["harpia-ecommerce", "fou-events", "siad-landing", "cep-api-search", "patient-registration", "ai-rag-chatbot", "ai-langchain-agents"] },
+        { "name": "Next.js", "level": 5, "years": 3, "projects": ["harpia-ecommerce", "fou-events", "siad-landing", "patient-registration", "ai-rag-chatbot", "ai-langchain-agents", "ai-mcp-integration", "ai-prompt-engineering"] },
+        { "name": "Angular", "level": 4, "years": 2, "projects": ["basis-junior", "basis-intern", "fou-events", "academic-control"] },
+        { "name": "TypeScript", "level": 5, "years": 3, "projects": ["all"] },
+        { "name": "JavaScript", "level": 5, "years": 3, "projects": ["pokemon-listing", "cep-api-search", "crud-animal", "siad-landing"] },
+        { "name": "Tailwind CSS", "level": 5, "years": 2, "projects": ["harpia-ecommerce", "fou-events", "siad-landing", "patient-registration", "portfolio"] },
+        { "name": "HTML5/CSS3", "level": 5, "years": 3, "projects": ["pokemon-listing", "portfolio"] },
+        { "name": "Framer Motion", "level": 4, "years": 1, "projects": ["siad-landing", "portfolio"] },
+        { "name": "React Native", "level": 4, "years": 2, "projects": ["siad", "fou-events", "crud-animal", "academic-control"] },
+        { "name": "Expo", "level": 4, "years": 2, "projects": ["crud-animal", "academic-control"] },
+        { "name": "Mapbox GL JS", "level": 3, "years": 1, "projects": ["fou-events"] },
+        { "name": "Angular Material", "level": 3, "years": 1, "projects": ["academic-control", "basis-junior"] }
+      ]
+    },
+    {
+      "id": "backend",
+      "name": "Backend",
+      "nameEn": "Backend",
+      "icon": "Server",
+      "color": "from-green-500 to-emerald-500",
+      "skills": [
+        { "name": "Java", "level": 5, "years": 3, "projects": ["basis-junior", "basis-intern", "siad", "harpia-ecommerce", "integravisa", "fou-events", "pedido-perfeito", "academic-control"] },
+        { "name": "Spring Boot", "level": 5, "years": 3, "projects": ["basis-junior", "basis-intern", "siad", "harpia-ecommerce", "integravisa", "fou-events", "pedido-perfeito"] },
+        { "name": "Node.js", "level": 4, "years": 3, "projects": ["siad", "escopo", "pedido-perfeito", "cep-api-search", "ai-rag-chatbot", "ai-langchain-agents"] },
+        { "name": "TypeScript (Backend)", "level": 4, "years": 2, "projects": ["escopo", "ai-rag-chatbot", "ai-langchain-agents", "ai-mcp-integration"] },
+        { "name": "Go (Golang)", "level": 3, "years": 1, "projects": ["academic-control"] },
+        { "name": "Python", "level": 4, "years": 2, "projects": ["pedido-perfeito", "ai-rag-chatbot", "ai-langchain-agents", "ai-mcp-integration", "ai-prompt-engineering"] },
+        { "name": "REST APIs", "level": 5, "years": 3, "projects": ["all backend projects"] },
+        { "name": "GraphQL", "level": 3, "years": 1, "projects": [] },
+        { "name": "Microsserviços", "level": 4, "years": 2, "projects": ["basis-junior", "integravisa", "siad"] },
+        { "name": "JWT/OAuth", "level": 4, "years": 2, "projects": ["harpia-ecommerce", "fou-events", "integravisa"] },
+        { "name": "Swagger/OpenAPI", "level": 4, "years": 2, "projects": ["harpia-ecommerce", "integravisa", "siad"] }
+      ]
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile",
+      "nameEn": "Mobile",
+      "icon": "Smartphone",
+      "color": "from-purple-500 to-pink-500",
+      "skills": [
+        { "name": "React Native", "level": 4, "years": 2, "projects": ["siad", "fou-events", "crud-animal", "academic-control"] },
+        { "name": "Expo", "level": 4, "years": 2, "projects": ["crud-animal", "academic-control"] },
+        { "name": "Kotlin", "level": 3, "years": 1, "projects": ["fou-events"] },
+        { "name": "Jetpack Compose", "level": 3, "years": 1, "projects": ["fou-events"] },
+        { "name": "SQLite (Mobile)", "level": 4, "years": 2, "projects": ["siad", "crud-animal"] },
+        { "name": "Offline-First", "level": 4, "years": 2, "projects": ["siad", "crud-animal"] },
+        { "name": "Cloud Firestore", "level": 3, "years": 1, "projects": ["siad"] },
+        { "name": "Firebase", "level": 3, "years": 1, "projects": ["siad"] }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Bancos de Dados",
+      "nameEn": "Databases",
+      "icon": "Database",
+      "color": "from-orange-500 to-red-500",
+      "skills": [
+        { "name": "PostgreSQL", "level": 5, "years": 3, "projects": ["harpia-ecommerce", "fou-events", "academic-control", "escopo", "pedido-perfeito", "integravisa"] },
+        { "name": "MySQL", "level": 4, "years": 2, "projects": ["siad"] },
+        { "name": "Microsoft SQL Server", "level": 4, "years": 2, "projects": ["basis-junior", "basis-intern", "integravisa"] },
+        { "name": "MongoDB", "level": 3, "years": 1, "projects": [] },
+        { "name": "Redis", "level": 3, "years": 1, "projects": [] },
+        { "name": "SQLite", "level": 4, "years": 2, "projects": ["siad", "crud-animal", "academic-control"] },
+        { "name": "Cloud Firestore", "level": 3, "years": 1, "projects": ["siad"] },
+        { "name": "Hibernate/JPA", "level": 4, "years": 2, "projects": ["basis-junior", "harpia-ecommerce", "integravisa"] },
+        { "name": "GORM (Go)", "level": 3, "years": 1, "projects": ["academic-control"] },
+        { "name": "TypeORM", "level": 3, "years": 1, "projects": ["escopo"] },
+        { "name": "Prisma ORM", "level": 3, "years": 1, "projects": [] }
+      ]
+    },
+    {
+      "id": "messaging",
+      "name": "Mensageria",
+      "nameEn": "Messaging",
+      "icon": "MessageSquare",
+      "color": "from-indigo-500 to-blue-500",
+      "skills": [
+        { "name": "RabbitMQ", "level": 4, "years": 1, "projects": ["basis-junior", "basis-intern", "integravisa", "pedido-perfeito"] },
+        { "name": "Apache Kafka", "level": 3, "years": 1, "projects": ["certification"] },
+        { "name": "WebSocket", "level": 3, "years": 1, "projects": ["pedido-perfeito"] }
+      ]
+    },
+    {
+      "id": "devops",
+      "name": "DevOps & Cloud",
+      "nameEn": "DevOps & Cloud",
+      "icon": "Cloud",
+      "color": "from-gray-500 to-slate-500",
+      "skills": [
+        { "name": "Docker", "level": 5, "years": 3, "projects": ["harpia-ecommerce", "fou-events", "siad", "academic-control", "integravisa", "pedido-perfeito", "portfolio"] },
+        { "name": "Docker Compose", "level": 5, "years": 3, "projects": ["harpia-ecommerce", "fou-events", "academic-control", "portfolio"] },
+        { "name": "AWS (S3, EC2)", "level": 3, "years": 1, "projects": ["certification"] },
+        { "name": "CI/CD (GitHub Actions)", "level": 4, "years": 2, "projects": ["harpia-ecommerce", "fou-events", "siad", "portfolio", "ai-prompt-engineering"] },
+        { "name": "Vercel", "level": 5, "years": 3, "projects": ["harpia-ecommerce", "fou-events", "siad-landing", "patient-registration", "cep-api-search", "portfolio"] },
+        { "name": "Kubernetes", "level": 2, "years": 0.5, "projects": ["integravisa (planned)"] },
+        { "name": "Nginx", "level": 3, "years": 1, "projects": ["academic-control"] },
+        { "name": "Linux/Shell", "level": 4, "years": 3, "projects": ["topbrands", "vulpe", "all projects"] }
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "Testes",
+      "nameEn": "Testing",
+      "icon": "CheckCheck",
+      "color": "from-teal-500 to-cyan-500",
+      "skills": [
+        { "name": "JUnit 5", "level": 5, "years": 2, "projects": ["basis-junior", "basis-intern", "harpia-ecommerce", "integravisa", "pedido-perfeito"] },
+        { "name": "Mockito", "level": 5, "years": 2, "projects": ["basis-junior", "basis-intern", "harpia-ecommerce", "integravisa", "pedido-perfeito"] },
+        { "name": "Vitest", "level": 3, "years": 1, "projects": ["harpia-ecommerce", "portfolio"] },
+        { "name": "React Testing Library", "level": 3, "years": 1, "projects": ["harpia-ecommerce", "portfolio"] },
+        { "name": "Testes de Integração", "level": 4, "years": 2, "projects": ["basis-junior", "harpia-ecommerce", "integravisa"] },
+        { "name": "Testes E2E", "level": 2, "years": 0.5, "projects": [] }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "IA Aplicada",
+      "nameEn": "Applied AI",
+      "icon": "Brain",
+      "color": "from-pink-500 to-rose-500",
+      "skills": [
+        { "name": "RAG (Retrieval-Augmented Generation)", "level": 4, "years": 1, "projects": ["ai-rag-chatbot", "ai-langchain-agents", "ai-prompt-engineering"] },
+        { "name": "LangChain", "level": 4, "years": 1, "projects": ["ai-rag-chatbot", "ai-langchain-agents", "ai-prompt-engineering"] },
+        { "name": "LangGraph", "level": 3, "years": 0.5, "projects": ["ai-langchain-agents"] },
+        { "name": "LLMs (GPT-4o, Claude)", "level": 4, "years": 1, "projects": ["ai-rag-chatbot", "ai-langchain-agents", "ai-mcp-integration", "ai-prompt-engineering"] },
+        { "name": "Embeddings & Vector Search", "level": 4, "years": 1, "projects": ["ai-rag-chatbot", "ai-langchain-agents"] },
+        { "name": "MCP (Model Context Protocol)", "level": 3, "years": 0.5, "projects": ["ai-mcp-integration"] },
+        { "name": "Engenharia de Prompts", "level": 4, "years": 1, "projects": ["ai-prompt-engineering", "ai-rag-chatbot", "ai-langchain-agents"] },
+        { "name": "Agentes de IA", "level": 3, "years": 0.5, "projects": ["ai-langchain-agents"] },
+        { "name": "LLMOps / Observabilidade", "level": 3, "years": 0.5, "projects": ["ai-prompt-engineering", "ai-rag-chatbot"] },
+        { "name": "Avaliação de Prompts (PromptFoo)", "level": 3, "years": 0.5, "projects": ["ai-prompt-engineering"] }
+      ]
+    },
+    {
+      "id": "soft",
+      "name": "Habilidades Complementares",
+      "nameEn": "Soft Skills",
+      "icon": "Users",
+      "color": "from-amber-500 to-yellow-500",
+      "skills": [
+        { "name": "Metodologias Ágeis (Scrum/Kanban)", "level": 4, "years": 3, "projects": ["all professional"] },
+        { "name": "Code Review", "level": 4, "years": 2, "projects": ["basis-junior", "escopo", "siad"] },
+        { "name": "Mentoria/Onboarding", "level": 4, "years": 1, "projects": ["basis-junior", "basis-intern", "siad"] },
+        { "name": "Análise de Requisitos", "level": 4, "years": 2, "projects": ["integravisa", "siad", "escopo", "harpia-ecommerce"] },
+        { "name": "Arquitetura de Software", "level": 4, "years": 2, "projects": ["harpia-ecommerce", "integravisa", "fou-events", "pedido-perfeito"] },
+        { "name": "Comunicação Técnica", "level": 4, "years": 3, "projects": ["all"] },
+        { "name": "Inglês Técnico (B1)", "level": 3, "years": 2, "projects": ["ai projects", "documentation"] },
+        { "name": "Resolução de Problemas", "level": 5, "years": 3, "projects": ["all"] }
+      ]
+    }
+  ],
+  "proficiencyScale": {
+    "1": "Iniciante - Conhecimento básico, precisa de orientação",
+    "2": "Júnior - Consegue implementar com supervisão",
+    "3": "Pleno - Implementa de forma autônoma, boas práticas",
+    "4": "Sênior - Domínio profundo, arquitetura, mentoria",
+    "5": "Especialista - Referência técnica, inovação, comunidade"
+  }
+}

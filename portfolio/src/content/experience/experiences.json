@@ -1,0 +1,192 @@
+[
+  {
+    "id": "basis-junior",
+    "company": "Basis Tecnologia da Informação S.A.",
+    "role": "Desenvolvedor de Software Júnior",
+    "roleEn": "Junior Software Developer",
+    "type": "Tempo integral",
+    "location": "Colatina, ES · Remoto",
+    "startDate": "2025-09",
+    "endDate": null,
+    "current": true,
+    "description": "Atuação como Desenvolvedor de Software Júnior na Basis Tecnologia da Informação, trabalhando no backend com Java e Spring Boot e no frontend com Angular e TypeScript, em sistemas voltados ao setor público.",
+    "descriptionEn": "Working as Junior Software Developer at Basis Tecnologia da Informação, developing backend with Java and Spring Boot and frontend with Angular and TypeScript, in systems for the public sector.",
+    "achievements": [
+      "Implementação de novas funcionalidades em sistemas Java/Spring Boot, incluindo modelagem de entidades e relacionamentos com Hibernate/JPA e integrações com Microsoft SQL Server",
+      "Testes automatizados com JUnit e Mockito, incluindo serviço de mensageria com validação de JSON",
+      "Correção de bugs e otimização de performance de endpoints, com foco em qualidade de código e cobertura de testes",
+      "Mensageria assíncrona com RabbitMQ",
+      "Apoio na capacitação de novos membros da equipe em fluxos de negócio e boas práticas de testes"
+    ],
+    "achievementsEn": [
+      "Implemented new features in Java/Spring Boot systems, including entity modeling and relationships with Hibernate/JPA and Microsoft SQL Server integrations",
+      "Automated tests with JUnit and Mockito, including messaging service with JSON validation",
+      "Bug fixes and endpoint performance optimization, focusing on code quality and test coverage",
+      "Asynchronous messaging with RabbitMQ",
+      "Supported onboarding of new team members in business flows and testing best practices"
+    ],
+    "metrics": [
+      { "label": "Otimização de consultas", "value": "Até 5s de redução no tempo de resposta", "context": "Telas de listagem em sistemas Spring Boot/Java" },
+      { "label": "Cobertura de testes", "value": "Aumento significativo", "context": "JUnit e Mockito em serviços críticos" }
+    ],
+    "skills": ["Java", "Spring Boot", "Angular", "TypeScript", "RabbitMQ", "Microsoft SQL Server", "Hibernate/JPA", "JUnit", "Mockito", "Git", "IntelliJ IDEA", "IA Generativa", "Engenharia de Prompts", "Agentes de IA"],
+    "media": []
+  },
+  {
+    "id": "basis-intern",
+    "company": "Basis Tecnologia da Informação S.A.",
+    "role": "Desenvolvedor Full Stack (Estágio)",
+    "roleEn": "Full Stack Software Developer (Internship)",
+    "type": "Estágio",
+    "location": "Colatina, ES · Remoto",
+    "startDate": "2024-10",
+    "endDate": "2025-09",
+    "current": false,
+    "description": "Aprimoramento de aplicações existentes, resolução de bugs, implementação de novas funcionalidades, aprimoramento de testes unitários e capacitação de novos membros da equipe.",
+    "descriptionEn": "Enhanced existing applications, resolved bugs, implemented new features, improved unit tests, and mentored new team members.",
+    "achievements": [
+      "Aprimoramento de Aplicações Existentes: Implementação de melhorias e soluções customizadas em sistemas legados e novos",
+      "Resolução de Bugs: Identificação e correção de erros críticos, mantendo a estabilidade operacional",
+      "Implementação de Novas Funcionalidades: Desenvolvimento de novas funcionalidades em sistemas já existentes",
+      "Aprimoramento de Testes Unitários: Melhoria na cobertura e na qualidade dos testes unitários com JUnit e Mockito",
+      "Capacitação de Novos Membros da Equipe: Apoio e treinamento de novos estagiários"
+    ],
+    "achievementsEn": [
+      "Enhanced existing applications: Implemented improvements and custom solutions in legacy and new systems",
+      "Bug Resolution: Identified and fixed critical errors, maintaining operational stability",
+      "New Feature Implementation: Developed new features in existing systems",
+      "Unit Test Improvement: Improved coverage and quality of unit tests with JUnit and Mockito",
+      "Team Member Training: Supported and trained new interns"
+    ],
+    "metrics": [
+      { "label": "Promoção", "value": "Estágio → Júnior em 11 meses", "context": "Reconhecimento de performance e crescimento técnico" }
+    ],
+    "skills": ["Java", "Spring Boot", "Angular", "TypeScript", "RabbitMQ", "Microsoft SQL Server", "JUnit", "Mockito", "Git"],
+    "media": []
+  },
+  {
+    "id": "siad",
+    "company": "SIAD Sistemas",
+    "role": "Desenvolvedor de Software",
+    "roleEn": "Software Developer Trainee",
+    "type": "Tempo integral",
+    "location": "Colatina, ES · No local",
+    "startDate": "2023-06",
+    "endDate": "2024-10",
+    "current": false,
+    "description": "Liderança de projetos inovadores com foco em Next.js, desenvolvimento de aplicativo React Native offline-first, modelagem de dados com Firebase, criação de landing page institucional, conteinerização com Docker.",
+    "descriptionEn": "Led innovative projects with Next.js, developed offline-first React Native app, data modeling with Firebase, created institutional landing page, containerized with Docker.",
+    "achievements": [
+      "Liderança de projetos inovadores com foco em Next.js, resultando na criação de uma Landing Page que melhorou a visibilidade e engajamento da empresa",
+      "Otimização e desempenho de aplicativos web e mobile, proporcionando maior automação e controle para clientes",
+      "Coordenação de reuniões de equipe e definição de requisitos técnicos com foco na excelência em UX/UI",
+      "Desenvolveu aplicativo React Native + TypeScript de frente de vendas offline-first, com banco de dados local SQLite e sincronização com Cloud Firestore",
+      "Modelagem de dados e integrações com Firebase, incluindo autenticação, armazenamento e regras de segurança",
+      "Criação de landing page institucional em Next.js com foco em performance, SEO e conversão",
+      "Conteinerização de serviços com Docker para padronizar ambientes de desenvolvimento e deploy"
+    ],
+    "achievementsEn": [
+      "Led innovative Next.js projects, creating a Landing Page that improved company visibility and engagement",
+      "Optimized web and mobile app performance, providing greater automation and control for clients",
+      "Coordinated team meetings and defined technical requirements with focus on UX/UI excellence",
+      "Developed offline-first React Native + TypeScript sales app with local SQLite database and Cloud Firestore sync",
+      "Data modeling and Firebase integrations including authentication, storage, and security rules",
+      "Created institutional landing page in Next.js focusing on performance, SEO, and conversion",
+      "Containerized services with Docker to standardize development and deployment environments"
+    ],
+    "metrics": [
+      { "label": "Tempo de deploy", "value": "-40%", "context": "Pipelines Docker/CI-CD" },
+      { "label": "Captação de leads", "value": "+35%", "context": "Landing page Next.js" },
+      { "label": "Erros de integração", "value": "-30%", "context": "Melhorias em APIs e validações" }
+    ],
+    "skills": ["Docker", "SQLite", "MySQL", "TypeScript", "Node.js", "Next.js", "React Native", "Cloud Firestore", "Firebase", "React.js", "JavaScript", "HTML", "CSS", "Git"],
+    "media": [
+      { "type": "image", "url": "/images/projects/siad/landing-page.jpg", "alt": "Landing Page SIAD", "caption": "Landing Page institucional SIAD" },
+      { "type": "image", "url": "/images/projects/siad/mobile-app.jpg", "alt": "App Força de Vendas Offline-First", "caption": "Aplicativo Mobile Força de Vendas Offline-First" }
+    ]
+  },
+  {
+    "id": "escopo",
+    "company": "Escopo Desenvolvimento de Software LTDA",
+    "role": "Desenvolvedor Full Stack",
+    "roleEn": "Full Stack Developer (Freelance)",
+    "type": "Freelance",
+    "location": "Remoto",
+    "startDate": "2024-01",
+    "endDate": "2024-06",
+    "current": false,
+    "description": "Desenvolvimento de soluções para automação de delivery, criação de telas interativas, implementação de práticas ágeis, integrações via API REST e code reviews semanais.",
+    "descriptionEn": "Developed delivery automation solutions, created interactive screens, implemented agile practices, REST API integrations, and weekly code reviews.",
+    "achievements": [
+      "Desenvolvimento de soluções para automação de delivery, elevando a eficiência operacional e a experiência do cliente",
+      "Criação de telas interativas e intuitivas, alinhando práticas de UI/UX para maximizar a satisfação do usuário",
+      "Implementação de práticas ágeis que reduziram o ciclo de entrega dos projetos e facilitaram a colaboração entre equipes",
+      "Integrações via API REST para delivery",
+      "Code reviews semanais focados em robustez e escalabilidade"
+    ],
+    "achievementsEn": [
+      "Developed delivery automation solutions, improving operational efficiency and customer experience",
+      "Created interactive and intuitive screens, aligning UI/UX practices to maximize user satisfaction",
+      "Implemented agile practices that reduced project delivery cycle and facilitated team collaboration",
+      "REST API integrations for delivery systems",
+      "Weekly code reviews focused on robustness and scalability"
+    ],
+    "metrics": [],
+    "skills": ["SASS", "TypeORM", "TypeScript", "Node.js", "PostgreSQL", "API REST", "React.js", "JavaScript", "HTML", "CSS", "Git"],
+    "media": []
+  },
+  {
+    "id": "topbrands",
+    "company": "Top Brands Fashion Group",
+    "role": "Técnico de TI",
+    "roleEn": "IT Technician",
+    "type": "Tempo integral",
+    "location": "Colatina, ES · No local",
+    "startDate": "2021-08",
+    "endDate": "2022-11",
+    "current": false,
+    "description": "Suporte de hardware/infraestrutura para mais de 80 usuários, servidores e rede.",
+    "descriptionEn": "Hardware/infrastructure support for 80+ users, servers, and network.",
+    "achievements": [
+      "Suporte de hardware e infraestrutura para mais de 80 usuários",
+      "Gerenciamento de servidores e rede corporativa",
+      "Manutenção preventiva e corretiva de estações de trabalho"
+    ],
+    "achievementsEn": [
+      "Hardware and infrastructure support for 80+ users",
+      "Corporate server and network management",
+      "Preventive and corrective workstation maintenance"
+    ],
+    "metrics": [
+      { "label": "Usuários suportados", "value": "80+", "context": "Infraestrutura completa" }
+    ],
+    "skills": ["Infraestrutura", "Redes de computadores", "Hardware", "Servidores", "Suporte técnico"],
+    "media": []
+  },
+  {
+    "id": "vulpe",
+    "company": "Vulpe Tecnologia",
+    "role": "Suporte Técnico",
+    "roleEn": "Technical Support",
+    "type": "Meio período",
+    "location": "Colatina, ES · No local",
+    "startDate": "2021-05",
+    "endDate": "2021-08",
+    "current": false,
+    "description": "Suporte técnico e redes de computadores.",
+    "descriptionEn": "Technical support and computer networks.",
+    "achievements": [
+      "Suporte técnico a usuários internos",
+      "Diagnóstico e resolução de problemas de rede",
+      "Configuração e manutenção de estações de trabalho"
+    ],
+    "achievementsEn": [
+      "Technical support for internal users",
+      "Network problem diagnosis and resolution",
+      "Workstation configuration and maintenance"
+    ],
+    "metrics": [],
+    "skills": ["Redes de computadores", "Suporte técnico", "Hardware", "Windows", "Linux"],
+    "media": []
+  }
+]

@@ -1,0 +1,126 @@
+[
+  {
+    "id": "junit-mockito",
+    "name": "Testes com JUnit 5 Mockito e Spring Boot (REST APIs)",
+    "issuer": "Udemy",
+    "date": "2025-06",
+    "url": "",
+    "skills": ["JUnit 5", "Mockito", "Spring Boot", "REST APIs", "Testes Automatizados"],
+    "category": "testing",
+    "featured": true
+  },
+  {
+    "id": "apache-kafka",
+    "name": "Apache Kafka",
+    "issuer": "Udemy",
+    "date": "2025-06",
+    "url": "",
+    "skills": ["Apache Kafka", "Mensageria", "Streaming", "Event-Driven"],
+    "category": "messaging",
+    "featured": true
+  },
+  {
+    "id": "rabbitmq",
+    "name": "RabbitMQ na Prática",
+    "issuer": "Udemy",
+    "date": "2025-06",
+    "url": "",
+    "skills": ["RabbitMQ", "AMQP", "Mensageria", "Filas", "Dead Letter Queue"],
+    "category": "messaging",
+    "featured": true
+  },
+  {
+    "id": "aws-fundation",
+    "name": "DESENVOLVENDO A AWS",
+    "issuer": "Fundação Escola Técnica Liberato Salzano Vieira da Cunha",
+    "date": "2025-03",
+    "url": "",
+    "skills": ["AWS", "Cloud Computing", "EC2", "S3", "RDS", "IAM", "VPC"],
+    "category": "devops",
+    "featured": true
+  },
+  {
+    "id": "microservices-practice",
+    "name": "PALESTRA MICROSERVIÇOS NA PRÁTICA",
+    "issuer": "Faculdade Novo Milênio",
+    "date": "2023-11",
+    "url": "",
+    "skills": ["Microsserviços", "Arquitetura Distribuída", "Spring Cloud", "Docker", "Kubernetes"],
+    "category": "backend",
+    "featured": false
+  },
+  {
+    "id": "flutter-intro",
+    "name": "Minicurso: Introdução ao Flutter (Dart)",
+    "issuer": "IFES",
+    "date": "2023-06",
+    "url": "",
+    "skills": ["Flutter", "Dart", "Mobile Development", "Cross-platform"],
+    "category": "mobile",
+    "featured": false
+  },
+  {
+    "id": "hello-bot",
+    "name": "Hello Bot 2.0",
+    "issuer": "Comunidade Técnica",
+    "date": "2021-12",
+    "url": "",
+    "skills": ["Chatbots", "Automação", "WhatsApp API", "Node.js"],
+    "category": "ai",
+    "featured": false
+  },
+  {
+    "id": "structured-cabling",
+    "name": "Oficina de Redes: Cabeamento Estruturado",
+    "issuer": "IFES",
+    "date": "2019-11",
+    "url": "",
+    "skills": ["Redes de Computadores", "Cabeamento Estruturado", "Infraestrutura", "Padrões TIA/EIA"],
+    "category": "devops",
+    "featured": false
+  },
+  {
+    "id": "kafka-ongoing",
+    "name": "Apache Kafka (Estudo Contínuo)",
+    "issuer": "Udemy / Estudo Próprio",
+    "date": "2025-06",
+    "url": "",
+    "skills": ["Apache Kafka", "Kafka Streams", "ksqlDB", "Schema Registry"],
+    "category": "messaging",
+    "featured": false,
+    "inProgress": true
+  },
+  {
+    "id": "rabbitmq-ongoing",
+    "name": "RabbitMQ Avançado (Estudo Contínuo)",
+    "issuer": "Udemy / Estudo Próprio",
+    "date": "2025-06",
+    "url": "",
+    "skills": ["RabbitMQ", "Clustering", "High Availability", "Quorum Queues", "Streams"],
+    "category": "messaging",
+    "featured": false,
+    "inProgress": true
+  },
+  {
+    "id": "java-ongoing",
+    "name": "Java Avançado (Estudo Contínuo)",
+    "issuer": "Estudo Próprio / Documentação Oficial",
+    "date": "2023-10",
+    "url": "",
+    "skills": ["Java 21", "Virtual Threads", "Pattern Matching", "Records", "Sealed Classes"],
+    "category": "backend",
+    "featured": false,
+    "inProgress": true
+  },
+  {
+    "id": "microservices-aws-ongoing",
+    "name": "Microsserviços e AWS (Estudo Contínuo)",
+    "issuer": "Estudo Próprio / AWS Skill Builder",
+    "date": "2023-04",
+    "url": "",
+    "skills": ["Microsserviços", "Spring Cloud", "AWS ECS/EKS", "Service Mesh", "Observabilidade"],
+    "category": "backend",
+    "featured": false,
+    "inProgress": true
+  }
+]

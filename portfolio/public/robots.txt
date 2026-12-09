@@ -1,0 +1,12 @@
+# Robots.txt for Gabriel Ulick Dalla Bernardina Portfolio
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://gabrielulick.com.br/sitemap.xml
+
+# Disallow private/admin areas
+Disallow: /api/
+Disallow: /cv/
+Disallow: /_next/
+Disallow: /node_modules/

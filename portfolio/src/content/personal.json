@@ -1,0 +1,61 @@
+{
+  "personal": {
+    "name": "Gabriel Ulick Dalla Bernardina",
+    "headline": "Fullstack Developer | Java 21 & Spring Boot 3 (Backend) • React 18, Next.js 15 & Angular 18 (Frontend) • RabbitMQ, PostgreSQL, Docker, K8s",
+    "headlineEn": "Fullstack Developer | Java 21 & Spring Boot 3 (Backend) • React 18, Next.js 15 & Angular 18 (Frontend) • RabbitMQ, PostgreSQL, Docker, K8s",
+    "tagline": "3+ years delivering production-grade fullstack systems. Backend: Java/Spring Boot, Messaging, Cloud-Native. Frontend: React/Next.js/Angular, TypeScript, Performance. Now specializing in Applied AI (RAG, Agents, MCP).",
+    "taglineEn": "3+ years delivering production-grade fullstack systems. Backend: Java/Spring Boot, Messaging, Cloud-Native. Frontend: React/Next.js/Angular, TypeScript, Performance. Now specializing in Applied AI (RAG, Agents, MCP).",
+    "location": "Colatina, ES, Brasil (Remoto)",
+    "email": "gabrieludb@hotmail.com",
+    "phone": "+55 (27) 99265-5609",
+    "github": "https://github.com/GabrielUlick",
+    "linkedin": "https://www.linkedin.com/in/gabriel-ulick-dalla-bernardina/",
+    "website": "https://gabrielulick.com.br",
+    "devlinks": "https://gabrielulick.github.io/devLinks/",
+    "avatar": "/images/profile/avatar.jpg",
+    "banner": "/images/profile/banner.jpg",
+    "bio": "Fullstack Developer at Basis Tecnologia (promoted from intern to Junior in 11 months). I build end-to-end systems: backend with Java 21, Spring Boot 3, Spring Modulith, RabbitMQ, PostgreSQL/SQL Server; frontend with React 18, Next.js 15 (App Router, Server Components), Angular 18, TypeScript. Delivered 14+ projects across public sector, SaaS, e-commerce, and mobile. Capstone: production-ready e-commerce (Next.js + Spring Boot + Stripe) graded 10/10. Now deep-diving into Applied AI: RAG pipelines, LangGraph agents, MCP integrations.",
+    "bioEn": "Fullstack Developer at Basis Tecnologia (promoted from intern to Junior in 11 months). I build end-to-end systems: backend with Java 21, Spring Boot 3, Spring Modulith, RabbitMQ, PostgreSQL/SQL Server; frontend with React 18, Next.js 15 (App Router, Server Components), Angular 18, TypeScript. Delivered 14+ projects across public sector, SaaS, e-commerce, and mobile. Capstone: production-ready e-commerce (Next.js + Spring Boot + Stripe) graded 10/10. Now deep-diving into Applied AI: RAG pipelines, LangGraph agents, MCP integrations.",
+    "currentFocus": "Especialização em IA Aplicada: RAG (Retrieval-Augmented Generation) com embeddings vetoriais, agentes autônomos com LangGraph, MCP (Model Context Protocol) para tooling de LLMs. Stack: LangChain, LlamaIndex, OpenAI GPT-4o, Anthropic Claude, Pinecone, Chroma, pgvector, Vercel AI SDK, LangSmith, RAGAS.",
+    "currentFocusEn": "Specializing in Applied AI: RAG (Retrieval-Augmented Generation) with vector embeddings, autonomous agents with LangGraph, MCP (Model Context Protocol) for LLM tooling. Stack: LangChain, LlamaIndex, OpenAI GPT-4o, Anthropic Claude, Pinecone, Chroma, pgvector, Vercel AI SDK, LangSmith, RAGAS.",
+    "goal": "Evoluir para Mid/Senior Fullstack com profundidade em Java/Spring Boot (arquitetura modular, mensageria, observabilidade) e React/Next.js (Server Components, performance, DX). Liderar squads, definir padrões de qualidade, mentoria técnica.",
+    "goalEn": "Grow into Mid/Senior Fullstack with depth in Java/Spring Boot (modular architecture, messaging, observability) and React/Next.js (Server Components, performance, DX). Lead squads, define quality standards, technical mentorship.",
+    "quickStats": {
+      "yearsExperience": 3,
+      "projectsCount": 14,
+      "skillsCount": 71,
+      "certificationsCount": 8
+    },
+    "languages": [
+      { "name": "Português", "level": "Nativo", "levelEn": "Native" },
+      { "name": "Inglês", "level": "Intermediário (B1)", "levelEn": "Intermediate (B1)", "score": "Duolingo Score 100" },
+      { "name": "Espanhol", "level": "Básico", "levelEn": "Basic" }
+    ]
+  },
+  "education": [
+    {
+      "id": "ifes-si",
+      "degree": "Bacharelado em Sistemas da Informação",
+      "institution": "IFES - Instituto Federal do Espírito Santo",
+      "location": "Colatina, ES",
+      "startDate": "2020-02",
+      "endDate": "2025-07",
+      "grade": "82,63",
+      "activities": ["Desenvolvedor Fullstack na Empresa Júnior Harpia (2022-2024)"],
+      "tcc": {
+        "title": "Harpia E-commerce Platform — Next.js 14 + Spring Boot 3 + PostgreSQL + Stripe",
+        "description": "E-commerce production-ready: catálogo (Server Components/SEO), carrinho/checkout (Stripe Checkout PCI compliant), painel admin (RBAC, relatórios), API documentada (Swagger/OpenAPI), deploy Docker Compose. Arquitetura desacoplada, testes automatizados (JUnit/Mockito + Vitest/RTL).",
+        "grade": "Nota máxima (10/10) — Banca IFES",
+        "date": "2024-12-10"
+      }
+    },
+    {
+      "id": "ifes-tech",
+      "degree": "Ensino Médio Integrado Técnico em Informática",
+      "institution": "IFES - Instituto Federal do Espírito Santo",
+      "location": "Colatina, ES",
+      "startDate": "2015",
+      "endDate": "2017"
+    }
+  ]
+}
