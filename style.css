@@ -30,7 +30,14 @@ body {
   background-position: top center;
   background-size: cover;
   /*background: color image repeat position/size */
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 body * {
@@ -41,8 +48,8 @@ body * {
 #container {
   width: 100%;
   max-width: 588px;
-  margin: 56px auto 0px;
-  padding: 0 24px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 6vh, 3.5rem) 24px 1.5rem;
 }
 
 /* profile */
@@ -66,7 +73,18 @@ body * {
 #switch {
   position: relative;
   width: 64px;
+  min-height: 44px;
   margin: 4px auto;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#switch:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 4px;
+  border-radius: 9999px;
 }
 
 #switch button {
@@ -138,13 +156,14 @@ ul li a {
 
 ul li a:hover {
   background: var(--surface-color-hover);
-  border: 1.5px solid var(--text-color);
+  border: 1px solid var(--text-color);
 }
 
 /* social-links */
 
 #social-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
   padding: 24px 0;
@@ -200,5 +219,39 @@ footer {
   }
   to {
     left: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  #container {
+    padding-inline: 16px;
+  }
+
+  #profile {
+    padding: 16px 8px;
+  }
+
+  #social-links {
+    gap: 4px;
+    padding: 16px 0;
+  }
+
+  #social-links a {
+    padding: 12px;
+  }
+
+  footer {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #switch button {
+    animation: none;
+  }
+
+  .light #switch button {
+    animation: none;
+    left: 50%;
   }
 }

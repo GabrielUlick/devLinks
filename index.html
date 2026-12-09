@@ -28,8 +28,15 @@
         <p>@Gabriel_Ulick</p>
       </div>
 
-      <div id="switch" onclick="toggleMode()">
-        <button></button>
+      <div
+        id="switch"
+        role="switch"
+        tabindex="0"
+        aria-checked="false"
+        aria-label="Alternar modo claro/escuro"
+        onclick="toggleMode()"
+      >
+        <button tabindex="-1" aria-hidden="true"></button>
         <span></span>
       </div>
 

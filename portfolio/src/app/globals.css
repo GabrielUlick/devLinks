@@ -991,7 +991,7 @@ textarea:focus-visible,
   display: inline-flex;
   min-height: 48px;
   align-items: center;
-  justify-content: center
+  justify-content: center;
   gap: 0.65rem;
   padding: 0.75rem 1.15rem;
   border: 1px solid transparent;
@@ -1896,4 +1896,123 @@ kbd {
   font-family: var(--font-mono), monospace;
   font-size: 0.65rem;
   font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ */
+/* Mobile hardening (final overrides — must stay at end of file)      */
+/* ------------------------------------------------------------------ */
+
+/* `clip` prevents horizontal scroll without breaking position: sticky
+   descendants the way overflow-x:hidden on body can. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Hero top padding must clear the fixed header (nav 68/76px) + the
+   recruiter banner rendered inside it (~40px desktop, ~72px wrapped
+   on small phones). The banner collapses on scroll. */
+.hero-section {
+  padding-top: 10.5rem;
+}
+
+@media (max-width: 1023px) {
+  /* Two-column hero (with a 300px-min portrait column and cards offset
+     by -3rem) crops its floating cards between 768-1023px. Stack the
+     hero below desktop instead of only below 768px. */
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .hero-section {
+    padding-top: 11rem;
+  }
+
+  .hero-portrait-wrap {
+    width: min(78%, 390px);
+    justify-self: start;
+    margin-left: 0.55rem;
+  }
+
+  .hero-portrait-wrap::before {
+    right: 0.5rem;
+  }
+
+  .hero-tech-card-backend {
+    top: 3rem;
+    left: 0;
+  }
+
+  .hero-tech-card-frontend {
+    top: 9rem;
+    left: 0;
+  }
+
+  .hero-tech-card-cloud {
+    right: 0;
+    bottom: 11rem;
+  }
+
+  .hero-role-card {
+    right: 0;
+    width: min(210px, 62%);
+    min-width: 0;
+  }
+
+  /* Timeline line/markers only exist at lg; the marker otherwise floats
+     off the card edge. */
+  .experience-timeline-marker {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  /* The copy already contains the portrait further down; the small
+     duplicate preview only wastes vertical space on phones. */
+  .hero-mobile-preview {
+    display: none;
+  }
+
+  /* The scroll cue overlaps the portrait/role card at the end of the
+     stacked hero. */
+  .hero-scroll-cue {
+    display: none;
+  }
+
+  .hero-section {
+    padding-top: 11rem;
+    padding-bottom: 5rem;
+  }
+
+  /* Touch targets >= 44px (WCAG 2.5.8 / Apple HIG). */
+  .hero-socials a {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    padding-top: 11.5rem;
+  }
+
+  .hero-portrait-wrap {
+    width: 84%;
+    margin-left: 0;
+  }
+
+  .hero-role-card {
+    right: 0;
+    width: min(195px, 66%);
+  }
+
+  .hero-tech-card-backend,
+  .hero-tech-card-frontend {
+    left: 0;
+  }
+
+  .hero-tech-card-cloud {
+    right: 0;
+  }
 }

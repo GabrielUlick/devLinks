@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, Download, GitBranch, Link2, Mail, MapPin, Zap } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download, GitBranch, Link2, Mail, MapPin } from "lucide-react";
 import { personal } from "@/content/personal";
 import experiences from "@/content/experience/experiences";
 import { trackCVDownload, trackExternalLinkClick } from "@/components/providers/AnalyticsProvider";
@@ -44,33 +44,6 @@ export function Hero() {
 
   return (
     <section id="hero" className="hero-section" aria-labelledby="hero-heading">
-      {/* Recruiter Banner */}
-      <div className="fixed top-0 left-0 right-0 z-[var(--z-tooltip)] bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] text-[var(--fg-inverse)] px-4 py-2 text-center text-sm font-medium shadow-lg animate-slide-down">
-        <div className="container mx-auto flex items-center justify-center gap-4 flex-wrap">
-          <span className="flex items-center gap-1">
-            <Zap className="h-4 w-4 animate-pulse" aria-hidden="true" />
-            <strong>Disponível para oportunidades</strong> — Início imediato | Remoto (Brasil) | CLT/PJ
-          </span>
-          <a 
-            href="#contact" 
-            className="px-4 py-1.5 bg-[var(--fg-inverse)]/20 hover:bg-[var(--fg-inverse)]/30 rounded-full text-sm font-medium transition-colors"
-            onClick={() => trackAnchor("#contact", "Recruiter Banner - Contact")}
-          >
-            Falar comigo
-            <ArrowUpRight className="h-3 w-3 ml-1" aria-hidden="true" />
-          </a>
-          <a 
-            href="/cv/gabriel-ulick-cv-ats.pdf" 
-            download="Gabriel_Ulick_Dalla_Bernardina_CV.pdf"
-            className="px-4 py-1.5 bg-[var(--fg-inverse)]/20 hover:bg-[var(--fg-inverse)]/30 rounded-full text-sm font-medium transition-colors"
-            onClick={downloadCV}
-          >
-            <Download className="h-3 w-3 mr-1" aria-hidden="true" />
-            CV (ATS)
-          </a>
-        </div>
-      </div>
-
       <div className="hero-grid-paper" aria-hidden="true" />
       <div className="container hero-layout">
         <div className="hero-copy">

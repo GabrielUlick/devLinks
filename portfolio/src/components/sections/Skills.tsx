@@ -190,11 +190,11 @@ export function Skills() {
                       </div>
                     </AccordionTrigger>
                     <AccordionContent className="pt-2 pb-4">
-                      <div className="space-y-3 pl-10 border-l-2 border-[var(--border-subtle)] ml-9">
+                      <div className="ml-3 space-y-3 border-l-2 border-[var(--border-subtle)] pl-3 sm:ml-9 sm:pl-10">
                         {category.skills.map((skill, skillIndex) => (
                           <motion.div
                             key={skill.name}
-                            initial={{ opacity: 0, x: -20 }}
+                            initial={{ opacity: 0, y: 8 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: skillIndex * 0.03, duration: 0.3 }}
                             className={cn(
@@ -205,7 +205,7 @@ export function Skills() {
                             )}
                             onClick={() => handleSkillClick(skill.name)}
                           >
-                            <div className="flex items-center justify-between">
+                            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                               <div className="flex items-center gap-3 flex-1 min-w-0 cursor-pointer">
                                 <div className="flex items-center gap-2">
                                   <div className={cn(

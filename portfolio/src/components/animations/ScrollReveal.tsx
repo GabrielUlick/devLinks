@@ -29,7 +29,16 @@ export function ScrollReveal({
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
       : false
   );
+  const [isMobile, setIsMobile] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -59,17 +68,21 @@ export function ScrollReveal({
   }, [once]);
 
   const getInitialStyle = () => {
-    switch (direction) {
+    // Horizontal reveals push cards off-canvas on narrow viewports (clipped by
+    // the section/body overflow). On mobile, always reveal vertically.
+    const effectiveDirection =
+      isMobile && (direction === "left" || direction === "right") ? "up" : direction;
+    switch (effectiveDirection) {
       case "up":
-        return { opacity: 0, y: distance };
+        return { opacity: 0, x: 0, y: distance };
       case "down":
-        return { opacity: 0, y: -distance };
+        return { opacity: 0, x: 0, y: -distance };
       case "left":
-        return { opacity: 0, x: distance };
+        return { opacity: 0, x: distance, y: 0 };
       case "right":
-        return { opacity: 0, x: -distance };
+        return { opacity: 0, x: -distance, y: 0 };
       default:
-        return { opacity: 0, y: distance };
+        return { opacity: 0, x: 0, y: distance };
     }
   };
 

@@ -86,9 +86,9 @@ export function Contact() {
           <div className={cn("p-3 rounded-xl bg-gradient-to-br", "from-blue-500 to-cyan-500", "text-white flex-shrink-0 group-hover:scale-110 transition-transform")}>
             <Mail className="h-6 w-6" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <h3 className="font-semibold text-[var(--fg-primary)]">E-mail</h3>
-            <p className="text-[var(--fg-secondary)]">{personal.email}</p>
+            <p className="break-all text-[var(--fg-secondary)]">{personal.email}</p>
             <p className="text-xs text-[var(--fg-muted)]">Respondo em até 24h úteis</p>
           </div>
         </>
@@ -107,7 +107,7 @@ export function Contact() {
           <div className={cn("p-3 rounded-xl bg-gradient-to-br", "from-green-500 to-emerald-500", "text-white flex-shrink-0 group-hover:scale-110 transition-transform")}>
             <Phone className="h-6 w-6" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 mb-1">
               <h3 className="font-semibold text-[var(--fg-primary)]">WhatsApp</h3>
               <svg className="h-4 w-4 text-[var(--fg-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -116,7 +116,7 @@ export function Contact() {
                 <line x1="10" y1="14" x2="21" y2="3" />
               </svg>
             </div>
-            <p className="text-[var(--fg-secondary)]">{personal.phone}</p>
+            <p className="break-all text-[var(--fg-secondary)]">{personal.phone}</p>
             <p className="text-xs text-[var(--fg-muted)]">Resposta mais rápida</p>
           </div>
         </>
@@ -133,9 +133,9 @@ export function Contact() {
           <div className={cn("p-3 rounded-xl bg-gradient-to-br", "from-purple-500 to-pink-500", "text-white flex-shrink-0 group-hover:scale-110 transition-transform")}>
             <MapPin className="h-6 w-6" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <h3 className="font-semibold text-[var(--fg-primary)]">Localização</h3>
-            <p className="text-[var(--fg-secondary)]">{personal.location}</p>
+            <p className="break-all text-[var(--fg-secondary)]">{personal.location}</p>
             <p className="text-xs text-[var(--fg-muted)]">Disponível para trabalho remoto</p>
           </div>
         </>
@@ -154,7 +154,7 @@ export function Contact() {
           <div className={cn("p-3 rounded-xl bg-gradient-to-br", "from-gray-500 to-slate-500", "text-white flex-shrink-0 group-hover:scale-110 transition-transform")}>
             <GitBranch className="h-6 w-6" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 mb-1">
               <h3 className="font-semibold text-[var(--fg-primary)]">GitHub</h3>
               <svg className="h-4 w-4 text-[var(--fg-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -163,7 +163,7 @@ export function Contact() {
                 <line x1="10" y1="14" x2="21" y2="3" />
               </svg>
             </div>
-            <p className="text-[var(--fg-secondary)]">github.com/GabrielUlick</p>
+            <p className="break-all text-[var(--fg-secondary)]">github.com/GabrielUlick</p>
             <p className="text-xs text-[var(--fg-muted)]">Código aberto e projetos</p>
           </div>
         </>

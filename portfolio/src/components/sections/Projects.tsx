@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
 import { GitBranch, ExternalLink, Code, ChevronRight, Star } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem, HoverLift } from "@/components/animations/ScrollReveal";
+import { LongDescription } from "@/components/sections/LongDescription";
 import { cn, formatDateRange } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -90,7 +91,7 @@ export function Projects() {
         <ScrollReveal className="mb-10">
           <Tabs value={effectiveCategory} onValueChange={handleCategoryChange} className="w-full">
             {/* Mobile Select */}
-            <div className="md:hidden mb-4">
+            <div className="mb-4 lg:hidden">
               <label htmlFor="project-category-select" className="visually-hidden">
                 Filtrar projetos por categoria
               </label>
@@ -98,7 +99,7 @@ export function Projects() {
                 id="project-category-select"
                 value={effectiveCategory}
                 onChange={(e) => handleCategoryChange(e.target.value)}
-                className="w-full px-4 py-3 bg-[var(--bg-tertiary)] border border-[var(--border-subtle)] rounded-xl text-[var(--fg-primary)] text-sm font-medium appearance-none bg-no-repeat bg-right pr-10"
+                className="w-full appearance-none rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] bg-no-repeat bg-right px-4 py-3 pr-10 text-base font-medium text-[var(--fg-primary)]"
                 style={{
                   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
                   backgroundPosition: 'right 1rem center',
@@ -113,7 +114,7 @@ export function Projects() {
             </div>
 
             {/* Desktop Tabs */}
-            <TabsList className="hidden md:grid md:grid-cols-4 md:grid-cols-8 gap-2 bg-[var(--bg-tertiary)] p-1 rounded-xl border border-[var(--border-subtle)]">
+            <TabsList className="hidden lg:grid lg:grid-cols-8 gap-2 bg-[var(--bg-tertiary)] p-1 rounded-xl border border-[var(--border-subtle)]">
               {categories.map((cat) => (
                 <TabsTrigger
                   key={cat.id}
@@ -165,7 +166,7 @@ export function Projects() {
                                   href={project.links.github}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="p-2 rounded-full bg-[var(--bg-primary)]/80 backdrop-blur-sm text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-primary)] transition-all"
+                                  className="grid min-h-11 min-w-11 place-items-center rounded-full bg-[var(--bg-primary)]/80 backdrop-blur-sm text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-primary)] transition-all"
                                   aria-label={`GitHub: ${project.title}`}
                                   onClick={(e) => {
                                     e.stopPropagation();
@@ -180,7 +181,7 @@ export function Projects() {
                                   href={project.links.demo}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="p-2 rounded-full bg-[var(--bg-primary)]/80 backdrop-blur-sm text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-primary)] transition-all"
+                                  className="grid min-h-11 min-w-11 place-items-center rounded-full bg-[var(--bg-primary)]/80 backdrop-blur-sm text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-primary)] transition-all"
                                   aria-label={`Demo: ${project.title}`}
                                   onClick={(e) => {
                                     e.stopPropagation();
@@ -334,7 +335,7 @@ function ProjectDetailModal({ project, onClose }: { project: typeof projects[0];
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[var(--bg-card)] border border-[var(--border-default)] rounded-2xl"
+        className="relative w-full max-w-4xl max-h-[90dvh] overflow-y-auto bg-[var(--bg-card)] border border-[var(--border-default)] rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative aspect-video overflow-hidden rounded-t-2xl bg-[var(--bg-tertiary)]">
@@ -343,7 +344,7 @@ function ProjectDetailModal({ project, onClose }: { project: typeof projects[0];
 
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 p-2 rounded-full bg-[var(--bg-primary)]/80 backdrop-blur-sm text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-primary)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
+          className="absolute top-4 right-4 z-10 grid min-h-11 min-w-11 place-items-center rounded-full bg-[var(--bg-primary)]/80 backdrop-blur-sm text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-primary)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
           aria-label="Fechar detalhes do projeto"
         >
           <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -372,13 +373,10 @@ function ProjectDetailModal({ project, onClose }: { project: typeof projects[0];
             </div>
           </div>
 
-          <div className="prose prose-invert max-w-none text-[var(--fg-secondary)] mb-6">
-            {project.longDescription.split("\n").map((paragraph, i) => (
-              <p key={i} className="mb-4 leading-relaxed whitespace-pre-line">
-                {paragraph}
-              </p>
-            ))}
-          </div>
+          <LongDescription
+            text={project.longDescription}
+            className="prose prose-invert mb-6 max-w-none text-[var(--fg-secondary)]"
+          />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             {project.metrics.map((metric, i) => (

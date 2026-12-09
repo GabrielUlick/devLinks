@@ -7,6 +7,7 @@ import { cn, formatDateRange } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { categoryColors, categories, localProjectAssets, projects } from "@/content/projects/constants";
 import { trackExternalLinkClick, trackProjectView } from "@/components/providers/AnalyticsProvider";
+import { LongDescription } from "@/components/sections/LongDescription";
 import Link from "next/link";
 
 interface ProjectDetailPageProps {
@@ -48,7 +49,6 @@ function ProjectCover({ project }: { project: typeof projects[0] }) {
       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       unoptimized={image.endsWith(".gif")}
       className="h-full w-full object-cover"
-      loading="lazy"
       priority
     />
   );
@@ -147,13 +147,10 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             </div>
           </div>
 
-          <div className="prose prose-invert max-w-none text-[var(--fg-secondary)] mb-12">
-            {project.longDescription.split("\n").map((paragraph, i) => (
-              <p key={i} className="mb-6 leading-relaxed whitespace-pre-line">
-                {paragraph}
-              </p>
-            ))}
-          </div>
+          <LongDescription
+            text={project.longDescription}
+            className="prose prose-invert mb-12 max-w-none text-[var(--fg-secondary)]"
+          />
 
           {project.metrics.length > 0 && (
             <section className="mb-12" aria-labelledby="metrics-heading">

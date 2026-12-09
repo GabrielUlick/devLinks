@@ -119,7 +119,7 @@ export default function CVPageClient() {
                 role="listitem"
               >
                 {file.recommended && (
-                  <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2" aria-hidden="true">
+                  <div className="absolute top-2 right-2" aria-hidden="true">
                     <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-[var(--accent-primary)] text-[var(--fg-inverse)]">
                       Recomendado
                     </span>

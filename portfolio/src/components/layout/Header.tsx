@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { cn } from "@/lib/utils";
-import { Menu, X, Sun, Moon, Monitor, FileText } from "lucide-react";
+import { Menu, X, Sun, Moon, Monitor, FileText, Zap, ArrowUpRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { trackExternalLinkClick, trackCVDownload } from "@/components/providers/AnalyticsProvider";
@@ -48,6 +48,24 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const closeOnDesktop = (e: MediaQueryListEvent) => {
+      if (e.matches) setMobileMenuOpen(false);
+    };
+    const media = window.matchMedia("(min-width: 768px)");
+    media.addEventListener("change", closeOnDesktop);
+    return () => media.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const closeOnEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [mobileMenuOpen]);
+
   const getThemeIcon = () => {
     if (theme === "system") return <Monitor className="h-5 w-5" />;
     return resolvedTheme === "dark" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />;
@@ -77,6 +95,39 @@ export function Header() {
       )}
       role="banner"
     >
+      <div
+        className={cn(
+          "overflow-hidden bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] text-[var(--fg-inverse)] transition-all duration-300",
+          scrolled ? "max-h-0 opacity-0" : "max-h-32 opacity-100"
+        )}
+      >
+        <div className="container flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 py-2 text-center text-xs font-medium sm:text-sm">
+          <span className="flex items-center gap-1.5">
+            <Zap className="h-4 w-4 shrink-0 animate-pulse" aria-hidden="true" />
+            <strong>Disponível para oportunidades</strong>
+            <span className="hidden md:inline opacity-90">— Início imediato | Remoto (Brasil) | CLT/PJ</span>
+          </span>
+          <span className="flex items-center gap-2">
+            <a
+              href="#contact"
+              className="inline-flex items-center rounded-full bg-[var(--fg-inverse)]/20 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-[var(--fg-inverse)]/30 sm:text-sm"
+              onClick={() => trackExternalLinkClick("#contact", "Recruiter Banner - Contact")}
+            >
+              Falar comigo
+              <ArrowUpRight className="ml-1 h-3 w-3" aria-hidden="true" />
+            </a>
+            <a
+              href="/cv/gabriel-ulick-cv-ats.pdf"
+              download="Gabriel_Ulick_Dalla_Bernardina_CV.pdf"
+              className="inline-flex items-center rounded-full bg-[var(--fg-inverse)]/20 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-[var(--fg-inverse)]/30 sm:text-sm"
+              onClick={(e) => handleCVDownload(e)}
+            >
+              <Download className="mr-1 h-3 w-3" aria-hidden="true" />
+              CV (ATS)
+            </a>
+          </span>
+        </div>
+      </div>
       <nav className="container site-nav" aria-label="Navegação principal">
         <div className="flex h-16 items-center justify-between">
           <Link
@@ -111,7 +162,7 @@ export function Header() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-9 w-9 rounded-full"
+                  className="h-11 w-11 rounded-full"
                   aria-label={`Tema atual: ${getThemeLabel()}. Clique para alterar.`}
                 >
                   {getThemeIcon()}
@@ -141,7 +192,7 @@ export function Header() {
             </Button>
 
             <button
-              className="md:hidden p-2 rounded-lg text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-tertiary)] transition-colors"
+              className="grid min-h-11 min-w-11 place-items-center rounded-lg p-2 text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-tertiary)] hover:text-[var(--fg-primary)] md:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
@@ -155,8 +206,8 @@ export function Header() {
         <div
           id="mobile-menu"
           className={cn(
-            "site-mobile-menu md:hidden overflow-hidden transition-all duration-300 ease-in-out border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]",
-            mobileMenuOpen ? "max-h-96 opacity-100 py-4" : "max-h-0 opacity-0 py-0"
+            "site-mobile-menu md:hidden overflow-x-hidden overflow-y-auto transition-all duration-300 ease-in-out border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]",
+            mobileMenuOpen ? "max-h-[calc(100dvh-9rem)] opacity-100 py-4" : "max-h-0 opacity-0 py-0"
           )}
           role="navigation"
           aria-label="Menu mobile"

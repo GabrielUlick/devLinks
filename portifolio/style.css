@@ -29,6 +29,14 @@ body {
   background-repeat: no-repeat;
   background-position: top center;
   background-size: cover;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 body * {
@@ -75,64 +83,63 @@ header {
   padding-right: 5%;
 }
 
-#description {
+.description {
   text-align: justify;
 }
 
-#tecnology {
+.technology-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 3px;
   padding-top: 10px;
   padding-bottom: 15px;
 }
 
-#technology-img {
+.technology-img {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 80px;
-  width: 90px;
+  height: 40px;
+  width: auto;
+  max-width: 64px;
+  aspect-ratio: 1;
+  object-fit: contain;
 }
 
-#technology-img:hover {
+.technology-img:hover {
   transform: scale(1.05);
   cursor: pointer;
 }
 
-  #projects {
-    width: 500px;
-    height: 300px;
-  }
-  
-  #projects-mobile {
-    width: 380px;
-    height: 700px;
+  .project-media {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
   }
 
+  .project-media-mobile {
+    display: block;
+    width: min(100%, 340px);
+    height: auto;
+    aspect-ratio: 38 / 70;
+    object-fit: cover;
+  }
 
-@media screen and (max-width: 1166px) {
-  #projects {
-    width: 350px;
-    height: 200px;
-  }
-  #projects-mobile {
-    width: 350px;
-    height: 600px;
-  }
-}
 
 @media screen and (max-width: 840px) {
   #container {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
   }
-  #content-left {
-    margin-right: 4%;
-  }
+  #content-left,
   #content-right {
-    margin-left: 4%;
+    width: 100%;
+    margin: 0;
+    padding: 0 16px;
   }
 
   #title {
@@ -140,21 +147,13 @@ header {
     margin-right: 0;
   }
 
-  #projects {
-    width: 300px;
-    height: 200px;
+  .description {
+    text-align: left;
   }
 
-  #projects-mobile {
-    width: 300px;
-    height: 550px;
-  }
-
-  #technology-img {
-    justify-content: center;
-    align-items: center;
-    height: 30px;
-    width: 40px;
+  .technology-img {
+    height: 32px;
+    max-width: 48px;
   }
 }
 
@@ -177,7 +176,6 @@ header {
   font-size: large;
   text-align: center;
   flex: 1;
-  margin-right: 250px;
 }
 
 /* links */
@@ -187,7 +185,8 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  align-items: center;
+  align-items: stretch;
+  width: 100%;
   padding: 24px 0;
 }
 
@@ -197,6 +196,9 @@ ul li {
   justify-content: center;
   align-items: center;
   text-align: center;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 16px 24px;
   background: var(--surface-color);
   border: 1px solid var(--stroke-color);
@@ -211,13 +213,14 @@ ul li {
 
 ul li a {
   text-decoration: none;
+  max-width: 100%;
 }
 
 /* pseudo-selector */
 
 ul li:hover {
   background: var(--surface-color-hover);
-  border: 1.5px solid var(--text-color);
+  border: 1px solid var(--text-color);
 }
 
 /* social-links */
@@ -248,7 +251,6 @@ footer {
   padding: 24px;
   text-align: center;
   font-size: 14px;
-  top: 20;
 }
 
 /* media queries */
@@ -280,5 +282,40 @@ footer {
   }
   to {
     left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  header {
+    padding: 0 8px;
+  }
+
+  #back-button {
+    margin-left: 8px;
+    flex-shrink: 0;
+  }
+
+  #profile {
+    padding: 16px 8px;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  #profile img {
+    width: 32px;
+  }
+
+  #title {
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  #social-links {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  #social-links a {
+    padding: 12px;
   }
 }

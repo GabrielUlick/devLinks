@@ -29,6 +29,14 @@ body {
   background-repeat: no-repeat;
   background-position: top center;
   background-size: cover;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 body * {
@@ -75,15 +83,18 @@ header {
   animation: flipImg 1.8s;
 }
 
-#technology-img {
-  display: flex; 
+.technology-img {
+  display: flex;
   align-items: center;
-  justify-content: center; 
-  height: 100px; 
-  width: 110px; 
+  justify-content: center;
+  width: 100%;
+  max-width: 110px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
 }
 
-#technology-img:hover {
+.technology-img:hover {
     transform: scale(1.05);
     cursor: pointer;
 }
@@ -113,10 +124,8 @@ header {
     text-align: center;
     margin-right: 0; 
   }
-  #technology-img {
-    text-align: center;
-    height: 80px; 
-    width: 80px; 
+  .technology-img {
+    max-width: 80px;
   }
 }
 
@@ -124,15 +133,23 @@ header {
 @media screen and (min-width: 700px) {
   /* Restaurar a largura do container */
   #container {
-    padding: 0 80px;
+    padding: 0 40px;
     justify-content: center;
   }
 
   /* Ajustar o tamanho das imagens de tecnologias para a versão desktop */
-  #technology-img {
-    text-align: center;
-    height: 150px;
-    width: 160px;
+  .technology-img {
+    max-width: 150px;
+  }
+}
+
+@media screen and (min-width: 1121px) {
+  #container {
+    padding: 0 80px;
+  }
+
+  .technology-img {
+    max-width: 160px;
   }
 }
 
@@ -155,7 +172,6 @@ header {
   font-size: large;
   text-align: center;
   flex: 1;
-  margin-right: 250px;
 }
 
 /* links */
@@ -194,7 +210,7 @@ ul li a {
 
 ul li:hover {
   background: var(--surface-color-hover);
-  border: 1.5px solid var(--text-color);
+  border: 1px solid var(--text-color);
 }
 
 /* social-links */
@@ -225,7 +241,6 @@ footer {
   padding: 24px;
   text-align: center;
   font-size: 14px;
-  top: 20;
 }
 
 /* media queries */
@@ -257,5 +272,46 @@ footer {
   }
   to {
     left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  header {
+    padding: 0 8px;
+  }
+
+  #back-button {
+    margin-left: 8px;
+    flex-shrink: 0;
+  }
+
+  #profile {
+    padding: 16px 8px;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  #title {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .technology-img {
+    max-width: 64px;
+  }
+
+  #social-links a {
+    padding: 12px;
+  }
+
+  #social-links {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #content-right {
+    animation: none;
   }
 }
