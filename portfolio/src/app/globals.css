@@ -2068,3 +2068,9 @@ body {
     right: 0;
   }
 }
+
+/* Recruiter banner vertical breathing room (.container padding shorthand
+   overrides Tailwind py-* utilities, so this needs its own rule). */
+.recruiter-banner-inner {
+  padding-block: 0.625rem;
+}

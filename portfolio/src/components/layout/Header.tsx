@@ -101,31 +101,32 @@ export function Header() {
           scrolled ? "max-h-0 opacity-0" : "max-h-32 opacity-100"
         )}
       >
-        <div className="container flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 py-2 text-center text-xs font-medium sm:text-sm">
-          <span className="flex items-center gap-1.5">
+        <div className="container recruiter-banner-inner flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium sm:text-sm">
+          <span className="flex items-center gap-1.5 whitespace-nowrap">
             <Zap className="h-4 w-4 shrink-0 animate-pulse" aria-hidden="true" />
             <strong>Disponível para oportunidades</strong>
-            <span className="hidden md:inline opacity-90">— Início imediato | Remoto (Brasil) | CLT/PJ</span>
+            <span className="hidden opacity-90 md:inline">— Início imediato | Remoto (Brasil) | CLT/PJ</span>
           </span>
-          <span className="flex items-center gap-2">
+          <nav aria-label="Ações rápidas" className="flex items-center gap-4">
             <a
               href="#contact"
-              className="inline-flex items-center rounded-full bg-[var(--fg-inverse)]/20 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-[var(--fg-inverse)]/30 sm:text-sm"
+              className="group inline-flex items-center gap-1 whitespace-nowrap py-1 font-semibold underline decoration-[var(--fg-inverse)]/40 underline-offset-4 transition-colors hover:decoration-[var(--fg-inverse)]"
               onClick={() => trackExternalLinkClick("#contact", "Recruiter Banner - Contact")}
             >
               Falar comigo
-              <ArrowUpRight className="ml-1 h-3 w-3" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
+            <span aria-hidden="true" className="h-3.5 w-px bg-[var(--fg-inverse)]/40" />
             <a
               href="/cv/gabriel-ulick-cv-ats.pdf"
               download="Gabriel_Ulick_Dalla_Bernardina_CV.pdf"
-              className="inline-flex items-center rounded-full bg-[var(--fg-inverse)]/20 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-[var(--fg-inverse)]/30 sm:text-sm"
+              className="inline-flex items-center gap-1 whitespace-nowrap py-1 font-semibold underline decoration-[var(--fg-inverse)]/40 underline-offset-4 transition-colors hover:decoration-[var(--fg-inverse)]"
               onClick={(e) => handleCVDownload(e)}
             >
-              <Download className="mr-1 h-3 w-3" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
               CV (ATS)
             </a>
-          </span>
+          </nav>
         </div>
       </div>
       <nav className="container site-nav" aria-label="Navegação principal">
