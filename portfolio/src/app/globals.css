@@ -4,6 +4,29 @@
   --font-display: var(--font-space-grotesk);
   --font-body: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
+
+  /* Map shadcn/ui semantic colors onto this project's theme tokens.
+     Without these, ui/* components (dropdown-menu, button, input...)
+     generate no color utilities and render transparent/uncolored. */
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--fg-primary);
+  --color-card: var(--bg-card);
+  --color-card-foreground: var(--fg-primary);
+  --color-popover: var(--bg-card);
+  --color-popover-foreground: var(--fg-primary);
+  --color-primary: var(--accent-primary);
+  --color-primary-foreground: var(--fg-inverse);
+  --color-secondary: var(--bg-tertiary);
+  --color-secondary-foreground: var(--fg-primary);
+  --color-muted: var(--bg-tertiary);
+  --color-muted-foreground: var(--fg-muted);
+  --color-accent: var(--bg-tertiary);
+  --color-accent-foreground: var(--fg-primary);
+  --color-destructive: var(--accent-error);
+  --color-destructive-foreground: var(--fg-inverse);
+  --color-border: var(--border-default);
+  --color-input: var(--border-default);
+  --color-ring: var(--border-focus);
 }
 
 :root {

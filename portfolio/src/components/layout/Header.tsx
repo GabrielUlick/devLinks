@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { cn } from "@/lib/utils";
-import { Menu, X, Sun, Moon, Monitor, FileText, Zap, ArrowUpRight, Download } from "lucide-react";
+import { Menu, X, Sun, Moon, Monitor, FileText, Zap, ArrowUpRight, Download, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { trackExternalLinkClick, trackCVDownload } from "@/components/providers/AnalyticsProvider";
@@ -168,16 +168,28 @@ export function Header() {
                   {getThemeIcon()}
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-40">
-                <DropdownMenuItem onClick={() => setTheme("dark")} className={theme === "dark" ? "bg-[var(--accent-primary-dim)]" : ""}>
+              <DropdownMenuContent align="end" className="w-44 p-1.5 shadow-[var(--shadow-lg)]">
+                <DropdownMenuItem
+                  onClick={() => setTheme("dark")}
+                  className={cn("min-h-11 px-3 py-2.5 text-base sm:text-sm", theme === "dark" && "bg-[var(--accent-primary-dim)] font-medium text-[var(--accent-primary)]")}
+                >
                   <Moon className="mr-2 h-4 w-4" /> Escuro
+                  {theme === "dark" && <Check className="ml-auto h-4 w-4" aria-hidden="true" />}
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setTheme("light")} className={theme === "light" ? "bg-[var(--accent-primary-dim)]" : ""}>
+                <DropdownMenuItem
+                  onClick={() => setTheme("light")}
+                  className={cn("min-h-11 px-3 py-2.5 text-base sm:text-sm", theme === "light" && "bg-[var(--accent-primary-dim)] font-medium text-[var(--accent-primary)]")}
+                >
                   <Sun className="mr-2 h-4 w-4" /> Claro
+                  {theme === "light" && <Check className="ml-auto h-4 w-4" aria-hidden="true" />}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => setTheme("system")} className={theme === "system" ? "bg-[var(--accent-primary-dim)]" : ""}>
+                <DropdownMenuItem
+                  onClick={() => setTheme("system")}
+                  className={cn("min-h-11 px-3 py-2.5 text-base sm:text-sm", theme === "system" && "bg-[var(--accent-primary-dim)] font-medium text-[var(--accent-primary)]")}
+                >
                   <Monitor className="mr-2 h-4 w-4" /> Sistema
+                  {theme === "system" && <Check className="ml-auto h-4 w-4" aria-hidden="true" />}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
