@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Brain, Code, Database, Globe, Layers, Server, Smartphone, Zap, CheckCircle, ChevronDown, ChevronUp, Search, Filter } from "lucide-react";
+import { Brain, Code, Database, Globe, Layers, Server, Smartphone, Zap, CheckCircle, ChevronUp, Search, Filter, X } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/animations/ScrollReveal";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -47,17 +47,33 @@ const categoryLabels: Record<string, string> = {
   soft: "Habilidades Complementares",
 };
 
+const normalize = (value: string) =>
+  value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
 export function Skills() {
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedCategories, setExpandedCategories] = useState<string[]>(skillsData.categories.map(c => c.id));
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
 
-  const filteredCategories = skillsData.categories.map((cat) => ({
-    ...cat,
-    skills: cat.skills.filter((skill) =>
-      skill.name.toLowerCase().includes(searchQuery.toLowerCase())
-    ),
-  })).filter((cat) => cat.skills.length > 0);
+  const isSearching = normalize(searchQuery).trim().length > 0;
+
+  const filteredCategories = skillsData.categories.map((cat) => {
+    if (!isSearching) return cat;
+    const query = normalize(searchQuery).trim();
+    const categoryMatches =
+      normalize(cat.id).includes(query) || normalize(categoryLabels[cat.id] ?? "").includes(query);
+    return {
+      ...cat,
+      skills: categoryMatches
+        ? cat.skills
+        : cat.skills.filter((skill) => normalize(skill.name).includes(query)),
+    };
+  }).filter((cat) => cat.skills.length > 0);
+
+  // While searching, matching categories are always expanded so results are visible.
+  const effectiveExpanded = isSearching
+    ? filteredCategories.map((c) => c.id)
+    : expandedCategories;
 
   const getRelatedProjects = (skillName: string) => {
     return projects.filter((p) => 
@@ -70,15 +86,9 @@ export function Skills() {
     setSelectedSkill(selectedSkill === skillName ? null : skillName);
   };
 
-  const toggleCategory = (categoryId: string) => {
-    setExpandedCategories((prev) =>
-      prev.includes(categoryId)
-        ? prev.filter((id) => id !== categoryId)
-        : [...prev, categoryId]
-    );
-  };
-
   const totalSkills = skillsData.categories.reduce((acc, cat) => acc + cat.skills.length, 0);
+  const filteredCount = filteredCategories.reduce((acc, cat) => acc + cat.skills.length, 0);
+  const allExpanded = expandedCategories.length === skillsData.categories.length;
   const avgProficiency = skillsData.categories.reduce((acc, cat) => 
     acc + cat.skills.reduce((s, skill) => s + skill.level, 0), 0
   ) / totalSkills;
@@ -102,30 +112,51 @@ export function Skills() {
         <ScrollReveal className="mb-10">
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--fg-muted)]" aria-hidden="true" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--fg-muted)]" aria-hidden="true" />
               <input
+                id="skills-search"
                 type="search"
                 placeholder="Filtrar habilidades..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="input pl-10 w-full"
+                className={cn("input input-with-icon w-full [&::-webkit-search-cancel-button]:hidden", searchQuery && "input-with-clear")}
                 aria-label="Filtrar habilidades por nome"
+                aria-controls="skills-results"
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Limpar filtro"
+                  className="absolute right-2 top-1/2 grid min-h-9 min-w-9 -translate-y-1/2 place-items-center rounded-full text-[var(--fg-muted)] transition-colors hover:bg-[var(--bg-tertiary)] hover:text-[var(--fg-primary)]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
             </div>
             <Button
               variant="outline"
               size="sm"
               className="gap-2 whitespace-nowrap"
-              onClick={() => setExpandedCategories(
-                expandedCategories.length === skillsData.categories.length
-                  ? []
-                  : skillsData.categories.map(c => c.id)
-              )}
+              onClick={() => {
+                if (isSearching) {
+                  setSearchQuery("");
+                  return;
+                }
+                setExpandedCategories(allExpanded ? [] : skillsData.categories.map(c => c.id));
+              }}
             >
               <Filter className="h-4 w-4" aria-hidden="true" />
-              {expandedCategories.length === skillsData.categories.length ? "Recolher todos" : "Expandir todos"}
+              {isSearching ? "Limpar filtro" : allExpanded ? "Recolher todos" : "Expandir todos"}
             </Button>
           </div>
+          <p className="mt-3 text-center text-sm text-[var(--fg-muted)]" aria-live="polite">
+            {isSearching
+              ? filteredCount > 0
+                ? `${filteredCount} ${filteredCount === 1 ? "habilidade encontrada" : "habilidades encontradas"}`
+                : ""
+              : ""}
+          </p>
         </ScrollReveal>
 
         <ScrollReveal className="mb-12">
@@ -161,15 +192,23 @@ export function Skills() {
           </div>
         </ScrollReveal>
 
+        <div id="skills-results">
+        <Accordion
+          type="multiple"
+          value={effectiveExpanded}
+          onValueChange={(value) => {
+            if (!isSearching) setExpandedCategories(value);
+          }}
+          className="w-full"
+        >
         <StaggerContainer staggerDelay={0.08} className="skills-stack">
           {filteredCategories.map((category, catIndex) => (
             <StaggerItem key={category.id}>
               <ScrollReveal delay={catIndex * 0.05}>
-                <Accordion type="single" collapsible className="w-full">
-                  <AccordionItem value={category.id}>
+                  <AccordionItem value={category.id} className="border-b-0">
                       <AccordionTrigger className={cn(
-                        "flex items-center gap-4 p-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl hover:border-[var(--accent-primary)]/50 transition-all",
-                        expandedCategories.includes(category.id) && "border-[var(--accent-primary)]"
+                        "flex items-center gap-4 p-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl hover:border-[var(--accent-primary)]/50 transition-all hover:no-underline",
+                        effectiveExpanded.includes(category.id) && "border-[var(--accent-primary)]"
                       )}>
                         <div className={cn("p-3 rounded-xl bg-gradient-to-br", categoryColors[category.id], "text-white flex-shrink-0")}>
                           {(() => {
@@ -180,13 +219,6 @@ export function Skills() {
                       <div className="flex-1 text-left">
                         <h3 className="font-semibold text-[var(--fg-primary)]">{categoryLabels[category.id]}</h3>
                         <p className="text-sm text-[var(--fg-muted)]">{category.skills.length} tecnologias</p>
-                      </div>
-                      <div className="flex items-center gap-2 text-[var(--fg-muted)]">
-                        {expandedCategories.includes(category.id) ? (
-                          <ChevronUp className="h-5 w-5" aria-hidden="true" />
-                        ) : (
-                          <ChevronDown className="h-5 w-5" aria-hidden="true" />
-                        )}
                       </div>
                     </AccordionTrigger>
                     <AccordionContent className="pt-2 pb-4">
@@ -204,6 +236,15 @@ export function Skills() {
                                 : "bg-[var(--bg-tertiary)]/50 hover:bg-[var(--bg-tertiary)] border border-transparent"
                             )}
                             onClick={() => handleSkillClick(skill.name)}
+                            role="button"
+                            tabIndex={0}
+                            aria-expanded={selectedSkill === skill.name}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                handleSkillClick(skill.name);
+                              }
+                            }}
                           >
                             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                               <div className="flex items-center gap-3 flex-1 min-w-0 cursor-pointer">
@@ -266,11 +307,24 @@ export function Skills() {
                       </div>
                     </AccordionContent>
                   </AccordionItem>
-                </Accordion>
               </ScrollReveal>
             </StaggerItem>
           ))}
         </StaggerContainer>
+        </Accordion>
+
+        {filteredCategories.length === 0 && (
+          <div className="card p-8 text-center" role="status">
+            <Search className="mx-auto mb-3 h-8 w-8 text-[var(--fg-muted)]" aria-hidden="true" />
+            <p className="mb-4 text-[var(--fg-secondary)]">
+              Nenhuma habilidade encontrada para “{searchQuery}”.
+            </p>
+            <Button variant="outline" size="sm" onClick={() => setSearchQuery("")}>
+              Limpar filtro
+            </Button>
+          </div>
+        )}
+        </div>
 
         <ScrollReveal className="mt-12">
           <div className="card p-6 md:p-8">

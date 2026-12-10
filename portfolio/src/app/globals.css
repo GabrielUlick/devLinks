@@ -27,6 +27,18 @@
   --color-border: var(--border-default);
   --color-input: var(--border-default);
   --color-ring: var(--border-focus);
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
 }
 
 :root {
@@ -519,6 +531,16 @@ body {
 .input:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Adornment variants: must come after .input — same layer/specificity, so
+   padding utilities from Tailwind (layered) lose to the .input shorthand. */
+.input-with-icon {
+  padding-left: 2.75rem;
+}
+
+.input-with-clear {
+  padding-right: 2.75rem;
 }
 
 .label {
