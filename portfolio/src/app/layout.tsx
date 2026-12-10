@@ -117,7 +117,7 @@ const structuredData = {
             "url": "https://gabrielulick.com.br/projects/integravisa",
             "applicationCategory": "Public Sector",
             "operatingSystem": "Web",
-            "description": "Fullstack system for municipal health surveillance. Angular 18, Spring Boot 3, RabbitMQ, SQL Server, Kubernetes.",
+            "description": "System for municipal health surveillance built with Next.js (latest), TypeScript, Tailwind CSS and shadcn/ui.",
           },
         },
         {
@@ -227,7 +227,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F5F2EA" },
-    { media: "(prefers-color-scheme: dark)", color: "#131A16" },
+    { media: "(prefers-color-scheme: dark)", color: "#090D11" },
   ],
   width: "device-width",
   initialScale: 1,

@@ -188,7 +188,7 @@ body {
 }
 
 .glass {
-  background: rgba(17, 24, 39, 0.7);
+  background: rgba(9, 13, 17, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
@@ -544,33 +544,40 @@ body {
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg-primary: #131a16;
-  --bg-secondary: #19221c;
-  --bg-tertiary: #222c25;
-  --bg-card: #1b251e;
-  --bg-card-hover: #232e26;
-  --fg-primary: #f2f0e8;
-  --fg-secondary: #bac4bc;
-  --fg-muted: #8e9b91;
-  --fg-inverse: #111915;
-  --accent-primary: #91a7ff;
-  --accent-primary-dim: rgba(145, 167, 255, 0.14);
-  --accent-secondary: #91a7ff;
-  --accent-warm: #f1966d;
-  --accent-error: #ff8585;
-  --border-subtle: #303b33;
-  --border-default: #46534a;
-  --border-focus: #a5b6ff;
-  --border-hover: #64736a;
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.16);
-  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.22);
-  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.28);
-  --shadow-glow: 0 8px 24px rgba(93, 120, 255, 0.18);
-  --shadow-glow-strong: 0 12px 30px rgba(93, 120, 255, 0.26);
-  --gradient-hero: linear-gradient(135deg, #131a16 0%, #131a16 68%, #1c261f 100%);
-  --gradient-accent: linear-gradient(135deg, #91a7ff, #91a7ff);
-  --gradient-card: linear-gradient(145deg, #1b251e, #19221c);
-  --gradient-border: linear-gradient(135deg, #91a7ff, #f1966d);
+  /* Premium dark: deep blue-charcoal elevation ladder + electric blue / ember coral.
+     Each level steps lightness (and slightly cools) so surfaces separate without
+     washed gray-green muddiness. Text tokens are tuned for >= 5:1 on bg-card-hover. */
+  --bg-primary: #090d11;
+  --bg-secondary: #0e141b;
+  --bg-tertiary: #18222e;
+  --bg-card: #131b24;
+  --bg-card-hover: #1c2836;
+  --fg-primary: #edf3f8;
+  --fg-secondary: #a9bac9;
+  --fg-muted: #869cb2;
+  --fg-inverse: #0a0f1e;
+  --accent-primary: #6e8fff;
+  --accent-primary-dim: rgba(110, 143, 255, 0.14);
+  --accent-secondary: #ff8a5c;
+  --accent-warm: #f5a524;
+  --accent-error: #ff6b6b;
+  --border-subtle: #1f2c3d;
+  --border-default: #2b3d55;
+  --border-focus: #6e8fff;
+  --border-hover: #3e5875;
+  --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 3px rgba(2, 6, 12, 0.55);
+  --shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px rgba(2, 6, 12, 0.48);
+  --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 52px rgba(2, 6, 12, 0.58);
+  --shadow-glow: 0 8px 32px rgba(79, 124, 255, 0.28);
+  --shadow-glow-strong: 0 12px 44px rgba(79, 124, 255, 0.38);
+  --gradient-hero: linear-gradient(135deg, #090d11 0%, #0c1622 48%, #14202f 100%);
+  --gradient-accent: linear-gradient(135deg, #4f7cff 0%, #ff8a5c 100%);
+  --gradient-card: linear-gradient(145deg, #17222e 0%, #10161f 100%);
+  --gradient-border: linear-gradient(135deg, #4f7cff 0%, #ff8a5c 100%);
+}
+
+[data-theme="dark"] body {
+  background-image: radial-gradient(rgba(126, 158, 196, 0.09) 0.65px, transparent 0.65px);
 }
 
 html {
@@ -1013,7 +1020,7 @@ textarea:focus-visible,
 }
 
 [data-theme="dark"] .hero-button-primary {
-  color: #111915;
+  color: var(--fg-inverse);
 }
 
 .hero-button-primary:hover {
