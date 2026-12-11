@@ -216,8 +216,8 @@ export function Skills() {
                             return <Icon className="h-6 w-6" aria-hidden="true" />;
                           })()}
                         </div>
-                      <div className="flex-1 text-left">
-                        <h3 className="font-semibold text-[var(--fg-primary)]">{categoryLabels[category.id]}</h3>
+                      <div className="flex-1 min-w-0 text-left">
+                        <h3 className="font-semibold text-[var(--fg-primary)] truncate">{categoryLabels[category.id]}</h3>
                         <p className="text-sm text-[var(--fg-muted)]">{category.skills.length} tecnologias</p>
                       </div>
                     </AccordionTrigger>
@@ -248,23 +248,23 @@ export function Skills() {
                           >
                             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                               <div className="flex items-center gap-3 flex-1 min-w-0 cursor-pointer overflow-hidden">
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-2 min-w-0">
                                   <div className={cn(
-                                    "w-2 h-2 rounded-full",
+                                    "w-2 h-2 rounded-full shrink-0",
                                     skill.level >= 4 ? "bg-[var(--accent-primary)]" : "bg-[var(--fg-muted)]"
                                   )} aria-hidden="true" />
-                                  <span className="font-medium text-[var(--fg-primary)] truncate">{skill.name}</span>
+                                  <span className="font-medium text-[var(--fg-primary)] truncate min-w-0">{skill.name}</span>
                                   {skill.studying && (
-                                    <Badge variant="secondary" className="text-[10px] whitespace-nowrap">em especialização</Badge>
+                                    <Badge variant="secondary" className="text-[10px] whitespace-nowrap shrink-0">em especialização</Badge>
                                   )}
                                 </div>
-                                <div className="flex items-center gap-1 text-xs text-[var(--fg-muted)]">
+                                <div className="flex items-center gap-1 text-xs text-[var(--fg-muted)] shrink-0 whitespace-nowrap">
                                   <span className="font-mono">{skill.years === 1 ? "1 ano" : `${String(skill.years).replace(".", ",")} anos`}</span>
                                   <span aria-hidden="true">·</span>
                                   <span>{skill.level}/5</span>
                                 </div>
                               </div>
-                              <div className="flex items-center gap-2">
+                              <div className="flex items-center gap-2 shrink-0">
                                 <div className="hidden sm:block w-32 h-2 bg-[var(--bg-primary)] rounded-full overflow-hidden">
                                   <motion.div
                                     initial={{ width: 0 }}
