@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import skillsData from "@/content/skills/skills";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { pick } from "@/lib/i18n";
 import projects from "@/content/projects/projects";
 
 const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -35,22 +37,11 @@ const categoryColors: Record<string, string> = {
   soft: "from-amber-500 to-yellow-500",
 };
 
-const categoryLabels: Record<string, string> = {
-  frontend: "Frontend",
-  backend: "Backend",
-  mobile: "Mobile",
-  databases: "Bancos de Dados",
-  messaging: "Mensageria",
-  devops: "DevOps & Cloud",
-  testing: "Testes",
-  ai: "IA Aplicada",
-  soft: "Habilidades Complementares",
-};
-
 const normalize = (value: string) =>
   value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 export function Skills() {
+  const { language, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedCategories, setExpandedCategories] = useState<string[]>(skillsData.categories.map(c => c.id));
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
@@ -61,12 +52,16 @@ export function Skills() {
     if (!isSearching) return cat;
     const query = normalize(searchQuery).trim();
     const categoryMatches =
-      normalize(cat.id).includes(query) || normalize(categoryLabels[cat.id] ?? "").includes(query);
+      normalize(cat.id).includes(query) ||
+      normalize(cat.name).includes(query) ||
+      normalize(cat.nameEn).includes(query);
     return {
       ...cat,
       skills: categoryMatches
         ? cat.skills
-        : cat.skills.filter((skill) => normalize(skill.name).includes(query)),
+        : cat.skills.filter(
+            (skill) => normalize(skill.name).includes(query) || normalize(skill.nameEn).includes(query)
+          ),
     };
   }).filter((cat) => cat.skills.length > 0);
 
@@ -99,13 +94,13 @@ export function Skills() {
         <ScrollReveal className="text-center mb-12">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent-primary-dim)] text-[var(--accent-primary)] text-sm font-medium border border-[var(--accent-primary)]/30 mb-4">
             <Code className="h-4 w-4" aria-hidden="true" />
-            Habilidades Técnicas
+            {t.skills.badge}
           </span>
           <h2 id="skills-heading" className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--fg-primary)] mb-4">
-            <span className="text-[var(--accent-primary)]">Tecnologias</span> com que trabalho e estudo
+            <span className="text-[var(--accent-primary)]">{t.skills.headingAccent}</span> {t.skills.headingRest}
           </h2>
           <p className="text-lg md:text-xl text-[var(--fg-secondary)] max-w-3xl mx-auto">
-            Proficiência em escala 1–5, com anos de experiência e projetos relacionados. Os itens de IA estão em especialização em andamento.
+            {t.skills.subtitle}
           </p>
         </ScrollReveal>
 
@@ -116,18 +111,18 @@ export function Skills() {
               <input
                 id="skills-search"
                 type="search"
-                placeholder="Filtrar habilidades..."
+                placeholder={t.skills.searchPlaceholder}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className={cn("input input-with-icon w-full [&::-webkit-search-cancel-button]:hidden", searchQuery && "input-with-clear")}
-                aria-label="Filtrar habilidades por nome"
+                aria-label={t.skills.searchAria}
                 aria-controls="skills-results"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  aria-label="Limpar filtro"
+                  aria-label={t.skills.clearFilter}
                   className="absolute right-2 top-1/2 grid min-h-9 min-w-9 -translate-y-1/2 place-items-center rounded-full text-[var(--fg-muted)] transition-colors hover:bg-[var(--bg-tertiary)] hover:text-[var(--fg-primary)]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -147,15 +142,11 @@ export function Skills() {
               }}
             >
               <Filter className="h-4 w-4" aria-hidden="true" />
-              {isSearching ? "Limpar filtro" : allExpanded ? "Recolher todos" : "Expandir todos"}
+              {isSearching ? t.skills.clearFilter : allExpanded ? t.skills.collapseAll : t.skills.expandAll}
             </Button>
           </div>
           <p className="mt-3 text-center text-sm text-[var(--fg-muted)]" aria-live="polite">
-            {isSearching
-              ? filteredCount > 0
-                ? `${filteredCount} ${filteredCount === 1 ? "habilidade encontrada" : "habilidades encontradas"}`
-                : ""
-              : ""}
+            {isSearching && filteredCount > 0 ? t.skills.resultsCount(filteredCount) : ""}
           </p>
         </ScrollReveal>
 
@@ -165,29 +156,29 @@ export function Skills() {
               <div className="font-display text-4xl md:text-5xl font-bold bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] bg-clip-text text-transparent mb-1">
                 {totalSkills}
               </div>
-              <div className="text-[var(--fg-secondary)] font-medium">Tecnologias</div>
-              <div className="text-xs text-[var(--fg-muted)] mt-1">Trabalho e estudo</div>
+              <div className="text-[var(--fg-secondary)] font-medium">{t.skills.statTechnologies}</div>
+              <div className="text-xs text-[var(--fg-muted)] mt-1">{t.skills.statTechnologiesSub}</div>
             </div>
             <div className="card p-6 text-center group">
               <div className="font-display text-4xl md:text-5xl font-bold bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] bg-clip-text text-transparent mb-1">
                 {avgProficiency.toFixed(1)}
               </div>
-              <div className="text-[var(--fg-secondary)] font-medium">Proficiência Média</div>
-              <div className="text-xs text-[var(--fg-muted)] mt-1">Escala 1–5</div>
+              <div className="text-[var(--fg-secondary)] font-medium">{t.skills.statAvgProficiency}</div>
+              <div className="text-xs text-[var(--fg-muted)] mt-1">{t.skills.statAvgProficiencySub}</div>
             </div>
             <div className="card p-6 text-center group">
               <div className="font-display text-4xl md:text-5xl font-bold bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] bg-clip-text text-transparent mb-1">
                 {skillsData.categories.length}
               </div>
-              <div className="text-[var(--fg-secondary)] font-medium">Categorias</div>
-              <div className="text-xs text-[var(--fg-muted)] mt-1">Áreas de especialização</div>
+              <div className="text-[var(--fg-secondary)] font-medium">{t.skills.statCategories}</div>
+              <div className="text-xs text-[var(--fg-muted)] mt-1">{t.skills.statCategoriesSub}</div>
             </div>
             <div className="card p-6 text-center group">
               <div className="font-display text-4xl md:text-5xl font-bold bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] bg-clip-text text-transparent mb-1">
                 {projects.length}
               </div>
-              <div className="text-[var(--fg-secondary)] font-medium">Projetos Relacionados</div>
-              <div className="text-xs text-[var(--fg-muted)] mt-1">Cross-referenciados</div>
+              <div className="text-[var(--fg-secondary)] font-medium">{t.skills.statRelatedProjects}</div>
+              <div className="text-xs text-[var(--fg-muted)] mt-1">{t.skills.statRelatedProjectsSub}</div>
             </div>
           </div>
         </ScrollReveal>
@@ -217,8 +208,8 @@ export function Skills() {
                           })()}
                         </div>
                       <div className="flex-1 min-w-0 text-left">
-                        <h3 className="font-semibold text-[var(--fg-primary)] truncate">{categoryLabels[category.id]}</h3>
-                        <p className="text-sm text-[var(--fg-muted)]">{category.skills.length} tecnologias</p>
+                        <h3 className="font-semibold text-[var(--fg-primary)] truncate">{pick(language, category.name, category.nameEn)}</h3>
+                        <p className="text-sm text-[var(--fg-muted)]">{t.skills.technologiesCount(category.skills.length)}</p>
                       </div>
                     </AccordionTrigger>
                     <AccordionContent className="pt-2 pb-4">
@@ -253,13 +244,13 @@ export function Skills() {
                                     "w-2 h-2 rounded-full shrink-0",
                                     skill.level >= 4 ? "bg-[var(--accent-primary)]" : "bg-[var(--fg-muted)]"
                                   )} aria-hidden="true" />
-                                  <span className="font-medium text-[var(--fg-primary)] truncate min-w-0">{skill.name}</span>
+                                  <span className="font-medium text-[var(--fg-primary)] truncate min-w-0">{pick(language, skill.name, skill.nameEn)}</span>
                                   {skill.studying && (
-                                    <Badge variant="secondary" className="text-[10px] whitespace-nowrap shrink-0">em especialização</Badge>
+                                    <Badge variant="secondary" className="text-[10px] whitespace-nowrap shrink-0">{t.skills.studyingBadge}</Badge>
                                   )}
                                 </div>
                                 <div className="flex items-center gap-1 text-xs text-[var(--fg-muted)] shrink-0 whitespace-nowrap">
-                                  <span className="font-mono">{skill.years === 1 ? "1 ano" : `${String(skill.years).replace(".", ",")} anos`}</span>
+                                  <span className="font-mono">{t.skills.years(skill.years)}</span>
                                   <span aria-hidden="true">·</span>
                                   <span>{skill.level}/5</span>
                                 </div>
@@ -293,12 +284,12 @@ export function Skills() {
                                   <div className="flex flex-wrap gap-2">
                                     {getRelatedProjects(skill.name).slice(0, 5).map((proj) => (
                                       <Badge key={proj.id} variant="outline" className="text-xs cursor-pointer hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]">
-                                        {proj.title}
+                                        {pick(language, proj.title, proj.titleEn)}
                                       </Badge>
                                     ))}
                                     {getRelatedProjects(skill.name).length > 5 && (
                                       <Badge variant="secondary" className="text-xs">
-                                        +{getRelatedProjects(skill.name).length - 5} mais
+                                        {t.skills.more(getRelatedProjects(skill.name).length - 5)}
                                       </Badge>
                                     )}
                                   </div>
@@ -320,10 +311,10 @@ export function Skills() {
           <div className="card p-8 text-center" role="status">
             <Search className="mx-auto mb-3 h-8 w-8 text-[var(--fg-muted)]" aria-hidden="true" />
             <p className="mb-4 text-[var(--fg-secondary)]">
-              Nenhuma habilidade encontrada para “{searchQuery}”.
+              {t.skills.noneFound(searchQuery)}
             </p>
             <Button variant="outline" size="sm" onClick={() => setSearchQuery("")}>
-              Limpar filtro
+              {t.skills.clearFilter}
             </Button>
           </div>
         )}
@@ -333,16 +324,16 @@ export function Skills() {
           <div className="card p-6 md:p-8">
             <h3 className="font-display text-2xl font-semibold text-[var(--fg-primary)] mb-4 flex items-center gap-2">
               <Brain className="h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-              Escala de Proficiência
+              {t.skills.scaleTitle}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-              {Object.entries(skillsData.proficiencyScale).map(([level, desc]) => (
+              {Object.entries(language === "en" ? skillsData.proficiencyScaleEn : skillsData.proficiencyScale).map(([level, desc]) => (
                 <div key={level} className="p-4 bg-[var(--bg-tertiary)] rounded-xl border border-[var(--border-subtle)] text-center group">
                   <div className="font-display text-3xl font-bold bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] bg-clip-text text-transparent mb-2">
                     {level}/5
                   </div>
                   <div className="text-sm font-medium text-[var(--fg-primary)] mb-1">
-                    {["Iniciante", "Júnior", "Pleno", "Sênior", "Especialista"][parseInt(level) - 1]}
+                    {t.skills.levelNames[parseInt(level) - 1]}
                   </div>
                   <div className="text-xs text-[var(--fg-secondary)]">{desc}</div>
                 </div>
