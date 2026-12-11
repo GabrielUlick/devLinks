@@ -29,17 +29,26 @@
       {
         "label": "Nota TCC",
         "value": "10/10 (Máxima)",
-        "context": "Banca examinadora IFES"
+        "context": "Banca examinadora IFES",
+        "labelEn": "Capstone grade",
+        "valueEn": "10/10 (Top grade)",
+        "contextEn": "IFES examination board"
       },
       {
         "label": "Escopo",
         "value": "E-commerce completo",
-        "context": "Catálogo, carrinho, checkout, admin, pagamentos"
+        "context": "Catálogo, carrinho, checkout, admin, pagamentos",
+        "labelEn": "Scope",
+        "valueEn": "Complete e-commerce",
+        "contextEn": "Catalog, cart, checkout, admin, payments"
       },
       {
         "label": "Stack",
         "value": "Fullstack moderno",
-        "context": "Next.js + Spring Boot + PostgreSQL + Stripe"
+        "context": "Next.js + Spring Boot + PostgreSQL + Stripe",
+        "labelEn": "Stack",
+        "valueEn": "Modern fullstack",
+        "contextEn": "Next.js + Spring Boot + PostgreSQL + Stripe"
       }
     ],
     "links": {
@@ -73,7 +82,8 @@
       "postgresql",
       "stripe",
       "production-ready"
-    ]
+    ],
+    "titleEn": "Harpia E-commerce Platform"
   },
   {
     "id": "pico",
@@ -105,17 +115,26 @@
       {
         "label": "Status",
         "value": "Projeto concluído",
-        "context": "Em negociação comercial"
+        "context": "Em negociação comercial",
+        "labelEn": "Status",
+        "valueEn": "Project completed",
+        "contextEn": "In commercial negotiation"
       },
       {
         "label": "Plataformas",
         "value": "Web + Android",
-        "context": "Painel web + app do motorista"
+        "context": "Painel web + app do motorista",
+        "labelEn": "Platforms",
+        "valueEn": "Web + Android",
+        "contextEn": "Web dashboard + driver app"
       },
       {
         "label": "Persistência",
         "value": "Offline-first",
-        "context": "SQLite local com sincronização"
+        "context": "SQLite local com sincronização",
+        "labelEn": "Persistence",
+        "valueEn": "Offline-first",
+        "contextEn": "Local SQLite with synchronization"
       }
     ],
     "links": {
@@ -138,7 +157,8 @@
       "prisma",
       "postgresql",
       "turborepo"
-    ]
+    ],
+    "titleEn": "Pico — Trip and Fleet Management System"
   },
   {
     "id": "integravisa",
@@ -165,17 +185,26 @@
       {
         "label": "Status",
         "value": "Em evolução contínua",
-        "context": "Sistema construído"
+        "context": "Sistema construído",
+        "labelEn": "Status",
+        "valueEn": "In continuous evolution",
+        "contextEn": "System built"
       },
       {
         "label": "Setor",
         "value": "Público (Saúde)",
-        "context": "Vigilância Sanitária Municipal"
+        "context": "Vigilância Sanitária Municipal",
+        "labelEn": "Sector",
+        "valueEn": "Public (Health)",
+        "contextEn": "Municipal Health Surveillance"
       },
       {
         "label": "Módulos",
         "value": "Empresas · Licenças · Fiscalização",
-        "context": "Relatórios, auditoria e 2FA"
+        "context": "Relatórios, auditoria e 2FA",
+        "labelEn": "Modules",
+        "valueEn": "Companies · Licenses · Inspection",
+        "contextEn": "Reports, auditing, and 2FA"
       }
     ],
     "links": {
@@ -197,7 +226,8 @@
       "tailwind-css",
       "shadcn-ui",
       "in-progress"
-    ]
+    ],
+    "titleEn": "IntegraVISA - Health Surveillance Management System"
   },
   {
     "id": "fou-events",
@@ -229,17 +259,26 @@
       {
         "label": "Eventos piloto",
         "value": "3",
-        "context": "IFES 2024"
+        "context": "IFES 2024",
+        "labelEn": "Pilot events",
+        "valueEn": "3",
+        "contextEn": "IFES 2024"
       },
       {
         "label": "Credenciamento",
         "value": "QR code",
-        "context": "Check-in digital no dia do evento"
+        "context": "Check-in digital no dia do evento",
+        "labelEn": "Check-in",
+        "valueEn": "QR code",
+        "contextEn": "Digital check-in on event day"
       },
       {
         "label": "Plataformas",
         "value": "Web + Mobile + API",
-        "context": "Arquitetura completa"
+        "context": "Arquitetura completa",
+        "labelEn": "Platforms",
+        "valueEn": "Web + Mobile + API",
+        "contextEn": "Complete architecture"
       }
     ],
     "links": {
@@ -261,7 +300,8 @@
       "kotlin",
       "mapbox",
       "team-project"
-    ]
+    ],
+    "titleEn": "FOU - Academic Event Management System"
   },
   {
     "id": "pedido-perfeito",
@@ -293,17 +333,26 @@
       {
         "label": "Fluxo",
         "value": "Guiado por chatbot",
-        "context": "Cardápio, carrinho e pagamento no WhatsApp"
+        "context": "Cardápio, carrinho e pagamento no WhatsApp",
+        "labelEn": "Flow",
+        "valueEn": "Chatbot-guided",
+        "contextEn": "Menu, cart, and payment on WhatsApp"
       },
       {
         "label": "Integração",
         "value": "Cozinha em tempo real",
-        "context": "Painel de pedidos via WebSocket"
+        "context": "Painel de pedidos via WebSocket",
+        "labelEn": "Integration",
+        "valueEn": "Real-time kitchen",
+        "contextEn": "Order panel via WebSocket"
       },
       {
         "label": "Stack",
         "value": "Spring Boot + Python",
-        "context": "RabbitMQ e WhatsApp Business API"
+        "context": "RabbitMQ e WhatsApp Business API",
+        "labelEn": "Stack",
+        "valueEn": "Spring Boot + Python",
+        "contextEn": "RabbitMQ and WhatsApp Business API"
       }
     ],
     "links": {
@@ -324,7 +373,8 @@
       "python",
       "automation",
       "delivery"
-    ]
+    ],
+    "titleEn": "Pedido Perfeito - Delivery Automation via Chatbot"
   },
   {
     "id": "academic-control",
@@ -355,17 +405,26 @@
       {
         "label": "Disciplina",
         "value": "Projeto Integrador",
-        "context": "IFES 2023.2"
+        "context": "IFES 2023.2",
+        "labelEn": "Course",
+        "valueEn": "Integrating Project",
+        "contextEn": "IFES 2023.2"
       },
       {
         "label": "Stack",
         "value": "Poliglota (Go + Angular + RN)",
-        "context": "3 tecnologias diferentes"
+        "context": "3 tecnologias diferentes",
+        "labelEn": "Stack",
+        "valueEn": "Polyglot (Go + Angular + RN)",
+        "contextEn": "3 different technologies"
       },
       {
         "label": "Equipe",
         "value": "4 desenvolvedores",
-        "context": "Trabalho colaborativo"
+        "context": "Trabalho colaborativo",
+        "labelEn": "Team",
+        "valueEn": "4 developers",
+        "contextEn": "Collaborative work"
       }
     ],
     "links": {
@@ -386,7 +445,8 @@
       "react-native",
       "postgresql",
       "team-project"
-    ]
+    ],
+    "titleEn": "Academic Control System"
   },
   {
     "id": "patient-registration",
@@ -413,17 +473,26 @@
       {
         "label": "Tempo desenvolvimento",
         "value": "2 semanas",
-        "context": "Projeto rápido"
+        "context": "Projeto rápido",
+        "labelEn": "Development time",
+        "valueEn": "2 weeks",
+        "contextEn": "Quick project"
       },
       {
         "label": "Custo infraestrutura",
         "value": "R$ 0",
-        "context": "Vercel + Google Sheets gratuitos"
+        "context": "Vercel + Google Sheets gratuitos",
+        "labelEn": "Infrastructure cost",
+        "valueEn": "R$ 0",
+        "contextEn": "Free Vercel + Google Sheets"
       },
       {
         "label": "Escopo",
         "value": "Cadastro e exportação",
-        "context": "Registros com busca, filtros e exportação"
+        "context": "Registros com busca, filtros e exportação",
+        "labelEn": "Scope",
+        "valueEn": "Registration and export",
+        "contextEn": "Records with search, filters, and export"
       }
     ],
     "links": {
@@ -443,7 +512,8 @@
       "google-sheets",
       "typescript",
       "quick-project"
-    ]
+    ],
+    "titleEn": "Patient Registration - Clinic"
   },
   {
     "id": "crud-animal",
@@ -470,17 +540,26 @@
       {
         "label": "Tipo",
         "value": "Estudo/Portfólio",
-        "context": "Demonstração de habilidades mobile"
+        "context": "Demonstração de habilidades mobile",
+        "labelEn": "Type",
+        "valueEn": "Study/Portfolio",
+        "contextEn": "Mobile skills showcase"
       },
       {
         "label": "Persistência",
         "value": "Offline-first (SQLite)",
-        "context": "Sem backend necessário"
+        "context": "Sem backend necessário",
+        "labelEn": "Persistence",
+        "valueEn": "Offline-first (SQLite)",
+        "contextEn": "No backend needed"
       },
       {
         "label": "Platform",
         "value": "iOS + Android",
-        "context": "Expo managed workflow"
+        "context": "Expo managed workflow",
+        "labelEn": "Platform",
+        "valueEn": "iOS + Android",
+        "contextEn": "Expo managed workflow"
       }
     ],
     "links": {
@@ -501,7 +580,8 @@
       "sqlite",
       "offline-first",
       "mobile"
-    ]
+    ],
+    "titleEn": "CRUD Animal - React Native Mobile App"
   },
   {
     "id": "pokemon-listing",
@@ -528,17 +608,26 @@
       {
         "label": "Deploy",
         "value": "GitHub Pages",
-        "context": "Gratuito, HTTPS automático"
+        "context": "Gratuito, HTTPS automático",
+        "labelEn": "Deploy",
+        "valueEn": "GitHub Pages",
+        "contextEn": "Free, automatic HTTPS"
       },
       {
         "label": "API",
         "value": "PokéAPI pública",
-        "context": "Sem backend próprio"
+        "context": "Sem backend próprio",
+        "labelEn": "API",
+        "valueEn": "Public PokéAPI",
+        "contextEn": "No custom backend"
       },
       {
         "label": "Tema",
         "value": "Claro/Escuro",
-        "context": "Persistência localStorage"
+        "context": "Persistência localStorage",
+        "labelEn": "Theme",
+        "valueEn": "Light/Dark",
+        "contextEn": "localStorage persistence"
       }
     ],
     "links": {
@@ -559,7 +648,8 @@
       "pokeapi",
       "github-pages",
       "portfolio-start"
-    ]
+    ],
+    "titleEn": "Pokémon Listing - Vanilla JS"
   },
   {
     "id": "cep-api-search",
@@ -586,17 +676,26 @@
       {
         "label": "Deploy",
         "value": "Vercel",
-        "context": "Deploy automático via Git"
+        "context": "Deploy automático via Git",
+        "labelEn": "Deploy",
+        "valueEn": "Vercel",
+        "contextEn": "Automatic deploy via Git"
       },
       {
         "label": "API",
         "value": "ViaCEP (gratuita)",
-        "context": "Sem chave necessária"
+        "context": "Sem chave necessária",
+        "labelEn": "API",
+        "valueEn": "ViaCEP (free)",
+        "contextEn": "No key required"
       },
       {
         "label": "Histórico",
         "value": "localStorage",
-        "context": "Persistência local"
+        "context": "Persistência local",
+        "labelEn": "History",
+        "valueEn": "localStorage",
+        "contextEn": "Local persistence"
       }
     ],
     "links": {
@@ -616,7 +715,8 @@
       "viacep",
       "api-consumption",
       "vercel"
-    ]
+    ],
+    "titleEn": "CEP Search - React"
   },
   {
     "id": "siad-landing",
@@ -643,17 +743,26 @@
       {
         "label": "Leads",
         "value": "+35%",
-        "context": "Formulário de contato"
+        "context": "Formulário de contato",
+        "labelEn": "Leads",
+        "valueEn": "+35%",
+        "contextEn": "Contact form"
       },
       {
         "label": "Core Web Vitals",
         "value": "Todos verdes",
-        "context": "Foco em performance e SEO"
+        "context": "Foco em performance e SEO",
+        "labelEn": "Core Web Vitals",
+        "valueEn": "All green",
+        "contextEn": "Performance and SEO focus"
       },
       {
         "label": "Produção",
         "value": "2023–2024",
-        "context": "Landing page institucional"
+        "context": "Landing page institucional",
+        "labelEn": "Production",
+        "valueEn": "2023–2024",
+        "contextEn": "Institutional landing page"
       }
     ],
     "links": {
@@ -676,7 +785,8 @@
       "seo",
       "production",
       "vercel"
-    ]
+    ],
+    "titleEn": "SIAD Sistemas Landing Page"
   },
   {
     "id": "ai-rag-chatbot",
@@ -711,17 +821,26 @@
       {
         "label": "Status",
         "value": "Em desenvolvimento",
-        "context": "Especialização IA aplicada"
+        "context": "Especialização IA aplicada",
+        "labelEn": "Status",
+        "valueEn": "In development",
+        "contextEn": "Applied AI specialization"
       },
       {
         "label": "Arquitetura",
         "value": "RAG (Retrieval-Augmented Generation)",
-        "context": "Pipeline completo"
+        "context": "Pipeline completo",
+        "labelEn": "Architecture",
+        "valueEn": "RAG (Retrieval-Augmented Generation)",
+        "contextEn": "Complete pipeline"
       },
       {
         "label": "Foco",
         "value": "Dev tools & documentação",
-        "context": "Casos de uso reais"
+        "context": "Casos de uso reais",
+        "labelEn": "Focus",
+        "valueEn": "Dev tools & documentation",
+        "contextEn": "Real use cases"
       }
     ],
     "links": {
@@ -744,7 +863,8 @@
       "vector-search",
       "in-progress",
       "specialization"
-    ]
+    ],
+    "titleEn": "RAG Chatbot with Vector Search"
   },
   {
     "id": "ai-langchain-agents",
@@ -776,17 +896,26 @@
       {
         "label": "Status",
         "value": "Prototipação",
-        "context": "Agentes individuais + orquestração"
+        "context": "Agentes individuais + orquestração",
+        "labelEn": "Status",
+        "valueEn": "Prototyping",
+        "contextEn": "Individual agents + orchestration"
       },
       {
         "label": "Orquestração",
         "value": "LangGraph",
-        "context": "Graph-based, stateful"
+        "context": "Graph-based, stateful",
+        "labelEn": "Orchestration",
+        "valueEn": "LangGraph",
+        "contextEn": "Graph-based, stateful"
       },
       {
         "label": "Integração",
         "value": "GitHub Actions",
-        "context": "Code review automático"
+        "context": "Code review automático",
+        "labelEn": "Integration",
+        "valueEn": "GitHub Actions",
+        "contextEn": "Automated code review"
       }
     ],
     "links": {
@@ -808,7 +937,8 @@
       "automation",
       "code-review",
       "in-progress"
-    ]
+    ],
+    "titleEn": "Agents with LangChain"
   },
   {
     "id": "ai-mcp-integration",
@@ -840,17 +970,26 @@
       {
         "label": "Status",
         "value": "Experimentação",
-        "context": "MCP servers + clients"
+        "context": "MCP servers + clients",
+        "labelEn": "Status",
+        "valueEn": "Experimentation",
+        "contextEn": "MCP servers + clients"
       },
       {
         "label": "Protocolo",
         "value": "MCP (Model Context Protocol)",
-        "context": "Padrão aberto Anthropic"
+        "context": "Padrão aberto Anthropic",
+        "labelEn": "Protocol",
+        "valueEn": "MCP (Model Context Protocol)",
+        "contextEn": "Anthropic open standard"
       },
       {
         "label": "Foco",
         "value": "Dev tools integration",
-        "context": "Filesystem, GitHub, DB, Terminal"
+        "context": "Filesystem, GitHub, DB, Terminal",
+        "labelEn": "Focus",
+        "valueEn": "Dev tools integration",
+        "contextEn": "Filesystem, GitHub, DB, Terminal"
       }
     ],
     "links": {
@@ -872,7 +1011,8 @@
       "dev-tools",
       "llm-integration",
       "in-progress"
-    ]
+    ],
+    "titleEn": "MCP Integration (Model Context Protocol)"
   },
   {
     "id": "ai-prompt-engineering",
@@ -904,17 +1044,26 @@
       {
         "label": "Status",
         "value": "Pesquisa aplicada",
-        "context": "Prompt engineering sistemático"
+        "context": "Prompt engineering sistemático",
+        "labelEn": "Status",
+        "valueEn": "Applied research",
+        "contextEn": "Systematic prompt engineering"
       },
       {
         "label": "Templates",
         "value": "Versionados",
-        "context": "Git + CI/CD"
+        "context": "Git + CI/CD",
+        "labelEn": "Templates",
+        "valueEn": "Versioned",
+        "contextEn": "Git + CI/CD"
       },
       {
         "label": "Foco",
         "value": "Qualidade de código gerado",
-        "context": "Few-shot, chain-of-thought e avaliação"
+        "context": "Few-shot, chain-of-thought e avaliação",
+        "labelEn": "Focus",
+        "valueEn": "Generated code quality",
+        "contextEn": "Few-shot, chain-of-thought, and evaluation"
       }
     ],
     "links": {
@@ -936,6 +1085,7 @@
       "evaluation",
       "promptfoo",
       "in-progress"
-    ]
+    ],
+    "titleEn": "Prompt Engineering for Code Generation"
   }
 ]
