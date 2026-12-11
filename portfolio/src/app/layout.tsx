@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { CommandPalette } from "@/components/ui/CommandPalette";
+import { LanguageProvider } from "@/components/providers/LanguageProvider";
+import { SkipLink } from "@/components/layout/SkipLink";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -266,6 +268,12 @@ export default function RootLayout({
           }}
         />
         <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('language')==='en')document.documentElement.lang='en'}catch(e){}",
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
@@ -273,11 +281,11 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://linkedin.com" />
       </head>
       <body className="min-h-full flex flex-col bg-[var(--bg-primary)] text-[var(--fg-primary)] transition-colors duration-200">
-        <a href="#main-content" className="skip-link">
-          Pular para o conteúdo principal
-        </a>
-        {children}
-        <CommandPalette />
+        <LanguageProvider>
+          <SkipLink />
+          {children}
+          <CommandPalette />
+        </LanguageProvider>
       </body>
     </html>
   );
