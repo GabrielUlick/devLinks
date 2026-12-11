@@ -2,13 +2,13 @@ import { Layers, Star, Code, Globe, Server, Smartphone, Brain } from "lucide-rea
 import projects from "@/content/projects/projects";
 
 export const categories = [
-  { id: "all", name: "Todos", icon: Layers },
-  { id: "featured", name: "Destaque", icon: Star },
-  { id: "fullstack", name: "Fullstack", icon: Code },
-  { id: "frontend", name: "Frontend", icon: Globe },
-  { id: "backend", name: "Backend", icon: Server },
-  { id: "mobile", name: "Mobile", icon: Smartphone },
-  { id: "ai", name: "IA/ML", icon: Brain },
+  { id: "all", name: "Todos", nameEn: "All", icon: Layers },
+  { id: "featured", name: "Destaque", nameEn: "Featured", icon: Star },
+  { id: "fullstack", name: "Fullstack", nameEn: "Fullstack", icon: Code },
+  { id: "frontend", name: "Frontend", nameEn: "Frontend", icon: Globe },
+  { id: "backend", name: "Backend", nameEn: "Backend", icon: Server },
+  { id: "mobile", name: "Mobile", nameEn: "Mobile", icon: Smartphone },
+  { id: "ai", name: "IA/ML", nameEn: "AI/ML", icon: Brain },
 ];
 
 export const categoryColors: Record<string, string> = {
