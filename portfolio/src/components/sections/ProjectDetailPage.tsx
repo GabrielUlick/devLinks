@@ -24,7 +24,7 @@ const handleProjectClick = (project: typeof projects[0]) => {
   }
 };
 
-function ProjectCover({ project }: { project: typeof projects[0] }) {
+function ProjectCover({ project, hideTitle = false }: { project: typeof projects[0]; hideTitle?: boolean }) {
   const image = localProjectAssets[project.id]?.hero;
 
   if (!image) {
@@ -35,8 +35,8 @@ function ProjectCover({ project }: { project: typeof projects[0] }) {
         aria-label={`${project.title} — capa editorial do projeto`}
       >
         <span className="project-cover-kicker">ARQUIVO / {project.category}</span>
-        <strong>{project.title}</strong>
-        <span className="project-cover-signature">GABRIEL ULICK · PROJETOS</span>
+        {!hideTitle && <strong>{project.title}</strong>}
+        {!hideTitle && <span className="project-cover-signature">GABRIEL ULICK · PROJETOS</span>}
       </div>
     );
   }
@@ -59,8 +59,8 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
   return (
     <article className="min-h-screen">
-      <header className="relative aspect-[16/9] sm:aspect-[21/9] overflow-hidden bg-[var(--bg-tertiary)]">
-        <ProjectCover project={project} />
+      <header className="relative aspect-[4/5] min-h-[340px] sm:aspect-[21/9] sm:min-h-0 overflow-hidden bg-[var(--bg-tertiary)]">
+        <ProjectCover project={project} hideTitle />
         <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)]/90 via-transparent to-transparent" />
         
         <div className="absolute top-4 left-4 right-4 flex justify-between items-start">
@@ -81,7 +81,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           </div>
         </div>
 
-        <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+        <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-end">
           <div>
             <p className="text-sm text-[var(--fg-muted)]">{project.role} · {formatDateRange(project.startDate, project.endDate)}</p>
             <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--fg-primary)] mt-1 max-w-3xl">

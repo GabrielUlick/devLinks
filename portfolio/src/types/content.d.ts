@@ -134,6 +134,7 @@ declare module '@/content/skills/skills' {
         level: number;
         years: number;
         projects: string[];
+        studying?: boolean;
       }>;
     }>;
     proficiencyScale: Record<string, string>;

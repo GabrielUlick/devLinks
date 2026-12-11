@@ -16,31 +16,36 @@ const highlights = [
   { 
     icon: Globe, 
     title: "Frontend Engineering", 
-    description: "React 18, Next.js 15 (App Router, Server Components, ISR), Angular 18, TypeScript, Tailwind CSS, Framer Motion. Performance (Core Web Vitals 100/100), SEO, DX, component libraries, state management (NgRx, React Context).", 
+    description: "React 18, Next.js 15 (App Router, Server Components, ISR), Angular 18, TypeScript, Tailwind CSS, Framer Motion. Performance (Core Web Vitals), SEO, DX, component libraries, state management (NgRx, React Context).", 
     color: "from-blue-500 to-cyan-500" 
   },
   { 
     icon: Database, 
     title: "Data & Cloud-Native", 
-    description: "PostgreSQL (advanced indexing, partitioning), Redis, Docker, Docker Compose, Kubernetes (planned), GitHub Actions CI/CD, Vercel, Nginx, Linux/Shell. Deploy automatizado, pipelines -40% tempo, infra as code.", 
+    description: "PostgreSQL (advanced indexing, partitioning), Redis, Docker, Docker Compose, AWS (Lambda, CloudWatch, S3, EC2), GitHub Actions CI/CD, Vercel, Nginx, Linux/Shell. Deploy automatizado, pipelines -40% tempo.", 
     color: "from-orange-500 to-red-500" 
   },
   { 
     icon: Brain, 
-    title: "Applied AI & RAG", 
-    description: "RAG pipelines (LangChain, LlamaIndex), embeddings (OpenAI, Cohere), vector DBs (Pinecone, Chroma, pgvector), LangGraph agents, MCP, prompt engineering, eval (RAGAS, PromptFoo), LLMOps (LangSmith, Langfuse).", 
+    title: "IA Aplicada (em especialização)", 
+    description: "Agentes de IA e code assistants no fluxo diário de desenvolvimento; integração de LLMs via APIs. Estudos em andamento: RAG (LangChain, LlamaIndex), embeddings, vector DBs (Pinecone, Chroma, pgvector), agentes com LangGraph, MCP e avaliação (RAGAS, PromptFoo).", 
     color: "from-purple-500 to-pink-500" 
   },
 ];
 
 const metrics = [
-  { label: "Query Optimization", value: "5s → <100ms", description: "Spring Boot listing endpoints optimized with JPA projections & indexing (Basis)", icon: TrendingUp },
-  { label: "Deploy Time", value: "-40%", description: "Docker + GitHub Actions CI/CD pipelines (SIAD)", icon: Code },
-  { label: "Lead Conversion", value: "+35%", description: "Next.js 13 Landing Page — Lighthouse 100/100, Core Web Vitals green (SIAD)", icon: Target },
-  { label: "Integration Errors", value: "-90%", description: "WhatsApp chatbot guided flow vs manual entry — Spring Boot + Python/FastAPI (Pedido Perfeito)", icon: Award },
-  { label: "Check-in Time", value: "80% ↓", description: "QR code mobile app (Kotlin/Compose) vs manual paper — Web + Mobile + API (FOU Events)", icon: TrendingUp },
-  { label: "Capstone Grade", value: "10/10", description: "Fullstack e-commerce: Next.js + Spring Boot + PostgreSQL + Stripe + Docker (IFES TCC)", icon: Award },
+  { label: "Otimização de Consultas", value: "−5s", description: "Endpoints de listagem Spring Boot otimizados com projeções JPA e indexação (Basis)", icon: TrendingUp },
+  { label: "Tempo de Deploy", value: "-40%", description: "Pipelines Docker + GitHub Actions CI/CD (SIAD)", icon: Code },
+  { label: "Captação de Leads", value: "+35%", description: "Landing page Next.js com foco em performance e SEO (SIAD)", icon: Target },
+  { label: "Erros de Integração", value: "-30%", description: "Integrações entre sistemas com tratamento de erros e retentativas (SIAD)", icon: Award },
+  { label: "Mobile Offline-First", value: "SQLite + Sync", description: "App de vendas offline-first com SQLite local e sincronização com a API (SIAD)", icon: TrendingUp },
+  { label: "Nota do TCC", value: "10/10", description: "E-commerce fullstack: Next.js + Spring Boot + PostgreSQL + Stripe + Docker (IFES)", icon: Award },
 ];
+
+function parseContentDate(value: string): Date {
+  const [year, month = "1", day = "1"] = value.split("-");
+  return new Date(Number(year), Number(month) - 1, Number(day), 12);
+}
 
 export function About() {
   return (
@@ -92,7 +97,7 @@ export function About() {
                     <div>
                       <h4 className="font-semibold text-[var(--fg-primary)]">{edu.degree}</h4>
                       <p className="text-[var(--fg-secondary)]">{edu.institution}</p>
-                      <p className="text-sm text-[var(--fg-muted)]">{edu.location} · {new Date(edu.startDate).getFullYear()} – {edu.endDate ? new Date(edu.endDate).getFullYear() : "Presente"}</p>
+                      <p className="text-sm text-[var(--fg-muted)]">{edu.location} · {parseContentDate(edu.startDate).getFullYear()} – {edu.endDate ? parseContentDate(edu.endDate).getFullYear() : "Presente"}</p>
                     </div>
                   </div>
                   {edu.grade && (
@@ -102,7 +107,7 @@ export function About() {
                     <div className="mt-4 p-4 bg-[var(--bg-tertiary)] rounded-lg border border-[var(--border-subtle)]">
                       <h5 className="font-medium text-[var(--fg-primary)] mb-1">{edu.tcc.title}</h5>
                       <p className="text-sm text-[var(--fg-secondary)]">{edu.tcc.description}</p>
-                      <p className="mt-2 text-sm text-[var(--accent-primary)] font-medium">{edu.tcc.grade} · {new Date(edu.tcc.date).toLocaleDateString("pt-BR")}</p>
+                      <p className="mt-2 text-sm text-[var(--accent-primary)] font-medium">{edu.tcc.grade} · {parseContentDate(edu.tcc.date).toLocaleDateString("pt-BR")}</p>
                     </div>
                   )}
                   {edu.activities && edu.activities.length > 0 && (
@@ -114,6 +119,16 @@ export function About() {
                   )}
                 </div>
               ))}
+            </div>
+            <div className="mt-8 border-t border-[var(--border-subtle)] pt-6">
+              <h4 className="font-semibold text-[var(--fg-primary)] mb-3">Idiomas</h4>
+              <div className="flex flex-wrap gap-2">
+                {personal.languages.map((lang) => (
+                  <span key={lang.name} className="badge badge-primary text-xs">
+                    {lang.name} — {lang.level}{lang.score ? ` (${lang.score})` : ""}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </ScrollReveal>

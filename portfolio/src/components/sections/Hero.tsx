@@ -11,15 +11,15 @@ const currentExperience = experiences.find((experience) => experience.current);
 
 const stats = [
   { value: `${personal.quickStats.yearsExperience}+`, label: "anos de experiência" },
-  { value: `${personal.quickStats.projectsCount}+`, label: "projetos entregues" },
-  { value: `${personal.quickStats.certificationsCount}+`, label: "certificações" },
+  { value: `${personal.quickStats.projectsCount}`, label: "projetos" },
+  { value: `${personal.quickStats.certificationsCount}`, label: "certificações" },
 ];
 
 const techStack = [
   { label: "Backend", tech: ["Java 21", "Spring Boot 3", "Spring Modulith", "RabbitMQ", "PostgreSQL"] },
   { label: "Frontend", tech: ["React 18", "Next.js 15", "Angular 18", "TypeScript", "Tailwind"] },
-  { label: "Cloud/DevOps", tech: ["Docker", "Kubernetes", "GitHub Actions", "Vercel", "AWS"] },
-  { label: "AI/ML", tech: ["RAG", "LangGraph", "MCP", "GPT-4o", "Claude"] },
+  { label: "Cloud/DevOps", tech: ["Docker", "AWS", "GitHub Actions", "Vercel", "Linux/Shell"] },
+  { label: "IA Aplicada (estudos)", tech: ["Agentes de IA", "LLMs via APIs", "RAG", "LangGraph", "MCP"] },
 ];
 
 function getLocalGreeting() {
@@ -80,11 +80,11 @@ export function Hero() {
           </div>
 
           <p className="hero-intro">
-            3+ anos entregando sistemas fullstack de ponta a ponta. 
-            <strong>Backend:</strong> Java 21, Spring Boot 3, Spring Modulith, RabbitMQ, PostgreSQL/SQL Server. 
-            <strong>Frontend:</strong> React 18, Next.js 15 (App Router, Server Components), Angular 18, TypeScript, Tailwind. 
-            <strong>Cloud:</strong> Docker, K8s, GitHub Actions, Vercel. 
-            <strong>Agora:</strong> IA Aplicada — RAG, Agents (LangGraph), MCP.
+            3+ anos entregando sistemas fullstack de ponta a ponta.{" "}
+            <strong>Backend:</strong> Java 21, Spring Boot 3, Spring Modulith, RabbitMQ, PostgreSQL/SQL Server.{" "}
+            <strong>Frontend:</strong> React 18, Next.js 15 (App Router, Server Components), Angular 18, TypeScript, Tailwind.{" "}
+            <strong>Cloud:</strong> Docker, AWS, GitHub Actions, Vercel.{" "}
+            <strong>Agora:</strong> especialização em IA aplicada — agentes de IA e integração de LLMs via APIs; estudos em RAG, LangGraph e MCP.
           </p>
 
           <div className="hero-tech-stack" aria-label="Stack tecnológico completo">
@@ -177,7 +177,7 @@ export function Hero() {
           </div>
           <div className="hero-tech-card hero-tech-card-cloud" aria-hidden="true">
             <span>CLOUD/DEVOPS</span>
-            <strong>Docker · K8s · Vercel</strong>
+            <strong>Docker · AWS · Vercel</strong>
           </div>
           <div className="hero-portrait-frame">
             <Image

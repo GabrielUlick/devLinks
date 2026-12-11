@@ -33,11 +33,6 @@ export function Footer() {
     { name: "Contato", href: "#contact" },
   ];
 
-  const legalLinks = [
-    { name: "Privacidade", href: "#" },
-    { name: "Termos de Uso", href: "#" },
-  ];
-
   return (
     <footer className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]" role="contentinfo">
       <div className="absolute inset-0 bg-gradient-to-b from-[var(--bg-secondary)] to-[var(--bg-primary)] opacity-50" aria-hidden="true" />
@@ -118,14 +113,16 @@ export function Footer() {
                   {personal.phone}
                 </a>
               </div>
-              <div className="flex items-center gap-3">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] flex-shrink-0">
-                  <Globe className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <a href={personal.website} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent-primary)] transition-colors" onClick={() => trackExternalLinkClick(personal.website, "Website")}>
-                  {personal.website.replace("https://", "")}
-                </a>
-              </div>
+              {personal.website && (
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] flex-shrink-0">
+                    <Globe className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <a href={personal.website} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent-primary)] transition-colors" onClick={() => trackExternalLinkClick(personal.website, "Website")}>
+                    {personal.website.replace("https://", "")}
+                  </a>
+                </div>
+              )}
             </address>
           </div>
 
@@ -175,20 +172,6 @@ export function Footer() {
                 <span className="text-xs font-medium text-[var(--accent-primary)]">Feito com Next.js 15</span>
               </span>
             </p>
-            <nav aria-label="Links legais" className="relative">
-              <ul className="flex flex-wrap items-center gap-4 md:gap-6">
-                {legalLinks.map((link) => (
-                  <li key={link.name}>
-                    <a
-                      href={link.href}
-                      className="text-[var(--fg-muted)] hover:text-[var(--accent-primary)] transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] rounded px-1 py-0.5"
-                    >
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
           </div>
           <p className="mt-6 text-[var(--fg-muted)] text-xs text-center md:text-left max-w-2xl">
             Desenvolvido com Next.js 15, TypeScript, Tailwind CSS v4 e Framer Motion. Hospedado na Vercel.

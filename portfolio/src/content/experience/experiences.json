@@ -26,10 +26,33 @@
       "Supported onboarding of new team members in business flows and testing best practices"
     ],
     "metrics": [
-      { "label": "Otimização de consultas", "value": "Até 5s de redução no tempo de resposta", "context": "Telas de listagem em sistemas Spring Boot/Java" },
-      { "label": "Cobertura de testes", "value": "Aumento significativo", "context": "JUnit e Mockito em serviços críticos" }
+      {
+        "label": "Otimização de consultas",
+        "value": "Até 5s de redução no tempo de resposta",
+        "context": "Telas de listagem em sistemas Spring Boot/Java"
+      },
+      {
+        "label": "Cobertura de testes",
+        "value": "Aumento significativo",
+        "context": "JUnit e Mockito em serviços críticos"
+      }
     ],
-    "skills": ["Java", "Spring Boot", "Angular", "TypeScript", "RabbitMQ", "Microsoft SQL Server", "Hibernate/JPA", "JUnit", "Mockito", "Git", "IntelliJ IDEA", "IA Generativa", "Engenharia de Prompts", "Agentes de IA"],
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "Angular",
+      "TypeScript",
+      "RabbitMQ",
+      "Microsoft SQL Server",
+      "Hibernate/JPA",
+      "JUnit",
+      "Mockito",
+      "Git",
+      "IntelliJ IDEA",
+      "IA Generativa",
+      "Engenharia de Prompts",
+      "Agentes de IA"
+    ],
     "media": []
   },
   {
@@ -59,9 +82,23 @@
       "Team Member Training: Supported and trained new interns"
     ],
     "metrics": [
-      { "label": "Promoção", "value": "Estágio → Júnior em 11 meses", "context": "Reconhecimento de performance e crescimento técnico" }
+      {
+        "label": "Promoção",
+        "value": "Estágio → Júnior em 11 meses",
+        "context": "Reconhecimento de performance e crescimento técnico"
+      }
     ],
-    "skills": ["Java", "Spring Boot", "Angular", "TypeScript", "RabbitMQ", "Microsoft SQL Server", "JUnit", "Mockito", "Git"],
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "Angular",
+      "TypeScript",
+      "RabbitMQ",
+      "Microsoft SQL Server",
+      "JUnit",
+      "Mockito",
+      "Git"
+    ],
     "media": []
   },
   {
@@ -95,14 +132,51 @@
       "Containerized services with Docker to standardize development and deployment environments"
     ],
     "metrics": [
-      { "label": "Tempo de deploy", "value": "-40%", "context": "Pipelines Docker/CI-CD" },
-      { "label": "Captação de leads", "value": "+35%", "context": "Landing page Next.js" },
-      { "label": "Erros de integração", "value": "-30%", "context": "Melhorias em APIs e validações" }
+      {
+        "label": "Tempo de deploy",
+        "value": "-40%",
+        "context": "Pipelines Docker/CI-CD"
+      },
+      {
+        "label": "Captação de leads",
+        "value": "+35%",
+        "context": "Landing page Next.js"
+      },
+      {
+        "label": "Erros de integração",
+        "value": "-30%",
+        "context": "Melhorias em APIs e validações"
+      }
     ],
-    "skills": ["Docker", "SQLite", "MySQL", "TypeScript", "Node.js", "Next.js", "React Native", "Cloud Firestore", "Firebase", "React.js", "JavaScript", "HTML", "CSS", "Git"],
+    "skills": [
+      "Docker",
+      "SQLite",
+      "MySQL",
+      "TypeScript",
+      "Node.js",
+      "Next.js",
+      "React Native",
+      "Cloud Firestore",
+      "Firebase",
+      "React.js",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git"
+    ],
     "media": [
-      { "type": "image", "url": "/images/projects/siad/landing-page.jpg", "alt": "Landing Page SIAD", "caption": "Landing Page institucional SIAD" },
-      { "type": "image", "url": "/images/projects/siad/mobile-app.jpg", "alt": "App Força de Vendas Offline-First", "caption": "Aplicativo Mobile Força de Vendas Offline-First" }
+      {
+        "type": "image",
+        "url": "/images/projects/siad/landing-page.jpg",
+        "alt": "Landing Page SIAD",
+        "caption": "Landing Page institucional SIAD"
+      },
+      {
+        "type": "image",
+        "url": "/images/projects/siad/mobile-app.jpg",
+        "alt": "App Força de Vendas Offline-First",
+        "caption": "Aplicativo Mobile Força de Vendas Offline-First"
+      }
     ]
   },
   {
@@ -132,7 +206,19 @@
       "Weekly code reviews focused on robustness and scalability"
     ],
     "metrics": [],
-    "skills": ["SASS", "TypeORM", "TypeScript", "Node.js", "PostgreSQL", "API REST", "React.js", "JavaScript", "HTML", "CSS", "Git"],
+    "skills": [
+      "SASS",
+      "TypeORM",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "API REST",
+      "React.js",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git"
+    ],
     "media": []
   },
   {
@@ -142,7 +228,7 @@
     "roleEn": "IT Technician",
     "type": "Tempo integral",
     "location": "Colatina, ES · No local",
-    "startDate": "2021-08",
+    "startDate": "2021-09",
     "endDate": "2022-11",
     "current": false,
     "description": "Suporte de hardware/infraestrutura para mais de 80 usuários, servidores e rede.",
@@ -158,9 +244,19 @@
       "Preventive and corrective workstation maintenance"
     ],
     "metrics": [
-      { "label": "Usuários suportados", "value": "80+", "context": "Infraestrutura completa" }
+      {
+        "label": "Usuários suportados",
+        "value": "80+",
+        "context": "Infraestrutura completa"
+      }
     ],
-    "skills": ["Infraestrutura", "Redes de computadores", "Hardware", "Servidores", "Suporte técnico"],
+    "skills": [
+      "Infraestrutura",
+      "Redes de computadores",
+      "Hardware",
+      "Servidores",
+      "Suporte técnico"
+    ],
     "media": []
   },
   {
@@ -186,7 +282,13 @@
       "Workstation configuration and maintenance"
     ],
     "metrics": [],
-    "skills": ["Redes de computadores", "Suporte técnico", "Hardware", "Windows", "Linux"],
+    "skills": [
+      "Redes de computadores",
+      "Suporte técnico",
+      "Hardware",
+      "Windows",
+      "Linux"
+    ],
     "media": []
   }
 ]

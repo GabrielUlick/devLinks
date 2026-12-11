@@ -13,15 +13,38 @@
     "descriptionEn": "Capstone project for Bachelor's in Information Systems at IFES, developed in partnership with Harpia Consultoria Júnior. Complete e-commerce platform, presented on 12/10/2024 with top grade. Stack: Next.js frontend, Spring Boot backend, Swagger for API documentation, PostgreSQL database, Stripe for payments. Scope: product catalog, cart, checkout, order management, and admin panel for the junior enterprise.",
     "longDescription": "O projeto Harpia foi desenvolvido como Trabalho de Conclusão de Curso (TCC) do Bacharelado em Sistemas de Informação no IFES, em parceria com a Harpia Consultoria Júnior. O objetivo era criar uma plataforma de e-commerce completa e pronta para produção, atendendo às necessidades reais da empresa júnior.\n\n## Arquitetura\nA aplicação segue uma arquitetura desacoplada:\n- **Frontend**: Next.js 14 com App Router, Server Components para SEO e performance, TypeScript, Tailwind CSS\n- **Backend**: Spring Boot 3 com Java 21, Spring Data JPA/Hibernate, Spring Security com JWT\n- **Banco de Dados**: PostgreSQL com modelagem relacional completa\n- **Pagamentos**: Stripe Checkout para conformidade PCI\n- **Documentação**: Swagger/OpenAPI 3 para contract-first development\n- **Deploy**: Docker Compose para ambientes consistentes\n\n## Funcionalidades Principais\n- **Catálogo de Produtos**: Listagem paginada, filtros, busca, detalhes com galeria de imagens\n- **Carrinho de Compras**: Persistência no servidor, cálculo de frete, cupons de desconto\n- **Checkout**: Integração Stripe Checkout, múltiplos endereços, validação de estoque\n- **Gestão de Pedidos**: Rastreamento de status, histórico, notas fiscais\n- **Painel Administrativo**: CRUD de produtos, gestão de estoque, relatórios de vendas, gestão de usuários\n- **Autenticação**: JWT com refresh tokens, roles (admin, customer), recuperação de senha\n\n## Decisões Técnicas Importantes\n1. **Server Components** para catálogo: SEO nativo, performance superior, redução de bundle JS\n2. **Stripe Checkout**: PCI compliance delegado, suporte a múltiplos métodos de pagamento\n3. **Swagger/OpenAPI**: Contrato primeiro, geração automática de tipos TypeScript\n4. **Docker Compose**: Paridade dev/staging/prod, onboarding simplificado\n5. **Testes**: JUnit/Mockito no backend, Vitest/React Testing Library no frontend\n\n## Resultados\n- Entregue no prazo com nota máxima (10/10) pela banca examinadora\n- Painel administrativo completo para gestão de inventário/pedidos\n- Design responsivo, modo escuro, acessibilidade WCAG 2.1 AA\n- Código aberto no GitHub com documentação completa",
     "longDescriptionEn": "The Harpia project was developed as a Capstone Project for the Bachelor's in Information Systems at IFES, in partnership with Harpia Consultoria Júnior. The goal was to create a complete, production-ready e-commerce platform addressing real needs of the junior enterprise.\n\n## Architecture\nThe application follows a decoupled architecture:\n- **Frontend**: Next.js 14 with App Router, Server Components for SEO and performance, TypeScript, Tailwind CSS\n- **Backend**: Spring Boot 3 with Java 21, Spring Data JPA/Hibernate, Spring Security with JWT\n- **Database**: PostgreSQL with complete relational modeling\n- **Payments**: Stripe Checkout for PCI compliance\n- **Documentation**: Swagger/OpenAPI 3 for contract-first development\n- **Deploy**: Docker Compose for consistent environments\n\n## Key Features\n- **Product Catalog**: Paginated listing, filters, search, details with image gallery\n- **Shopping Cart**: Server-side persistence, shipping calculation, discount coupons\n- **Checkout**: Stripe Checkout integration, multiple addresses, stock validation\n- **Order Management**: Status tracking, history, invoices\n- **Admin Panel**: Product CRUD, inventory management, sales reports, user management\n- **Authentication**: JWT with refresh tokens, roles (admin, customer), password recovery\n\n## Key Technical Decisions\n1. **Server Components** for catalog: Native SEO, superior performance, reduced JS bundle\n2. **Stripe Checkout**: PCI compliance delegated, multiple payment method support\n3. **Swagger/OpenAPI**: Contract-first, automatic TypeScript type generation\n4. **Docker Compose**: Dev/staging/prod parity, simplified onboarding\n5. **Testing**: JUnit/Mockito on backend, Vitest/React Testing Library on frontend\n\n## Results\n- Delivered on schedule with top grade (10/10) by examination board\n- Complete admin panel for inventory/order management\n- Responsive design, dark mode, WCAG 2.1 AA accessibility\n- Open source on GitHub with comprehensive documentation",
-    "stack": ["Next.js 14", "Spring Boot 3", "PostgreSQL", "Stripe", "Swagger/OpenAPI", "Docker", "TypeScript", "Java 21", "Tailwind CSS", "JWT"],
+    "stack": [
+      "Next.js 14",
+      "Spring Boot 3",
+      "PostgreSQL",
+      "Stripe",
+      "Swagger/OpenAPI",
+      "Docker",
+      "TypeScript",
+      "Java 21",
+      "Tailwind CSS",
+      "JWT"
+    ],
     "metrics": [
-      { "label": "Nota TCC", "value": "10/10 (Máxima)", "context": "Banca examinadora IFES" },
-      { "label": "Escopo", "value": "E-commerce completo", "context": "Catálogo, carrinho, checkout, admin, pagamentos" },
-      { "label": "Stack", "value": "Fullstack moderno", "context": "Next.js + Spring Boot + PostgreSQL + Stripe" }
+      {
+        "label": "Nota TCC",
+        "value": "10/10 (Máxima)",
+        "context": "Banca examinadora IFES"
+      },
+      {
+        "label": "Escopo",
+        "value": "E-commerce completo",
+        "context": "Catálogo, carrinho, checkout, admin, pagamentos"
+      },
+      {
+        "label": "Stack",
+        "value": "Fullstack moderno",
+        "context": "Next.js + Spring Boot + PostgreSQL + Stripe"
+      }
     ],
     "links": {
-      "github": "https://github.com/GabrielUlick/harpia-ecommerce",
-      "demo": "https://harpia-demo.vercel.app",
+      "github": "",
+      "demo": "",
       "caseStudy": "/projects/harpia-ecommerce"
     },
     "images": {
@@ -42,7 +65,80 @@
     },
     "featured": true,
     "category": "fullstack",
-    "tags": ["e-commerce", "tcc", "nextjs", "spring-boot", "postgresql", "stripe", "production-ready"]
+    "tags": [
+      "e-commerce",
+      "tcc",
+      "nextjs",
+      "spring-boot",
+      "postgresql",
+      "stripe",
+      "production-ready"
+    ]
+  },
+  {
+    "id": "pico",
+    "title": "Pico — Sistema de Gestão de Viagens e Frota",
+    "slug": "pico",
+    "status": "completed",
+    "role": "Desenvolvedor Fullstack (projeto independente)",
+    "roleEn": "Fullstack Developer (independent project)",
+    "period": "Jul 2026 – Out 2026",
+    "startDate": "2026-07",
+    "endDate": "2026-10",
+    "description": "Sistema web + aplicativo mobile offline-first de gestão de viagens e frota para transporte rodoviário. O motorista registra a viagem no celular (SQLite local) e sincroniza quando há conexão; o administrador acompanha a frota em tempo real no painel web — motoristas, veículos, carretas, viagens, fretes, abastecimentos, despesas, diárias, vales, notificações e auditoria, com relatórios em PDF. Projeto concluído, em negociação comercial.",
+    "descriptionEn": "Web system + offline-first mobile app for trip and fleet management in road freight transport. Drivers record trips on their phones (local SQLite) and sync when connected; administrators monitor the fleet in real time on the web dashboard — drivers, vehicles, trailers, trips, freights, fueling, expenses, per diems, vouchers, notifications, and audit, with PDF reports. Completed project, in commercial negotiation.",
+    "longDescription": "O Pico é um sistema de gestão de viagens e frota para transporte rodoviário, desenvolvido de forma independente e concluído entre julho e outubro de 2026.\n\n## Problema\nOperações de transporte rodoviário dependem de registros de viagem feitos em papel ou planilhas: quilômetros rodados, abastecimentos, despesas e diárias são anotados manualmente e só chegam à administração dias depois, sem visibilidade em tempo real da frota.\n\n## Solução\nDuas frentes integradas:\n1. **Aplicativo do motorista (Android, offline-first)**: registro da viagem no celular com banco local SQLite — funciona sem conexão e sincroniza automaticamente quando a rede volta\n2. **Painel web do administrador**: acompanhamento da frota em tempo real, com motoristas, veículos, carretas, viagens, fretes, abastecimentos, despesas, diárias, vales, notificações e trilha de auditoria\n\n## Arquitetura\n- **Monorepo**: Turborepo + pnpm, com pacotes compartilhados entre web e mobile\n- **Web**: Next.js, React, TypeScript, Tailwind CSS, autenticação com NextAuth e controle de acesso por perfis\n- **Dados**: Prisma + PostgreSQL no servidor; SQLite local no aplicativo\n- **Mobile**: React + Vite + Capacitor (Android), com geolocalização, detecção de rede e armazenamento seguro\n- **Sincronização**: cliente de sync próprio, com envio dos registros locais ao servidor quando há conexão\n- **Relatórios**: geração de relatórios em PDF a partir do painel\n\n## Status\n- Projeto concluído (jul–out/2026)\n- Em negociação comercial para implantação",
+    "longDescriptionEn": "Pico is a trip and fleet management system for road freight transport, developed independently and completed between July and October 2026.\n\n## Problem\nRoad freight operations rely on trip records kept on paper or spreadsheets: mileage, fueling, expenses, and per diems are noted manually and only reach management days later, with no real-time fleet visibility.\n\n## Solution\nTwo integrated fronts:\n1. **Driver app (Android, offline-first)**: trip recording on the phone with a local SQLite database — works without connection and syncs automatically when the network returns\n2. **Admin web dashboard**: real-time fleet monitoring with drivers, vehicles, trailers, trips, freights, fueling, expenses, per diems, vouchers, notifications, and an audit trail\n\n## Architecture\n- **Monorepo**: Turborepo + pnpm, with shared packages between web and mobile\n- **Web**: Next.js, React, TypeScript, Tailwind CSS, NextAuth authentication with role-based access control\n- **Data**: Prisma + PostgreSQL on the server; local SQLite in the app\n- **Mobile**: React + Vite + Capacitor (Android), with geolocation, network detection, and secure storage\n- **Sync**: custom sync client that sends local records to the server when connected\n- **Reports**: PDF report generation from the dashboard\n\n## Status\n- Completed project (Jul–Oct 2026)\n- In commercial negotiation for deployment",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "NextAuth",
+      "Tailwind CSS",
+      "Capacitor",
+      "SQLite",
+      "Turborepo"
+    ],
+    "metrics": [
+      {
+        "label": "Status",
+        "value": "Projeto concluído",
+        "context": "Em negociação comercial"
+      },
+      {
+        "label": "Plataformas",
+        "value": "Web + Android",
+        "context": "Painel web + app do motorista"
+      },
+      {
+        "label": "Persistência",
+        "value": "Offline-first",
+        "context": "SQLite local com sincronização"
+      }
+    ],
+    "links": {
+      "github": "",
+      "demo": "",
+      "caseStudy": "/projects/pico"
+    },
+    "images": {
+      "hero": "",
+      "gallery": []
+    },
+    "featured": true,
+    "category": "fullstack",
+    "tags": [
+      "offline-first",
+      "fleet-management",
+      "nextjs",
+      "capacitor",
+      "sqlite",
+      "prisma",
+      "postgresql",
+      "turborepo"
+    ]
   },
   {
     "id": "integravisa",
@@ -55,15 +151,32 @@
     "startDate": "2024-12",
     "endDate": null,
     "current": true,
-    "description": "Sistema para digitalizar o fluxo de trabalho da vigilância sanitária municipal de Colatina/ES, hoje baseado em planilhas e e-mail. Módulos previstos: cadastro de estabelecimentos, inspeções, processos administrativos, emissão de documentos (alvará, licenças) e relatórios para a gestão. Em fase de levantamento de requisitos com a equipe da vigilância sanitária.",
-    "descriptionEn": "System to digitize the municipal health surveillance workflow in Colatina/ES, currently based on spreadsheets and email. Planned modules: establishment registration, inspections, administrative processes, document issuance (licenses, permits), and management reports. Currently in requirements gathering phase with the health surveillance team.",
-    "longDescription": "O IntegraVISA é um sistema em desenvolvimento para modernizar a gestão da Vigilância Sanitária Municipal de Colatina/ES. Atualmente, os processos são manuais, baseados em planilhas e trocas de e-mail, o que gera retrabalho, perda de informações e dificuldade de auditoria.\n\n## Objetivo\nCriar uma plataforma centralizada que digitalize todo o fluxo: desde o cadastro de estabelecimentos até a emissão de alvarás e licenças, passando por inspeções, processos administrativos e relatórios gerenciais.\n\n## Arquitetura Prevista\n- **Aplicação**: Next.js (App Router) na versão mais recente, com TypeScript\n- **Interface**: Tailwind CSS + componentes shadcn/ui (baseados em Radix UI)\n\n## Módulos Planejados\n1. **Cadastro de Estabelecimentos**: CRUD completo, geolocalização, categorias de risco\n2. **Agendamento de Inspeções**: Calendário, checklists dinâmicos, anexos fotográficos\n3. **Processos Administrativos**: Autos de infração, defesas, julgamentos, prazos\n4. **Emissão de Documentos**: Alvarás, licenças, certificados com assinatura digital\n5. **Relatórios Gerenciais**: Dashboards, indicadores, exportação para BI\n6. **Portal do Cidadão**: Consulta de estabelecimentos, denúncias, acompanhamento\n\n## Status Atual\n- Levantamento de requisitos em andamento com a equipe da vigilância\n- Modelagem de dados inicial concluída\n- Definição de stack técnica e arquitetura aprovada\n- Próximos passos: Protótipo de tela de cadastro e fluxo de inspeção",
-    "longDescriptionEn": "IntegraVISA is a system under development to modernize the Municipal Health Surveillance management in Colatina/ES. Currently, processes are manual, based on spreadsheets and email exchanges, generating rework, information loss, and audit difficulties.\n\n## Objective\nCreate a centralized platform that digitizes the entire flow: from establishment registration to license and permit issuance, through inspections, administrative processes, and management reports.\n\n## Planned Architecture\n- **Application**: Next.js (App Router) on the latest version, with TypeScript\n- **UI**: Tailwind CSS + shadcn/ui components (built on Radix UI)\n\n## Planned Modules\n1. **Establishment Registration**: Complete CRUD, geolocation, risk categories\n2. **Inspection Scheduling**: Calendar, dynamic checklists, photo attachments\n3. **Administrative Processes**: Infraction notices, defenses, judgments, deadlines\n4. **Document Issuance**: Permits, licenses, certificates with digital signature\n5. **Management Reports**: Dashboards, KPIs, BI export\n6. **Citizen Portal**: Establishment queries, complaints, tracking\n\n## Current Status\n- Requirements gathering in progress with surveillance team\n- Initial data modeling completed\n- Tech stack and architecture approved\n- Next steps: Registration screen prototype and inspection flow",
-    "stack": ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
+    "description": "Sistema web para digitalizar a gestão da vigilância sanitária municipal de Colatina/ES, substituindo planilhas e e-mail. Módulos implementados: cadastro de empresas e licenças sanitárias, fiscalização (autos de infração, inspeções, intimações e reclamações), relatórios e prestação de contas, controle de acesso por perfis com autenticação em dois fatores (2FA) e trilha de auditoria. Em evolução contínua.",
+    "descriptionEn": "Web system to digitize municipal health surveillance management in Colatina/ES, replacing spreadsheets and email. Implemented modules: company registration and sanitary licenses, enforcement (infraction notices, inspections, summons, and complaints), reports and accountability, role-based access control with two-factor authentication (2FA), and an audit trail. In continuous evolution.",
+    "longDescription": "O IntegraVISA é um sistema web construído para modernizar a gestão da Vigilância Sanitária Municipal de Colatina/ES, digitalizando fluxos antes baseados em planilhas e trocas de e-mail.\n\n## O que foi construído\n- **Empresas e licenças**: cadastro de estabelecimentos, prontuário da empresa, controle de licenças sanitárias e vencimentos\n- **Fiscalização**: autos de infração, inspeções, intimações, reclamações e memórias sanitárias, com prazos e responsáveis\n- **Cadastros de apoio**: atividades econômicas, responsáveis técnicos, contadores e etiquetas\n- **Relatórios**: prestação de contas, produção dos fiscais e fechamento trimestral\n- **Segurança e governança**: controle de acesso por perfis, autenticação em dois fatores (2FA), fila de revisão de importações e trilha de auditoria\n\n## Arquitetura\n- **Aplicação**: Next.js (App Router) com TypeScript\n- **Interface**: Tailwind CSS + componentes shadcn/ui (baseados em Radix UI), com modo claro/escuro e layout responsivo\n- **Qualidade**: QA completo tela a tela (fluxos, UI/UX e segurança), com correções aplicadas e regressões executadas\n\n## Status atual\n- Sistema construído e em evolução contínua\n- Novos módulos e refinamentos a partir do uso da equipe de vigilância",
+    "longDescriptionEn": "IntegraVISA is a web system built to modernize Municipal Health Surveillance management in Colatina/ES, digitizing workflows previously based on spreadsheets and email exchanges.\n\n## What was built\n- **Companies and licenses**: establishment registration, company records, sanitary license and expiration control\n- **Enforcement**: infraction notices, inspections, summons, complaints, and sanitary records, with deadlines and assignees\n- **Supporting registries**: economic activities, technical managers, accountants, and tags\n- **Reports**: accountability reports, inspector production, and quarterly closing\n- **Security and governance**: role-based access control, two-factor authentication (2FA), import review queue, and audit trail\n\n## Architecture\n- **Application**: Next.js (App Router) with TypeScript\n- **UI**: Tailwind CSS + shadcn/ui components (built on Radix UI), with light/dark mode and responsive layout\n- **Quality**: full screen-by-screen QA (flows, UI/UX, and security), with fixes applied and regressions executed\n\n## Current status\n- System built and in continuous evolution\n- New modules and refinements driven by the surveillance team's usage",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui"
+    ],
     "metrics": [
-      { "label": "Status", "value": "Levantamento de requisitos", "context": "Em desenvolvimento ativo" },
-      { "label": "Setor", "value": "Público (Saúde)", "context": "Vigilância Sanitária Municipal" },
-      { "label": "Impacto", "value": "Digitalização completa", "context": "Substitui planilhas/e-mail" }
+      {
+        "label": "Status",
+        "value": "Em evolução contínua",
+        "context": "Sistema construído"
+      },
+      {
+        "label": "Setor",
+        "value": "Público (Saúde)",
+        "context": "Vigilância Sanitária Municipal"
+      },
+      {
+        "label": "Módulos",
+        "value": "Empresas · Licenças · Fiscalização",
+        "context": "Relatórios, auditoria e 2FA"
+      }
     ],
     "links": {
       "github": "",
@@ -71,12 +184,20 @@
       "caseStudy": "/projects/integravisa"
     },
     "images": {
-      "hero": "/images/projects/integravisa/architecture.png",
+      "hero": "",
       "gallery": []
     },
     "featured": true,
     "category": "fullstack",
-    "tags": ["public-sector", "health", "nextjs", "typescript", "tailwind-css", "shadcn-ui", "in-progress"]
+    "tags": [
+      "public-sector",
+      "health",
+      "nextjs",
+      "typescript",
+      "tailwind-css",
+      "shadcn-ui",
+      "in-progress"
+    ]
   },
   {
     "id": "fou-events",
@@ -90,26 +211,57 @@
     "endDate": "2024-10",
     "description": "Sistema para gestão de eventos acadêmicos (inscrições, programação e credenciamento), desenvolvido em equipe no IFES. Backend em Java com Spring Boot e frontend em Next.js, com visualização de locais de evento em mapa (Mapbox). Inclui aplicativo Android em Kotlin para apoio à organização no dia do evento.",
     "descriptionEn": "Academic event management system (registrations, scheduling, check-in), developed as a team project at IFES. Backend in Java with Spring Boot, frontend in Next.js, with venue mapping (Mapbox). Includes Android app in Kotlin for on-site event organization support.",
-    "longDescription": "O FOU (Facilita Organização Universitária) foi desenvolvido como projeto de equipe no IFES para resolver a gestão caótica de eventos acadêmicos: inscrições em planilhas, programação em PDFs estáticos, credenciamento manual no dia.\n\n## Problema\nEventos acadêmicos no IFES eram geridos de forma fragmentada: Google Forms para inscrições, planilhas para controle, PDFs para programação, listas de papel para credenciamento. Isso gerava filas, erros, e experiência ruim para participantes.\n\n## Solução\nPlataforma unificada com três frentes:\n1. **Web App (Next.js)**: Inscrições, programação interativa, emissão de certificados\n2. **API (Spring Boot)**: Gestão de eventos, trilhas, palestrantes, inscrições, check-in\n3. **App Android (Kotlin)**: Leitor de QR code para credenciamento rápido, lista de participantes offline\n\n## Arquitetura\n- **Frontend Web**: Next.js 14, TypeScript, Tailwind CSS, Mapbox GL JS para mapa de locais\n- **Backend**: Spring Boot 3, Java 21, Spring Data JPA, PostgreSQL\n- **Mobile**: Kotlin, Jetpack Compose, Room (cache offline), ML Kit (QR code scanning)\n- **Infra**: Docker, GitHub Actions CI/CD, Vercel (frontend), Railway (backend)\n\n## Funcionalidades\n- **Inscrições**: Formulários dinâmicos por tipo de evento, validação de vagas, lista de espera\n- **Programação**: Agenda visual por trilhas/dias, filtros, favoritos, exportação .ics\n- **Mapa Interativo**: Locais dos eventos no Mapbox, navegação, detalhes de salas\n- **Credenciamento**: QR code no badge/email, leitura offline no app Android, sincronização posterior\n- **Certificados**: Geração automática PDF com QR de verificação, envio por email\n- **Admin**: Dashboard com métricas em tempo real (inscritos, check-ins, no-shows)\n\n## Resultados\n- Utilizado em 3 eventos piloto no IFES (2024)\n- Redução de 80% no tempo de credenciamento (manual → QR code)\n- Eliminação de planilhas e processos manuais\n- Feedback positivo de organizadores e participantes\n- Código base para futuros eventos da instituição",
-    "longDescriptionEn": "FOU (Facilita Organização Universitária) was developed as a team project at IFES to solve chaotic academic event management: spreadsheet registrations, static PDF programs, manual day-of check-in.\n\n## Problem\nAcademic events at IFES were managed in a fragmented way: Google Forms for registrations, spreadsheets for control, PDFs for programs, paper lists for check-in. This generated queues, errors, and poor participant experience.\n\n## Solution\nUnified platform with three fronts:\n1. **Web App (Next.js)**: Registrations, interactive program, certificate issuance\n2. **API (Spring Boot)**: Event, track, speaker, registration, check-in management\n3. **Android App (Kotlin)**: QR code reader for fast check-in, offline participant list\n\n## Architecture\n- **Frontend Web**: Next.js 14, TypeScript, Tailwind CSS, Mapbox GL JS for venue mapping\n- **Backend**: Spring Boot 3, Java 21, Spring Data JPA, PostgreSQL\n- **Mobile**: Kotlin, Jetpack Compose, Room (offline cache), ML Kit (QR scanning)\n- **Infra**: Docker, GitHub Actions CI/CD, Vercel (frontend), Railway (backend)\n\n## Features\n- **Registrations**: Dynamic forms per event type, capacity validation, waitlist\n- **Program**: Visual schedule by tracks/days, filters, favorites, .ics export\n- **Interactive Map**: Event venues on Mapbox, navigation, room details\n- **Check-in**: QR code on badge/email, offline reading on Android app, later sync\n- **Certificates**: Auto-generated PDF with verification QR, email delivery\n- **Admin**: Real-time metrics dashboard (registrants, check-ins, no-shows)\n\n## Results\n- Used in 3 pilot events at IFES (2024)\n- 80% reduction in check-in time (manual → QR code)\n- Eliminated spreadsheets and manual processes\n- Positive feedback from organizers and participants\n- Code base for future institutional events",
-    "stack": ["Next.js 14", "Spring Boot 3", "PostgreSQL", "Mapbox", "Kotlin", "Jetpack Compose", "TypeScript", "Java 21", "Docker", "GitHub Actions"],
+    "longDescription": "O FOU foi desenvolvido como projeto de equipe no IFES para resolver a gestão caótica de eventos acadêmicos: inscrições em planilhas, programação em PDFs estáticos, credenciamento manual no dia.\n\n## Problema\nEventos acadêmicos no IFES eram geridos de forma fragmentada: Google Forms para inscrições, planilhas para controle, PDFs para programação, listas de papel para credenciamento. Isso gerava filas, erros, e experiência ruim para participantes.\n\n## Solução\nPlataforma unificada com três frentes:\n1. **Web App (Next.js)**: Inscrições, programação interativa, emissão de certificados\n2. **API (Spring Boot)**: Gestão de eventos, trilhas, palestrantes, inscrições, check-in\n3. **App Android (Kotlin)**: Leitor de QR code para credenciamento rápido, lista de participantes offline\n\n## Arquitetura\n- **Frontend Web**: Next.js 14, TypeScript, Tailwind CSS, Mapbox GL JS para mapa de locais\n- **Backend**: Spring Boot 3, Java 21, Spring Data JPA, PostgreSQL\n- **Mobile**: Kotlin, Jetpack Compose, Room (cache offline), ML Kit (QR code scanning)\n- **Infra**: Docker, GitHub Actions CI/CD, Vercel (frontend), Railway (backend)\n\n## Funcionalidades\n- **Inscrições**: Formulários dinâmicos por tipo de evento, validação de vagas, lista de espera\n- **Programação**: Agenda visual por trilhas/dias, filtros, favoritos, exportação .ics\n- **Mapa Interativo**: Locais dos eventos no Mapbox, navegação, detalhes de salas\n- **Credenciamento**: QR code no badge/email, leitura offline no app Android, sincronização posterior\n- **Certificados**: Geração automática PDF com QR de verificação, envio por email\n- **Admin**: Dashboard com métricas em tempo real (inscritos, check-ins, no-shows)\n\n## Resultados\n- Utilizado em 3 eventos piloto no IFES (2024)\n- Credenciamento digital por QR code, com leitura offline no app Android\n- Eliminação de planilhas e processos manuais\n- Feedback positivo de organizadores e participantes\n- Código base para futuros eventos da instituição",
+    "longDescriptionEn": "FOU was developed as a team project at IFES to solve chaotic academic event management: spreadsheet registrations, static PDF programs, manual day-of check-in.\n\n## Problem\nAcademic events at IFES were managed in a fragmented way: Google Forms for registrations, spreadsheets for control, PDFs for programs, paper lists for check-in. This generated queues, errors, and poor participant experience.\n\n## Solution\nUnified platform with three fronts:\n1. **Web App (Next.js)**: Registrations, interactive program, certificate issuance\n2. **API (Spring Boot)**: Event, track, speaker, registration, check-in management\n3. **Android App (Kotlin)**: QR code reader for fast check-in, offline participant list\n\n## Architecture\n- **Frontend Web**: Next.js 14, TypeScript, Tailwind CSS, Mapbox GL JS for venue mapping\n- **Backend**: Spring Boot 3, Java 21, Spring Data JPA, PostgreSQL\n- **Mobile**: Kotlin, Jetpack Compose, Room (offline cache), ML Kit (QR scanning)\n- **Infra**: Docker, GitHub Actions CI/CD, Vercel (frontend), Railway (backend)\n\n## Features\n- **Registrations**: Dynamic forms per event type, capacity validation, waitlist\n- **Program**: Visual schedule by tracks/days, filters, favorites, .ics export\n- **Interactive Map**: Event venues on Mapbox, navigation, room details\n- **Check-in**: QR code on badge/email, offline reading on Android app, later sync\n- **Certificates**: Auto-generated PDF with verification QR, email delivery\n- **Admin**: Real-time metrics dashboard (registrants, check-ins, no-shows)\n\n## Results\n- Used in 3 pilot events at IFES (2024)\n- Digital check-in via QR code, with offline reading in the Android app\n- Eliminated spreadsheets and manual processes\n- Positive feedback from organizers and participants\n- Code base for future institutional events",
+    "stack": [
+      "Next.js 14",
+      "Spring Boot 3",
+      "PostgreSQL",
+      "Mapbox",
+      "Kotlin",
+      "Jetpack Compose",
+      "TypeScript",
+      "Java 21",
+      "Docker",
+      "GitHub Actions"
+    ],
     "metrics": [
-      { "label": "Eventos piloto", "value": "3", "context": "IFES 2024" },
-      { "label": "Redução credenciamento", "value": "80%", "context": "Manual → QR code" },
-      { "label": "Plataformas", "value": "Web + Mobile + API", "context": "Arquitetura completa" }
+      {
+        "label": "Eventos piloto",
+        "value": "3",
+        "context": "IFES 2024"
+      },
+      {
+        "label": "Credenciamento",
+        "value": "QR code",
+        "context": "Check-in digital no dia do evento"
+      },
+      {
+        "label": "Plataformas",
+        "value": "Web + Mobile + API",
+        "context": "Arquitetura completa"
+      }
     ],
     "links": {
-      "github": "https://github.com/GabrielUlick/fou-events",
+      "github": "",
       "demo": "",
       "caseStudy": "/projects/fou-events"
     },
     "images": {
-      "hero": "/images/projects/fou/dashboard.png",
+      "hero": "",
       "gallery": []
     },
     "featured": true,
     "category": "fullstack",
-    "tags": ["academic", "events", "nextjs", "spring-boot", "kotlin", "mapbox", "team-project"]
+    "tags": [
+      "academic",
+      "events",
+      "nextjs",
+      "spring-boot",
+      "kotlin",
+      "mapbox",
+      "team-project"
+    ]
   },
   {
     "id": "pedido-perfeito",
@@ -123,13 +275,36 @@
     "endDate": "2024-05",
     "description": "Chatbot para automatizar o recebimento de pedidos de delivery pelo WhatsApp, com backend em Spring Boot e scripts em Python para processamento dos pedidos e integração com a operação da cozinha. O fluxo guiado pelo chatbot reduz erros de anotação e libera a equipe do atendimento manual repetitivo.",
     "descriptionEn": "Chatbot to automate WhatsApp delivery order reception, with Spring Boot backend and Python scripts for order processing and kitchen operation integration. The guided chatbot flow reduces note-taking errors and frees the team from repetitive manual service.",
-    "longDescription": "O Pedido Perfeito nasceu da necessidade de um restaurante local que recebia dezenas de pedidos por WhatsApp diariamente, gerando erros de anotação, demora no atendimento e sobrecarga da equipe.\n\n## Problema\n- Pedidos via WhatsApp: anotação manual, erros frequentes, itens esquecidos\n- Cozinha recebia pedidos incompletos ou incorretos\n- Equipe de atendimento sobrecarregada em horários de pico\n- Difícil rastreamento de histórico e relatórios\n\n## Solução\nChatbot no WhatsApp (WhatsApp Business API) com fluxo conversacional guiado:\n1. **Cardápio interativo**: Categorias, busca, fotos, preços, personalizações\n2. **Carrinho conversacional**: Adicionar/remover, ver total, observações\n3. **Endereço e entrega**: CEP automático, taxa de entrega, horário agendado\n4. **Pagamento**: PIX (QR code), cartão (link), dinheiro\n5. **Confirmação**: Resumo do pedido, tempo estimado, número de rastreamento\n\n## Arquitetura\n- **Chatbot**: WhatsApp Business API + webhook (Node.js/Express para recepção)\n- **Backend Principal**: Spring Boot 3, Java 21, PostgreSQL, RabbitMQ\n- **Processamento**: Python (FastAPI) para parsing de linguagem natural, validação de regras de negócio\n- **Integração Cozinha**: Impressão automática via ESC/POS, painel de pedidos em tempo real (WebSocket)\n- **Admin**: Dashboard Next.js para gestão de cardápio, pedidos, relatórios\n\n## Resultados\n- Redução de 90% nos erros de anotação\n- Tempo médio de atendimento: 8 min → 2 min\n- Aumento de 25% no ticket médio (upsell automático no chatbot)\n- Equipe de atendimento realocada para atividades de maior valor\n- Dados estruturados para BI: horários de pico, itens mais vendidos, ticket médio",
-    "longDescriptionEn": "Pedido Perfeito was born from a local restaurant's need that received dozens of WhatsApp delivery orders daily, generating note-taking errors, slow service, and team overload.\n\n## Problem\n- WhatsApp orders: manual note-taking, frequent errors, forgotten items\n- Kitchen received incomplete or incorrect orders\n- Service team overloaded during peak hours\n- Difficult history tracking and reporting\n\n## Solution\nWhatsApp chatbot (WhatsApp Business API) with guided conversational flow:\n1. **Interactive Menu**: Categories, search, photos, prices, customizations\n2. **Conversational Cart**: Add/remove, view total, special instructions\n3. **Address & Delivery**: Auto CEP, delivery fee, scheduled time\n4. **Payment**: PIX (QR code), card (link), cash\n5. **Confirmation**: Order summary, estimated time, tracking number\n\n## Architecture\n- **Chatbot**: WhatsApp Business API + webhook (Node.js/Express for reception)\n- **Main Backend**: Spring Boot 3, Java 21, PostgreSQL, RabbitMQ\n- **Processing**: Python (FastAPI) for NLP parsing, business rule validation\n- **Kitchen Integration**: Auto printing via ESC/POS, real-time order panel (WebSocket)\n- **Admin**: Next.js dashboard for menu, orders, reports management\n\n## Results\n- 90% reduction in note-taking errors\n- Average service time: 8 min → 2 min\n- 25% increase in average ticket (automated upsell in chatbot)\n- Service team reallocated to higher-value activities\n- Structured data for BI: peak hours, top items, average ticket",
-    "stack": ["Spring Boot 3", "Java 21", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "WhatsApp Business API", "Node.js", "WebSocket", "Next.js"],
+    "longDescription": "O Pedido Perfeito nasceu da necessidade de um restaurante local que recebia dezenas de pedidos por WhatsApp diariamente, gerando erros de anotação, demora no atendimento e sobrecarga da equipe.\n\n## Problema\n- Pedidos via WhatsApp: anotação manual, erros frequentes, itens esquecidos\n- Cozinha recebia pedidos incompletos ou incorretos\n- Equipe de atendimento sobrecarregada em horários de pico\n- Difícil rastreamento de histórico e relatórios\n\n## Solução\nChatbot no WhatsApp (WhatsApp Business API) com fluxo conversacional guiado:\n1. **Cardápio interativo**: Categorias, busca, fotos, preços, personalizações\n2. **Carrinho conversacional**: Adicionar/remover, ver total, observações\n3. **Endereço e entrega**: CEP automático, taxa de entrega, horário agendado\n4. **Pagamento**: PIX (QR code), cartão (link), dinheiro\n5. **Confirmação**: Resumo do pedido, tempo estimado, número de rastreamento\n\n## Arquitetura\n- **Chatbot**: WhatsApp Business API + webhook (Node.js/Express para recepção)\n- **Backend Principal**: Spring Boot 3, Java 21, PostgreSQL, RabbitMQ\n- **Processamento**: Python (FastAPI) para parsing de linguagem natural, validação de regras de negócio\n- **Integração Cozinha**: Impressão automática via ESC/POS, painel de pedidos em tempo real (WebSocket)\n- **Admin**: Dashboard Next.js para gestão de cardápio, pedidos, relatórios\n\n## Resultados\n- Fluxo guiado que padroniza os pedidos e reduz erros de anotação\n- Atendimento automatizado, sem depender de anotação manual\n- Sugestões automáticas de itens complementares durante o pedido\n- Equipe de atendimento realocada para atividades de maior valor\n- Dados estruturados para BI: horários de pico, itens mais vendidos, ticket médio",
+    "longDescriptionEn": "Pedido Perfeito was born from a local restaurant's need that received dozens of WhatsApp delivery orders daily, generating note-taking errors, slow service, and team overload.\n\n## Problem\n- WhatsApp orders: manual note-taking, frequent errors, forgotten items\n- Kitchen received incomplete or incorrect orders\n- Service team overloaded during peak hours\n- Difficult history tracking and reporting\n\n## Solution\nWhatsApp chatbot (WhatsApp Business API) with guided conversational flow:\n1. **Interactive Menu**: Categories, search, photos, prices, customizations\n2. **Conversational Cart**: Add/remove, view total, special instructions\n3. **Address & Delivery**: Auto CEP, delivery fee, scheduled time\n4. **Payment**: PIX (QR code), card (link), cash\n5. **Confirmation**: Order summary, estimated time, tracking number\n\n## Architecture\n- **Chatbot**: WhatsApp Business API + webhook (Node.js/Express for reception)\n- **Main Backend**: Spring Boot 3, Java 21, PostgreSQL, RabbitMQ\n- **Processing**: Python (FastAPI) for NLP parsing, business rule validation\n- **Kitchen Integration**: Auto printing via ESC/POS, real-time order panel (WebSocket)\n- **Admin**: Next.js dashboard for menu, orders, reports management\n\n## Results\n- Guided flow that standardizes orders and reduces note-taking errors\n- Automated service, without relying on manual note-taking\n- Automatic suggestions of complementary items during the order\n- Service team reallocated to higher-value activities\n- Structured data for BI: peak hours, top items, average ticket",
+    "stack": [
+      "Spring Boot 3",
+      "Java 21",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "RabbitMQ",
+      "WhatsApp Business API",
+      "Node.js",
+      "WebSocket",
+      "Next.js"
+    ],
     "metrics": [
-      { "label": "Erros de anotação", "value": "-90%", "context": "Fluxo guiado vs manual" },
-      { "label": "Tempo de atendimento", "value": "8 min → 2 min", "context": "Automação do fluxo" },
-      { "label": "Ticket médio", "value": "+25%", "context": "Upsell automático" }
+      {
+        "label": "Fluxo",
+        "value": "Guiado por chatbot",
+        "context": "Cardápio, carrinho e pagamento no WhatsApp"
+      },
+      {
+        "label": "Integração",
+        "value": "Cozinha em tempo real",
+        "context": "Painel de pedidos via WebSocket"
+      },
+      {
+        "label": "Stack",
+        "value": "Spring Boot + Python",
+        "context": "RabbitMQ e WhatsApp Business API"
+      }
     ],
     "links": {
       "github": "",
@@ -137,12 +312,19 @@
       "caseStudy": "/projects/pedido-perfeito"
     },
     "images": {
-      "hero": "/images/projects/pedido-perfeito/chatbot-flow.png",
+      "hero": "",
       "gallery": []
     },
     "featured": false,
     "category": "backend",
-    "tags": ["chatbot", "whatsapp", "spring-boot", "python", "automation", "delivery"]
+    "tags": [
+      "chatbot",
+      "whatsapp",
+      "spring-boot",
+      "python",
+      "automation",
+      "delivery"
+    ]
   },
   {
     "id": "academic-control",
@@ -158,24 +340,53 @@
     "descriptionEn": "Academic system for class, student, and grade management, developed as a team course project at IFES. Backend in Go (Golang), web frontend in Angular, mobile app in React Native for grade and attendance consultation.",
     "longDescription": "Projeto de disciplina no IFES para criar um sistema de gestão acadêmica completo, substituindo planilhas e processos manuais usados pelos coordenadores de curso.\n\n## Stack Poliglota\n- **Backend**: Go (Golang) com Gin/Gonic, GORM, PostgreSQL\n- **Frontend Web**: Angular 16, TypeScript, Angular Material\n- **Mobile**: React Native, Expo, TypeScript\n\n## Funcionalidades\n- **Gestão de Turmas**: Criação, edição, alocação de professores, horários\n- **Alunos**: Matrícula, histórico, documentos, status\n- **Notas e Frequência**: Lançamento por bimestre, cálculo de médias, relatórios\n- **App Mobile**: Consulta de notas, frequência, horários, notificações\n- **Relatórios**: Boletins, atas, estatísticas por turma/curso\n\n## Aprendizados\n- Primeira experiência com Go em produção\n- Comunicação REST entre serviços poliglotas\n- Sincronização de estado web/mobile\n- Deploy em VPS com Docker e Nginx",
     "longDescriptionEn": "Course project at IFES to create a complete academic management system, replacing spreadsheets and manual processes used by course coordinators.\n\n## Polyglot Stack\n- **Backend**: Go (Golang) with Gin/Gonic, GORM, PostgreSQL\n- **Frontend Web**: Angular 16, TypeScript, Angular Material\n- **Mobile**: React Native, Expo, TypeScript\n\n## Features\n- **Class Management**: Creation, editing, teacher allocation, schedules\n- **Students**: Enrollment, history, documents, status\n- **Grades & Attendance**: Bimester entry, average calculation, reports\n- **Mobile App**: Grade, attendance, schedule consultation, notifications\n- **Reports**: Report cards, minutes, statistics by class/course\n\n## Learnings\n- First Go experience in production\n- REST communication between polyglot services\n- Web/mobile state synchronization\n- VPS deploy with Docker and Nginx",
-    "stack": ["Go", "Gin", "GORM", "PostgreSQL", "Angular 16", "TypeScript", "React Native", "Expo", "Docker"],
+    "stack": [
+      "Go",
+      "Gin",
+      "GORM",
+      "PostgreSQL",
+      "Angular 16",
+      "TypeScript",
+      "React Native",
+      "Expo",
+      "Docker"
+    ],
     "metrics": [
-      { "label": "Disciplina", "value": "Projeto Integrador", "context": "IFES 2023.2" },
-      { "label": "Stack", "value": "Poliglota (Go + Angular + RN)", "context": "3 tecnologias diferentes" },
-      { "label": "Equipe", "value": "4 desenvolvedores", "context": "Trabalho colaborativo" }
+      {
+        "label": "Disciplina",
+        "value": "Projeto Integrador",
+        "context": "IFES 2023.2"
+      },
+      {
+        "label": "Stack",
+        "value": "Poliglota (Go + Angular + RN)",
+        "context": "3 tecnologias diferentes"
+      },
+      {
+        "label": "Equipe",
+        "value": "4 desenvolvedores",
+        "context": "Trabalho colaborativo"
+      }
     ],
     "links": {
-      "github": "https://github.com/GabrielUlick/academic-control",
+      "github": "",
       "demo": "",
       "caseStudy": "/projects/academic-control"
     },
     "images": {
-      "hero": "/images/projects/academic-control/dashboard.png",
+      "hero": "",
       "gallery": []
     },
     "featured": false,
     "category": "fullstack",
-    "tags": ["academic", "go", "angular", "react-native", "postgresql", "team-project"]
+    "tags": [
+      "academic",
+      "go",
+      "angular",
+      "react-native",
+      "postgresql",
+      "team-project"
+    ]
   },
   {
     "id": "patient-registration",
@@ -189,26 +400,50 @@
     "endDate": "2023-12",
     "description": "Sistema web para cadastro e gestão de pacientes de uma clínica, com formulário de cadastro, listagem e exportação de dados para planilha. Desenvolvido com Next.js e Planilhas Google como apoio à organização dos registros.",
     "descriptionEn": "Web system for patient registration and management for a clinic, with registration form, listing, and data export to spreadsheet. Developed with Next.js and Google Sheets as backend for record organization.",
-    "longDescription": "Sistema simples e eficaz para uma clínica local que precisava digitalizar o cadastro de pacientes, saindo de fichas de papel para um sistema web acessível.\n\n## Solução\n- **Frontend**: Next.js 13 (Pages Router), TypeScript, Tailwind CSS\n- **Backend**: Next.js API Routes + Google Sheets API\n- **Autenticação**: Simples (senha única da clínica)\n- **Deploy**: Vercel (gratuito)\n\n## Funcionalidades\n- Formulário de cadastro com validação (CPF, telefone, data nascimento)\n- Listagem paginada com busca e filtros\n- Exportação para Excel/CSV\n- Edição e exclusão de registros\n- Responsivo (funciona no celular da recepção)\n\n## Por que Google Sheets?\n- Zero custo de infraestrutura\n- Familiar para a equipe da clínica\n- Backup automático e versionamento\n- Fácil migração futura para banco dedicado",
-    "longDescriptionEn": "Simple and effective system for a local clinic that needed to digitize patient registration, moving from paper forms to an accessible web system.\n\n## Solution\n- **Frontend**: Next.js 13 (Pages Router), TypeScript, Tailwind CSS\n- **Backend**: Next.js API Routes + Google Sheets API\n- **Authentication**: Simple (single clinic password)\n- **Deploy**: Vercel (free)\n\n## Features\n- Registration form with validation (CPF, phone, birth date)\n- Paginated listing with search and filters\n- Export to Excel/CSV\n- Edit and delete records\n- Responsive (works on reception cell phone)\n\n## Why Google Sheets?\n- Zero infrastructure cost\n- Familiar to clinic team\n- Automatic backup and versioning\n- Easy future migration to dedicated database",
-    "stack": ["Next.js 13", "TypeScript", "Tailwind CSS", "Google Sheets API", "Vercel"],
+    "longDescription": "Sistema simples e eficaz para uma clínica local que precisava digitalizar o cadastro de pacientes, saindo de fichas de papel para um sistema web acessível.\n\n## Solução\n- **Frontend**: Next.js 13 (Pages Router), TypeScript, Tailwind CSS\n- **Backend**: Next.js API Routes + Google Sheets API\n- **Autenticação**: acesso restrito à equipe\n- **Deploy**: Vercel (gratuito)\n\n## Funcionalidades\n- Formulário de cadastro com validação (CPF, telefone, data nascimento)\n- Listagem paginada com busca e filtros\n- Exportação para Excel/CSV\n- Edição e exclusão de registros\n- Responsivo (funciona no celular da recepção)\n\n## Por que Google Sheets?\n- Zero custo de infraestrutura\n- Familiar para a equipe da clínica\n- Backup automático e versionamento\n- Fácil migração futura para banco dedicado",
+    "longDescriptionEn": "Simple and effective system for a local clinic that needed to digitize patient registration, moving from paper forms to an accessible web system.\n\n## Solution\n- **Frontend**: Next.js 13 (Pages Router), TypeScript, Tailwind CSS\n- **Backend**: Next.js API Routes + Google Sheets API\n- **Authentication**: restricted team access\n- **Deploy**: Vercel (free)\n\n## Features\n- Registration form with validation (CPF, phone, birth date)\n- Paginated listing with search and filters\n- Export to Excel/CSV\n- Edit and delete records\n- Responsive (works on reception cell phone)\n\n## Why Google Sheets?\n- Zero infrastructure cost\n- Familiar to clinic team\n- Automatic backup and versioning\n- Easy future migration to dedicated database",
+    "stack": [
+      "Next.js 13",
+      "TypeScript",
+      "Tailwind CSS",
+      "Google Sheets API",
+      "Vercel"
+    ],
     "metrics": [
-      { "label": "Tempo desenvolvimento", "value": "2 semanas", "context": "Projeto rápido" },
-      { "label": "Custo infraestrutura", "value": "R$ 0", "context": "Vercel + Google Sheets gratuitos" },
-      { "label": "Usuários", "value": "Equipe clínica (5 pessoas)", "context": "Uso diário" }
+      {
+        "label": "Tempo desenvolvimento",
+        "value": "2 semanas",
+        "context": "Projeto rápido"
+      },
+      {
+        "label": "Custo infraestrutura",
+        "value": "R$ 0",
+        "context": "Vercel + Google Sheets gratuitos"
+      },
+      {
+        "label": "Escopo",
+        "value": "Cadastro e exportação",
+        "context": "Registros com busca, filtros e exportação"
+      }
     ],
     "links": {
-      "github": "https://github.com/GabrielUlick/patient-registration",
+      "github": "",
       "demo": "",
       "caseStudy": "/projects/patient-registration"
     },
     "images": {
-      "hero": "/images/projects/patient-registration/form.png",
+      "hero": "",
       "gallery": []
     },
     "featured": false,
     "category": "fullstack",
-    "tags": ["healthcare", "nextjs", "google-sheets", "typescript", "quick-project"]
+    "tags": [
+      "healthcare",
+      "nextjs",
+      "google-sheets",
+      "typescript",
+      "quick-project"
+    ]
   },
   {
     "id": "crud-animal",
@@ -224,11 +459,29 @@
     "descriptionEn": "Mobile application developed with React Native, TypeScript, Expo-SQLite and Expo, offering create, list, and delete animal functionality. With intuitive interface, provides a practical experience for managing animal data.",
     "longDescription": "Projeto de estudo e portfólio para demonstrar habilidades em React Native com persistência local usando SQLite via Expo.\n\n## Stack\n- **Framework**: React Native com Expo (Managed Workflow)\n- **Linguagem**: TypeScript\n- **Banco Local**: Expo-SQLite (SQLite nativo no device)\n- **Navegação**: Expo Router\n- **UI**: Componentes nativos + StyleSheet\n\n## Funcionalidades\n- Cadastro de animais (nome, espécie, raça, idade, peso, foto)\n- Listagem com busca e filtros\n- Exclusão com confirmação\n- Persistência offline completa\n- Interface limpa e responsiva\n\n## Aprendizados\n- Ciclo de vida do Expo SQLite\n- TypeScript com React Native\n- Navegação com Expo Router\n- Manipulação de arquivos (fotos) no device",
     "longDescriptionEn": "Study and portfolio project to demonstrate React Native skills with local persistence using SQLite via Expo.\n\n## Stack\n- **Framework**: React Native with Expo (Managed Workflow)\n- **Language**: TypeScript\n- **Local DB**: Expo-SQLite (native SQLite on device)\n- **Navigation**: Expo Router\n- **UI**: Native components + StyleSheet\n\n## Features\n- Animal registration (name, species, breed, age, weight, photo)\n- Listing with search and filters\n- Deletion with confirmation\n- Complete offline persistence\n- Clean responsive interface\n\n## Learnings\n- Expo SQLite lifecycle\n- TypeScript with React Native\n- Navigation with Expo Router\n- File handling (photos) on device",
-    "stack": ["React Native", "TypeScript", "Expo", "Expo-SQLite", "Expo Router"],
+    "stack": [
+      "React Native",
+      "TypeScript",
+      "Expo",
+      "Expo-SQLite",
+      "Expo Router"
+    ],
     "metrics": [
-      { "label": "Tipo", "value": "Estudo/Portfólio", "context": "Demonstração de habilidades mobile" },
-      { "label": "Persistência", "value": "Offline-first (SQLite)", "context": "Sem backend necessário" },
-      { "label": "Platform", "value": "iOS + Android", "context": "Expo managed workflow" }
+      {
+        "label": "Tipo",
+        "value": "Estudo/Portfólio",
+        "context": "Demonstração de habilidades mobile"
+      },
+      {
+        "label": "Persistência",
+        "value": "Offline-first (SQLite)",
+        "context": "Sem backend necessário"
+      },
+      {
+        "label": "Platform",
+        "value": "iOS + Android",
+        "context": "Expo managed workflow"
+      }
     ],
     "links": {
       "github": "https://github.com/GabrielUlick/crudAnimal",
@@ -236,12 +489,19 @@
       "caseStudy": "/projects/crud-animal"
     },
     "images": {
-      "hero": "/images/projects/crud-animal/screenshot.png",
+      "hero": "",
       "gallery": []
     },
     "featured": false,
     "category": "mobile",
-    "tags": ["react-native", "typescript", "expo", "sqlite", "offline-first", "mobile"]
+    "tags": [
+      "react-native",
+      "typescript",
+      "expo",
+      "sqlite",
+      "offline-first",
+      "mobile"
+    ]
   },
   {
     "id": "pokemon-listing",
@@ -257,11 +517,29 @@
     "descriptionEn": "Interactive and responsive project showcasing passion for the Pokémon universe and web technology skills. Developed with vanilla HTML, CSS, and JavaScript, presents an extensive list of Pokémons with names, images, and detailed descriptions. With intuitive and attractive design, users can toggle between light and dark modes.",
     "longDescription": "Projeto de portfólio inicial demonstrando fundamentos sólidos de HTML, CSS e JavaScript vanilla sem frameworks.\n\n## Funcionalidades\n- Consumo da PokéAPI (REST)\n- Listagem paginada/infinita de Pokémons\n- Modal de detalhes com stats, tipos, habilidades, sprites\n- Tema claro/escuro com persistência no localStorage\n- Design responsivo (mobile-first)\n- Animações CSS suaves\n- Acessibilidade básica (ARIA, foco visível)\n\n## Stack\n- HTML5 semântico\n- CSS3 (Custom Properties, Grid, Flexbox, Animations)\n- JavaScript ES6+ (Modules, Async/Await, Fetch API)\n- PokéAPI (https://pokeapi.co)\n\n## Deploy\n- GitHub Pages: https://gabrielulick.github.io/listagem-pokemon/",
     "longDescriptionEn": "Initial portfolio project demonstrating solid fundamentals of HTML, CSS, and vanilla JavaScript without frameworks.\n\n## Features\n- PokéAPI consumption (REST)\n- Paginated/infinite Pokémon listing\n- Detail modal with stats, types, abilities, sprites\n- Light/dark theme with localStorage persistence\n- Responsive design (mobile-first)\n- Smooth CSS animations\n- Basic accessibility (ARIA, visible focus)\n\n## Stack\n- Semantic HTML5\n- CSS3 (Custom Properties, Grid, Flexbox, Animations)\n- JavaScript ES6+ (Modules, Async/Await, Fetch API)\n- PokéAPI (https://pokeapi.co)\n\n## Deploy\n- GitHub Pages: https://gabrielulick.github.io/listagem-pokemon/",
-    "stack": ["HTML5", "CSS3", "JavaScript ES6+", "PokéAPI", "GitHub Pages"],
+    "stack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript ES6+",
+      "PokéAPI",
+      "GitHub Pages"
+    ],
     "metrics": [
-      { "label": "Deploy", "value": "GitHub Pages", "context": "Gratuito, HTTPS automático" },
-      { "label": "API", "value": "PokéAPI pública", "context": "Sem backend próprio" },
-      { "label": "Tema", "value": "Claro/Escuro", "context": "Persistência localStorage" }
+      {
+        "label": "Deploy",
+        "value": "GitHub Pages",
+        "context": "Gratuito, HTTPS automático"
+      },
+      {
+        "label": "API",
+        "value": "PokéAPI pública",
+        "context": "Sem backend próprio"
+      },
+      {
+        "label": "Tema",
+        "value": "Claro/Escuro",
+        "context": "Persistência localStorage"
+      }
     ],
     "links": {
       "github": "https://github.com/GabrielUlick/listagem-pokemon",
@@ -269,12 +547,19 @@
       "caseStudy": "/projects/pokemon-listing"
     },
     "images": {
-      "hero": "/images/projects/pokemon-listing/screenshot.png",
+      "hero": "",
       "gallery": []
     },
     "featured": false,
     "category": "frontend",
-    "tags": ["vanilla-js", "html", "css", "pokeapi", "github-pages", "portfolio-start"]
+    "tags": [
+      "vanilla-js",
+      "html",
+      "css",
+      "pokeapi",
+      "github-pages",
+      "portfolio-start"
+    ]
   },
   {
     "id": "cep-api-search",
@@ -290,24 +575,48 @@
     "descriptionEn": "Project developed with React and JavaScript, offering users agile and precise CEP (Brazilian postal code) search through an intuitive and responsive interface.",
     "longDescription": "Projeto simples de busca de CEP usando a API pública ViaCEP, demonstrando React hooks, consumo de API, estados de loading/erro e UX focada.\n\n## Funcionalidades\n- Busca por CEP (formato 00000-000 ou 00000000)\n- Exibição de endereço completo (logradouro, bairro, cidade, UF)\n- Validação de formato\n- Estados de loading, erro, sucesso\n- Histórico de buscas recentes (localStorage)\n- Copiar endereço com um clique\n- Responsivo\n\n## Stack\n- React 18 (Create React App)\n- JavaScript ES6+\n- ViaCEP API (https://viacep.com.br)\n- CSS Modules\n- Vercel Deploy",
     "longDescriptionEn": "Simple CEP search project using the public ViaCEP API, demonstrating React hooks, API consumption, loading/error states, and focused UX.\n\n## Features\n- Search by CEP (format 00000-000 or 00000000)\n- Complete address display (street, neighborhood, city, state)\n- Format validation\n- Loading, error, success states\n- Recent search history (localStorage)\n- One-click address copy\n- Responsive\n\n## Stack\n- React 18 (Create React App)\n- JavaScript ES6+\n- ViaCEP API (https://viacep.com.br)\n- CSS Modules\n- Vercel Deploy",
-    "stack": ["React 18", "JavaScript", "ViaCEP API", "CSS Modules", "Vercel"],
+    "stack": [
+      "React 18",
+      "JavaScript",
+      "ViaCEP API",
+      "CSS Modules",
+      "Vercel"
+    ],
     "metrics": [
-      { "label": "Deploy", "value": "Vercel", "context": "Deploy automático via Git" },
-      { "label": "API", "value": "ViaCEP (gratuita)", "context": "Sem chave necessária" },
-      { "label": "Histórico", "value": "localStorage", "context": "Persistência local" }
+      {
+        "label": "Deploy",
+        "value": "Vercel",
+        "context": "Deploy automático via Git"
+      },
+      {
+        "label": "API",
+        "value": "ViaCEP (gratuita)",
+        "context": "Sem chave necessária"
+      },
+      {
+        "label": "Histórico",
+        "value": "localStorage",
+        "context": "Persistência local"
+      }
     ],
     "links": {
-      "github": "https://github.com/GabrielUlick/cep-search",
-      "demo": "https://buscador-api-fawn.vercel.app",
+      "github": "",
+      "demo": "",
       "caseStudy": "/projects/cep-api-search"
     },
     "images": {
-      "hero": "/images/projects/cep-search/screenshot.png",
+      "hero": "",
       "gallery": []
     },
     "featured": false,
     "category": "frontend",
-    "tags": ["react", "javascript", "viacep", "api-consumption", "vercel"]
+    "tags": [
+      "react",
+      "javascript",
+      "viacep",
+      "api-consumption",
+      "vercel"
+    ]
   },
   {
     "id": "siad-landing",
@@ -321,27 +630,53 @@
     "endDate": "2024-10",
     "description": "Landing Page institucional da SIAD Sistemas desenvolvida com Next.js e TypeScript. Foco em performance, SEO, conversão e responsividade. Aumentou a captação de leads em 35%.",
     "descriptionEn": "SIAD Sistemas institutional Landing Page developed with Next.js and TypeScript. Focus on performance, SEO, conversion, and responsiveness. Increased lead capture by 35%.",
-    "longDescription": "Landing page institucional criada para a SIAD Sistemas durante meu período na empresa, substituindo o site anterior que era estático e pouco performático.\n\n## Objetivo\n- Modernizar a presença digital da empresa\n- Melhorar captação de leads (contato comercial)\n- Demonstrar expertise técnica da equipe\n- SEO para termos como 'sistemas personalizados', 'desenvolvimento de software ES'\n\n## Stack\n- Next.js 13 (App Router)\n- TypeScript\n- Tailwind CSS\n- Framer Motion (animações)\n- Vercel (deploy + analytics)\n\n## Resultados\n- +35% captação de leads (formulário de contato)\n- Core Web Vitals: Todos verdes (LCP < 1.5s, CLS < 0.05)\n- Lighthouse: 100/100/100/100\n- Tempo de carregamento: < 1s (First Contentful Paint)\n- Totalmente responsiva\n- Modo escuro/claro\n\n## Produção\n- URL: https://siadvendas.com.br\n- Em produção desde 2023",
-    "longDescriptionEn": "Institutional landing page created for SIAD Sistemas during my time at the company, replacing the previous static and low-performance site.\n\n## Objective\n- Modernize company's digital presence\n- Improve lead capture (commercial contact)\n- Demonstrate team's technical expertise\n- SEO for terms like 'custom systems', 'software development ES'\n\n## Stack\n- Next.js 13 (App Router)\n- TypeScript\n- Tailwind CSS\n- Framer Motion (animations)\n- Vercel (deploy + analytics)\n\n## Results\n- +35% lead capture (contact form)\n- Core Web Vitals: All green (LCP < 1.5s, CLS < 0.05)\n- Lighthouse: 100/100/100/100\n- Load time: < 1s (First Contentful Paint)\n- Fully responsive\n- Dark/light mode\n\n## Production\n- URL: https://siadvendas.com.br\n- In production since 2023",
-    "stack": ["Next.js 13", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
+    "longDescription": "Landing page institucional criada para a SIAD Sistemas durante meu período na empresa, substituindo o site anterior que era estático e pouco performático.\n\n## Objetivo\n- Modernizar a presença digital da empresa\n- Melhorar captação de leads (contato comercial)\n- Demonstrar expertise técnica da equipe\n- SEO para termos como 'sistemas personalizados', 'desenvolvimento de software ES'\n\n## Stack\n- Next.js 13 (App Router)\n- TypeScript\n- Tailwind CSS\n- Framer Motion (animações)\n- Vercel (deploy + analytics)\n\n## Resultados\n- +35% captação de leads (formulário de contato)\n- Foco em performance (Core Web Vitals) e SEO\n- Carregamento rápido, com imagens otimizadas\n- Totalmente responsiva\n- Modo escuro/claro\n\n## Produção\n- Publicada e mantida durante o período na empresa (2023–2024)",
+    "longDescriptionEn": "Institutional landing page created for SIAD Sistemas during my time at the company, replacing the previous static and low-performance site.\n\n## Objective\n- Modernize company's digital presence\n- Improve lead capture (commercial contact)\n- Demonstrate team's technical expertise\n- SEO for terms like 'custom systems', 'software development ES'\n\n## Stack\n- Next.js 13 (App Router)\n- TypeScript\n- Tailwind CSS\n- Framer Motion (animations)\n- Vercel (deploy + analytics)\n\n## Results\n- +35% lead capture (contact form)\n- Focus on performance (Core Web Vitals) and SEO\n- Fast loading, with optimized images\n- Fully responsive\n- Dark/light mode\n\n## Production\n- Published and maintained during my time at the company (2023–2024)",
+    "stack": [
+      "Next.js 13",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Vercel"
+    ],
     "metrics": [
-      { "label": "Leads", "value": "+35%", "context": "Formulário de contato" },
-      { "label": "Lighthouse", "value": "100/100/100/100", "context": "Performance, Acessibilidade, Boas práticas, SEO" },
-      { "label": "Core Web Vitals", "value": "Todos verdes", "context": "LCP, INP, CLS" },
-      { "label": "Produção", "value": "Desde 2023", "context": "siadvendas.com.br" }
+      {
+        "label": "Leads",
+        "value": "+35%",
+        "context": "Formulário de contato"
+      },
+      {
+        "label": "Core Web Vitals",
+        "value": "Todos verdes",
+        "context": "Foco em performance e SEO"
+      },
+      {
+        "label": "Produção",
+        "value": "2023–2024",
+        "context": "Landing page institucional"
+      }
     ],
     "links": {
       "github": "",
-      "demo": "https://siadvendas.com.br",
+      "demo": "",
       "caseStudy": "/projects/siad-landing"
     },
     "images": {
-      "hero": "/images/projects/siad/landing-page.png",
+      "hero": "",
       "gallery": []
     },
     "featured": false,
     "category": "frontend",
-    "tags": ["nextjs", "typescript", "tailwind", "framer-motion", "landing-page", "seo", "production", "vercel"]
+    "tags": [
+      "nextjs",
+      "typescript",
+      "tailwind",
+      "framer-motion",
+      "landing-page",
+      "seo",
+      "production",
+      "vercel"
+    ]
   },
   {
     "id": "ai-rag-chatbot",
@@ -356,26 +691,60 @@
     "current": true,
     "description": "Estudos e projetos práticos de especialização em IA aplicada: chatbot com RAG (Retrieval-Augmented Generation) e busca vetorial, usando embeddings para recuperação de contexto relevante.",
     "descriptionEn": "Studies and practical projects in applied AI specialization: chatbot with RAG (Retrieval-Augmented Generation) and vector search, using embeddings for relevant context retrieval.",
-    "longDescription": "Projeto de especialização em IA aplicada ao desenvolvimento de software: implementação de um chatbot com arquitetura RAG para responder perguntas sobre documentação técnica, código ou base de conhecimento privada.\n\n## Arquitetura RAG\n1. **Ingestão**: Documentos → Chunking → Embeddings (text-embedding-3-small) → Vector Store (Pinecone/Chroma/pgvector)\n2. **Recuperação**: Query → Embedding → Busca vetorial (similaridade cosseno) → Top-k chunks\n3. **Geração**: Contexto + Query → LLM (GPT-4o/Claude) → Resposta fundamentada\n\n## Stack\n- **Orquestração**: LangChain / LlamaIndex\n- **LLM**: OpenAI GPT-4o, Anthropic Claude\n- **Embeddings**: OpenAI text-embedding-3-small, Cohere\n- **Vector DB**: Pinecone, Chroma, pgvector (PostgreSQL + pgvector)\n- **Framework**: Python (FastAPI) ou TypeScript (Vercel AI SDK)\n- **Observabilidade**: LangSmith, Langfuse\n\n## Casos de Uso\n- Assistente de documentação técnica interna\n- Code reviewer automatizado com contexto do repositório\n- Onboarding assistant para novos devs\n- FAQ inteligente para suporte ao cliente\n\n## Status\n- Prototipação de pipeline RAG concluída\n- Testando diferentes estratégias de chunking e retrieval\n- Implementando avaliação automática (RAGAS)\n- Próximo: Deploy em produção com guardrails",
-    "longDescriptionEn": "Applied AI specialization project: implementation of a chatbot with RAG architecture to answer questions about technical documentation, code, or private knowledge base.\n\n## RAG Architecture\n1. **Ingestion**: Documents → Chunking → Embeddings (text-embedding-3-small) → Vector Store (Pinecone/Chroma/pgvector)\n2. **Retrieval**: Query → Embedding → Vector search (cosine similarity) → Top-k chunks\n3. **Generation**: Context + Query → LLM (GPT-4o/Claude) → Grounded response\n\n## Stack\n- **Orchestration**: LangChain / LlamaIndex\n- **LLM**: OpenAI GPT-4o, Anthropic Claude\n- **Embeddings**: OpenAI text-embedding-3-small, Cohere\n- **Vector DB**: Pinecone, Chroma, pgvector (PostgreSQL + pgvector)\n- **Framework**: Python (FastAPI) or TypeScript (Vercel AI SDK)\n- **Observability**: LangSmith, Langfuse\n\n## Use Cases\n- Internal technical documentation assistant\n- Automated code reviewer with repo context\n- Onboarding assistant for new devs\n- Smart FAQ for customer support\n\n## Status\n- RAG pipeline prototyping completed\n- Testing different chunking and retrieval strategies\n- Implementing automated evaluation (RAGAS)\n- Next: Production deploy with guardrails",
-    "stack": ["LangChain", "LlamaIndex", "OpenAI GPT-4o", "Anthropic Claude", "Embeddings", "Pinecone", "Chroma", "pgvector", "FastAPI", "Vercel AI SDK", "LangSmith", "RAGAS"],
+    "longDescription": "Projeto de especialização em IA aplicada ao desenvolvimento de software: implementação de um chatbot com arquitetura RAG para responder perguntas sobre documentação técnica, código ou base de conhecimento privada.\n\n## Arquitetura RAG\n1. **Ingestão**: Documentos → Chunking → Embeddings (text-embedding-3-small) → Vector Store (Pinecone/Chroma/pgvector)\n2. **Recuperação**: Query → Embedding → Busca vetorial (similaridade cosseno) → Top-k chunks\n3. **Geração**: Contexto + Query → LLM (GPT-4o/Claude) → Resposta fundamentada\n\n## Stack\n- **Orquestração**: LangChain / LlamaIndex\n- **LLM**: OpenAI GPT-4o, Anthropic Claude\n- **Embeddings**: OpenAI text-embedding-3-small, Cohere\n- **Vector DB**: Pinecone, Chroma, pgvector (PostgreSQL + pgvector)\n- **Framework**: Python (FastAPI) ou TypeScript (Vercel AI SDK)\n- **Observabilidade**: LangSmith, Langfuse\n\n## Casos de Uso\n- Assistente de documentação técnica interna\n- Code reviewer automatizado com contexto do repositório\n- Onboarding assistant para novos devs\n- FAQ inteligente para suporte ao cliente\n\n## Status\n- Prototipação de pipeline RAG concluída\n- Testando diferentes estratégias de chunking e retrieval\n- Implementando avaliação automática (RAGAS)\n- Próximo: aprofundar avaliação e guardrails nos projetos de estudo",
+    "longDescriptionEn": "Applied AI specialization project: implementation of a chatbot with RAG architecture to answer questions about technical documentation, code, or private knowledge base.\n\n## RAG Architecture\n1. **Ingestion**: Documents → Chunking → Embeddings (text-embedding-3-small) → Vector Store (Pinecone/Chroma/pgvector)\n2. **Retrieval**: Query → Embedding → Vector search (cosine similarity) → Top-k chunks\n3. **Generation**: Context + Query → LLM (GPT-4o/Claude) → Grounded response\n\n## Stack\n- **Orchestration**: LangChain / LlamaIndex\n- **LLM**: OpenAI GPT-4o, Anthropic Claude\n- **Embeddings**: OpenAI text-embedding-3-small, Cohere\n- **Vector DB**: Pinecone, Chroma, pgvector (PostgreSQL + pgvector)\n- **Framework**: Python (FastAPI) or TypeScript (Vercel AI SDK)\n- **Observability**: LangSmith, Langfuse\n\n## Use Cases\n- Internal technical documentation assistant\n- Automated code reviewer with repo context\n- Onboarding assistant for new devs\n- Smart FAQ for customer support\n\n## Status\n- RAG pipeline prototyping completed\n- Testing different chunking and retrieval strategies\n- Implementing automated evaluation (RAGAS)\n- Next: deepen evaluation and guardrails in study projects",
+    "stack": [
+      "LangChain",
+      "LlamaIndex",
+      "OpenAI GPT-4o",
+      "Anthropic Claude",
+      "Embeddings",
+      "Pinecone",
+      "Chroma",
+      "pgvector",
+      "FastAPI",
+      "Vercel AI SDK",
+      "LangSmith",
+      "RAGAS"
+    ],
     "metrics": [
-      { "label": "Status", "value": "Em desenvolvimento", "context": "Especialização IA aplicada" },
-      { "label": "Arquitetura", "value": "RAG (Retrieval-Augmented Generation)", "context": "Pipeline completo" },
-      { "label": "Foco", "value": "Dev tools & documentação", "context": "Casos de uso reais" }
+      {
+        "label": "Status",
+        "value": "Em desenvolvimento",
+        "context": "Especialização IA aplicada"
+      },
+      {
+        "label": "Arquitetura",
+        "value": "RAG (Retrieval-Augmented Generation)",
+        "context": "Pipeline completo"
+      },
+      {
+        "label": "Foco",
+        "value": "Dev tools & documentação",
+        "context": "Casos de uso reais"
+      }
     ],
     "links": {
-      "github": "https://github.com/GabrielUlick/ai-rag-chatbot",
+      "github": "",
       "demo": "",
       "caseStudy": "/projects/ai-rag-chatbot"
     },
     "images": {
-      "hero": "/images/projects/ai-lab/rag-architecture.png",
+      "hero": "",
       "gallery": []
     },
     "featured": false,
     "category": "ai",
-    "tags": ["ai", "rag", "llm", "langchain", "embeddings", "vector-search", "in-progress", "specialization"]
+    "tags": [
+      "ai",
+      "rag",
+      "llm",
+      "langchain",
+      "embeddings",
+      "vector-search",
+      "in-progress",
+      "specialization"
+    ]
   },
   {
     "id": "ai-langchain-agents",
@@ -392,24 +761,54 @@
     "descriptionEn": "Development of autonomous agents with LangChain for development task automation: test generation, refactoring, documentation, code review.",
     "longDescription": "Exploração de agentes de IA para aumento de produtividade no desenvolvimento de software, usando LangChain e LangGraph para orquestração de workflows multi-agente.\n\n## Tipos de Agentes\n1. **Test Generator Agent**: Analisa código → Gera testes unitários (JUnit/Mockito, Vitest)\n2. **Refactor Agent**: Identifica code smells → Propõe refatorações seguras\n3. **Doc Agent**: Gera documentação técnica a partir de código e comentários\n4. **Code Review Agent**: Analisa PRs → Sugere melhorias, encontra bugs, verifica padrões\n5. **Architect Agent**: Propõe arquitetura baseada em requisitos\n\n## Orquestração\n- **LangGraph**: Graph-based orchestration com estado compartilhado\n- **Human-in-the-loop**: Aprovação humana em steps críticos\n- **Memory**: Conversation history + repository context (RAG)\n- **Tools**: GitHub API, filesystem, linters, test runners, compilers\n\n## Stack\n- LangChain, LangGraph\n- OpenAI GPT-4o / Claude 3.5 Sonnet\n- GitHub API (REST + GraphQL)\n- TypeScript (Vercel AI SDK) ou Python\n- Docker para sandbox de execução de código\n\n## Status\n- Agentes individuais prototipados\n- Orquestração multi-agente em desenvolvimento\n- Integração com GitHub Actions para code review automático\n- Métricas de qualidade: precision/recall de sugestões",
     "longDescriptionEn": "Exploration of AI agents for software development productivity boost, using LangChain and LangGraph for multi-agent workflow orchestration.\n\n## Agent Types\n1. **Test Generator Agent**: Analyzes code → Generates unit tests (JUnit/Mockito, Vitest)\n2. **Refactor Agent**: Identifies code smells → Proposes safe refactorings\n3. **Doc Agent**: Generates technical documentation from code and comments\n4. **Code Review Agent**: Analyzes PRs → Suggests improvements, finds bugs, checks patterns\n5. **Architect Agent**: Proposes architecture based on requirements\n\n## Orchestration\n- **LangGraph**: Graph-based orchestration with shared state\n- **Human-in-the-loop**: Human approval at critical steps\n- **Memory**: Conversation history + repository context (RAG)\n- **Tools**: GitHub API, filesystem, linters, test runners, compilers\n\n## Stack\n- LangChain, LangGraph\n- OpenAI GPT-4o / Claude 3.5 Sonnet\n- GitHub API (REST + GraphQL)\n- TypeScript (Vercel AI SDK) or Python\n- Docker for code execution sandbox\n\n## Status\n- Individual agents prototyped\n- Multi-agent orchestration in development\n- GitHub Actions integration for automated code review\n- Quality metrics: precision/recall of suggestions",
-    "stack": ["LangChain", "LangGraph", "OpenAI GPT-4o", "Claude 3.5 Sonnet", "GitHub API", "TypeScript", "Vercel AI SDK", "Python", "Docker"],
+    "stack": [
+      "LangChain",
+      "LangGraph",
+      "OpenAI GPT-4o",
+      "Claude 3.5 Sonnet",
+      "GitHub API",
+      "TypeScript",
+      "Vercel AI SDK",
+      "Python",
+      "Docker"
+    ],
     "metrics": [
-      { "label": "Status", "value": "Prototipação", "context": "Agentes individuais + orquestração" },
-      { "label": "Orquestração", "value": "LangGraph", "context": "Graph-based, stateful" },
-      { "label": "Integração", "value": "GitHub Actions", "context": "Code review automático" }
+      {
+        "label": "Status",
+        "value": "Prototipação",
+        "context": "Agentes individuais + orquestração"
+      },
+      {
+        "label": "Orquestração",
+        "value": "LangGraph",
+        "context": "Graph-based, stateful"
+      },
+      {
+        "label": "Integração",
+        "value": "GitHub Actions",
+        "context": "Code review automático"
+      }
     ],
     "links": {
-      "github": "https://github.com/GabrielUlick/ai-langchain-agents",
+      "github": "",
       "demo": "",
       "caseStudy": "/projects/ai-langchain-agents"
     },
     "images": {
-      "hero": "/images/projects/ai-lab/agent-graph.png",
+      "hero": "",
       "gallery": []
     },
     "featured": false,
     "category": "ai",
-    "tags": ["ai", "agents", "langchain", "langgraph", "automation", "code-review", "in-progress"]
+    "tags": [
+      "ai",
+      "agents",
+      "langchain",
+      "langgraph",
+      "automation",
+      "code-review",
+      "in-progress"
+    ]
   },
   {
     "id": "ai-mcp-integration",
@@ -426,24 +825,54 @@
     "descriptionEn": "Experiments with MCP (Model Context Protocol) to connect LLMs to development tools: filesystem, GitHub, database, terminal, APIs.",
     "longDescription": "Investigação do Model Context Protocol (MCP) como padrão aberto para conectar assistentes de IA a ferramentas e fontes de dados reais do ambiente de desenvolvimento.\n\n## Conceito\nMCP permite que LLMs acessem e manipulem recursos externos de forma padronizada:\n- **Resources**: Arquivos, tabelas de banco, issues do GitHub, docs\n- **Tools**: Executar comandos, criar arquivos, chamar APIs, rodar testes\n- **Prompts**: Templates reutilizáveis para tarefas comuns\n\n## Implementações Testadas\n1. **Filesystem MCP**: Leitura/escrita de arquivos do projeto\n2. **GitHub MCP**: Busca de issues, PRs, código, criação de branches/PRs\n3. **Database MCP**: Query SQL, schema inspection, migrations\n4. **Terminal MCP**: Execução de comandos (build, test, lint)\n5. **Custom MCP**: Ferramentas específicas do projeto\n\n## Casos de Uso\n- \"Crie um teste para a função X\" → Agente lê arquivo, roda testes, cria novo teste\n- \"Qual o schema da tabela users?\" → Agente consulta DB via MCP\n- \"Abra um PR com a correção do bug Y\" → Agente cria branch, edita, commit, PR\n\n## Stack\n- MCP SDK (TypeScript/Python)\n- Claude Desktop / Cursor / VS Code (clients MCP)\n- Servidores MCP customizados\n- Integração com LangChain/LangGraph\n\n## Status\n- Servidores MCP básicos funcionando\n- Testando com Claude Desktop e Cursor\n- Desenvolvendo servidor MCP para stack da Basis (Java/Spring Boot)\n- Próximo: Automação de workflows completos (issue → code → test → PR)",
     "longDescriptionEn": "Investigation of Model Context Protocol (MCP) as an open standard to connect AI assistants to real development tools and data sources.\n\n## Concept\nMCP allows LLMs to access and manipulate external resources in a standardized way:\n- **Resources**: Files, database tables, GitHub issues, docs\n- **Tools**: Execute commands, create files, call APIs, run tests\n- **Prompts**: Reusable templates for common tasks\n\n## Tested Implementations\n1. **Filesystem MCP**: Project file read/write\n2. **GitHub MCP**: Issue/PR/code search, branch/PR creation\n3. **Database MCP**: SQL query, schema inspection, migrations\n4. **Terminal MCP**: Command execution (build, test, lint)\n5. **Custom MCP**: Project-specific tools\n\n## Use Cases\n- \"Create a test for function X\" → Agent reads file, runs tests, creates new test\n- \"What's the users table schema?\" → Agent queries DB via MCP\n- \"Open a PR with fix for bug Y\" → Agent creates branch, edits, commits, PR\n\n## Stack\n- MCP SDK (TypeScript/Python)\n- Claude Desktop / Cursor / VS Code (MCP clients)\n- Custom MCP servers\n- Integration with LangChain/LangGraph\n\n## Status\n- Basic MCP servers working\n- Testing with Claude Desktop and Cursor\n- Developing MCP server for Basis stack (Java/Spring Boot)\n- Next: Full workflow automation (issue → code → test → PR)",
-    "stack": ["MCP", "Model Context Protocol", "Claude Desktop", "Cursor", "VS Code", "LangChain", "TypeScript", "Python", "GitHub API"],
+    "stack": [
+      "MCP",
+      "Model Context Protocol",
+      "Claude Desktop",
+      "Cursor",
+      "VS Code",
+      "LangChain",
+      "TypeScript",
+      "Python",
+      "GitHub API"
+    ],
     "metrics": [
-      { "label": "Status", "value": "Experimentação", "context": "MCP servers + clients" },
-      { "label": "Protocolo", "value": "MCP (Model Context Protocol)", "context": "Padrão aberto Anthropic" },
-      { "label": "Foco", "value": "Dev tools integration", "context": "Filesystem, GitHub, DB, Terminal" }
+      {
+        "label": "Status",
+        "value": "Experimentação",
+        "context": "MCP servers + clients"
+      },
+      {
+        "label": "Protocolo",
+        "value": "MCP (Model Context Protocol)",
+        "context": "Padrão aberto Anthropic"
+      },
+      {
+        "label": "Foco",
+        "value": "Dev tools integration",
+        "context": "Filesystem, GitHub, DB, Terminal"
+      }
     ],
     "links": {
-      "github": "https://github.com/GabrielUlick/ai-mcp-integration",
+      "github": "",
       "demo": "",
       "caseStudy": "/projects/ai-mcp-integration"
     },
     "images": {
-      "hero": "/images/projects/ai-lab/mcp-architecture.png",
+      "hero": "",
       "gallery": []
     },
     "featured": false,
     "category": "ai",
-    "tags": ["ai", "mcp", "model-context-protocol", "anthropic", "dev-tools", "llm-integration", "in-progress"]
+    "tags": [
+      "ai",
+      "mcp",
+      "model-context-protocol",
+      "anthropic",
+      "dev-tools",
+      "llm-integration",
+      "in-progress"
+    ]
   },
   {
     "id": "ai-prompt-engineering",
@@ -458,25 +887,55 @@
     "current": true,
     "description": "Estudos sistemáticos de prompt engineering para geração de código de qualidade com LLMs: few-shot, chain-of-thought, constitutional AI, prompt templates versionados.",
     "descriptionEn": "Systematic prompt engineering studies for quality code generation with LLMs: few-shot, chain-of-thought, constitutional AI, versioned prompt templates.",
-    "longDescription": "Pesquisa aplicada em engenharia de prompts para maximizar a qualidade, correção e aderência a padrões de código gerado por LLMs, com foco em Java/Spring Boot, TypeScript/React e testes.\n\n## Técnicas Exploradas\n1. **Few-shot com exemplos curados**: 5-10 exemplos de alta qualidade por padrão\n2. **Chain-of-thought**: Raciocínio explícito antes do código\n3. **Constitutional AI**: Regras de estilo, segurança, performance no system prompt\n4. **Prompt Templates Versionados**: Git para prompts, A/B testing, métricas\n5. **RAG para Contexto**: Documentação da empresa, guias de estilo, decisões de arquitetura\n\n## Métricas de Qualidade\n- **Compilação**: Código compila na primeira vez (target: >95%)\n- **Testes**: Testes gerados passam (target: >90%)\n- **Estilo**: Passa linter/formatter sem alterações (target: >95%)\n- **Correção Funcional**: Implementa requisito corretamente (target: >85%)\n- **Segurança**: Sem vulnerabilidades óbvias (target: 100%)\n\n## Stack\n- PromptFoo (testes automatizados de prompts)\n- LangSmith (observabilidade)\n- GitHub Actions (CI para prompts)\n- Templates em Markdown + Frontmatter (YAML)\n- Modelos: GPT-4o, Claude 3.5 Sonnet, DeepSeek Coder\n\n## Resultados Preliminares\n- Prompts versionados reduzem variabilidade em 60%\n- Few-shot com 8 exemplos > zero-shot em 40% nas métricas\n- Chain-of-thought melhora correção funcional em 25%\n- RAG com docs da empresa melhora aderência a padrões em 35%\n\n## Status\n- Framework de avaliação (PromptFoo) configurado\n- Biblioteca de 50+ templates versionados\n- CI rodando a cada push nos prompts\n- Próximo: Integração no fluxo de trabalho da equipe (VS Code extension)",
-    "longDescriptionEn": "Applied research in prompt engineering to maximize quality, correctness, and pattern adherence of LLM-generated code, focusing on Java/Spring Boot, TypeScript/React, and tests.\n\n## Techniques Explored\n1. **Curated few-shot**: 5-10 high-quality examples per pattern\n2. **Chain-of-thought**: Explicit reasoning before code\n3. **Constitutional AI**: Style, security, performance rules in system prompt\n4. **Versioned Prompt Templates**: Git for prompts, A/B testing, metrics\n5. **RAG for Context**: Company docs, style guides, architecture decisions\n\n## Quality Metrics\n- **Compilation**: Code compiles first try (target: >95%)\n- **Tests**: Generated tests pass (target: >90%)\n- **Style**: Passes linter/formatter without changes (target: >95%)\n- **Functional Correctness**: Implements requirement correctly (target: >85%)\n- **Security**: No obvious vulnerabilities (target: 100%)\n\n## Stack\n- PromptFoo (automated prompt testing)\n- LangSmith (observability)\n- GitHub Actions (CI for prompts)\n- Templates in Markdown + Frontmatter (YAML)\n- Models: GPT-4o, Claude 3.5 Sonnet, DeepSeek Coder\n\n## Preliminary Results\n- Versioned prompts reduce variability by 60%\n- 8-example few-shot > zero-shot by 40% on metrics\n- Chain-of-thought improves functional correctness by 25%\n- RAG with company docs improves pattern adherence by 35%\n\n## Status\n- Evaluation framework (PromptFoo) configured\n- Library of 50+ versioned templates\n- CI running on every prompt push\n- Next: Team workflow integration (VS Code extension)",
-    "stack": ["PromptFoo", "LangSmith", "GitHub Actions", "Markdown", "YAML", "GPT-4o", "Claude 3.5 Sonnet", "DeepSeek Coder", "VS Code Extension"],
+    "longDescription": "Pesquisa aplicada em engenharia de prompts para maximizar a qualidade, correção e aderência a padrões de código gerado por LLMs, com foco em Java/Spring Boot, TypeScript/React e testes.\n\n## Técnicas Exploradas\n1. **Few-shot com exemplos curados**: 5-10 exemplos de alta qualidade por padrão\n2. **Chain-of-thought**: Raciocínio explícito antes do código\n3. **Constitutional AI**: Regras de estilo, segurança, performance no system prompt\n4. **Prompt Templates Versionados**: Git para prompts, A/B testing, métricas\n5. **RAG para Contexto**: Documentação da empresa, guias de estilo, decisões de arquitetura\n\n## Métricas de Qualidade\n- **Compilação**: Código compila na primeira vez (target: >95%)\n- **Testes**: Testes gerados passam (target: >90%)\n- **Estilo**: Passa linter/formatter sem alterações (target: >95%)\n- **Correção Funcional**: Implementa requisito corretamente (target: >85%)\n- **Segurança**: Sem vulnerabilidades óbvias (target: 100%)\n\n## Stack\n- PromptFoo (testes automatizados de prompts)\n- LangSmith (observabilidade)\n- GitHub Actions (CI para prompts)\n- Templates em Markdown + Frontmatter (YAML)\n- Modelos: GPT-4o, Claude 3.5 Sonnet, DeepSeek Coder\n\n## Resultados Preliminares\n- Templates versionados reduzem a variabilidade das respostas\n- Exemplos few-shot curados melhoram a aderência a padrões de código\n- Chain-of-thought ajuda na correção funcional das soluções geradas\n- Contexto via RAG melhora a aderência a padrões do projeto\n\n## Status\n- Framework de avaliação (PromptFoo) configurado\n- Biblioteca de templates versionados\n- CI rodando a cada push nos prompts\n- Próximo: Integração no fluxo de trabalho da equipe (VS Code extension)",
+    "longDescriptionEn": "Applied research in prompt engineering to maximize quality, correctness, and pattern adherence of LLM-generated code, focusing on Java/Spring Boot, TypeScript/React, and tests.\n\n## Techniques Explored\n1. **Curated few-shot**: 5-10 high-quality examples per pattern\n2. **Chain-of-thought**: Explicit reasoning before code\n3. **Constitutional AI**: Style, security, performance rules in system prompt\n4. **Versioned Prompt Templates**: Git for prompts, A/B testing, metrics\n5. **RAG for Context**: Company docs, style guides, architecture decisions\n\n## Quality Metrics\n- **Compilation**: Code compiles first try (target: >95%)\n- **Tests**: Generated tests pass (target: >90%)\n- **Style**: Passes linter/formatter without changes (target: >95%)\n- **Functional Correctness**: Implements requirement correctly (target: >85%)\n- **Security**: No obvious vulnerabilities (target: 100%)\n\n## Stack\n- PromptFoo (automated prompt testing)\n- LangSmith (observability)\n- GitHub Actions (CI for prompts)\n- Templates in Markdown + Frontmatter (YAML)\n- Models: GPT-4o, Claude 3.5 Sonnet, DeepSeek Coder\n\n## Preliminary Results\n- Versioned templates reduce response variability\n- Curated few-shot examples improve adherence to code patterns\n- Chain-of-thought helps functional correctness of generated solutions\n- RAG context improves adherence to project patterns\n\n## Status\n- Evaluation framework (PromptFoo) configured\n- Library of versioned templates\n- CI running on every prompt push\n- Next: Team workflow integration (VS Code extension)",
+    "stack": [
+      "PromptFoo",
+      "LangSmith",
+      "GitHub Actions",
+      "Markdown",
+      "YAML",
+      "GPT-4o",
+      "Claude 3.5 Sonnet",
+      "DeepSeek Coder",
+      "VS Code Extension"
+    ],
     "metrics": [
-      { "label": "Status", "value": "Pesquisa aplicada", "context": "Prompt engineering sistemático" },
-      { "label": "Templates", "value": "50+ versionados", "context": "Git + CI/CD" },
-      { "label": "Melhoria", "value": "40% few-shot vs zero-shot", "context": "Métricas de qualidade" }
+      {
+        "label": "Status",
+        "value": "Pesquisa aplicada",
+        "context": "Prompt engineering sistemático"
+      },
+      {
+        "label": "Templates",
+        "value": "Versionados",
+        "context": "Git + CI/CD"
+      },
+      {
+        "label": "Foco",
+        "value": "Qualidade de código gerado",
+        "context": "Few-shot, chain-of-thought e avaliação"
+      }
     ],
     "links": {
-      "github": "https://github.com/GabrielUlick/ai-prompt-engineering",
+      "github": "",
       "demo": "",
       "caseStudy": "/projects/ai-prompt-engineering"
     },
     "images": {
-      "hero": "/images/projects/ai-lab/prompt-eval.png",
+      "hero": "",
       "gallery": []
     },
     "featured": false,
     "category": "ai",
-    "tags": ["ai", "prompt-engineering", "llm", "code-generation", "evaluation", "promptfoo", "in-progress"]
+    "tags": [
+      "ai",
+      "prompt-engineering",
+      "llm",
+      "code-generation",
+      "evaluation",
+      "promptfoo",
+      "in-progress"
+    ]
   }
 ]

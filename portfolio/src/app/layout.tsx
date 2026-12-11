@@ -21,15 +21,18 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+// Production URL of the portfolio. Override with NEXT_PUBLIC_SITE_URL when a custom domain is attached.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-three-beta-p6hkmwedk9.vercel.app";
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://gabrielulick.com.br/#person",
+      "@id": `${siteUrl}/#person`,
       "name": "Gabriel Ulick Dalla Bernardina",
-      "url": "https://gabrielulick.com.br",
-      "image": "https://gabrielulick.com.br/images/profile/avatar.jpg",
+      "url": siteUrl,
+      "image": `${siteUrl}/images/profile/avatar.jpg`,
       "sameAs": [
         "https://github.com/GabrielUlick",
         "https://www.linkedin.com/in/gabriel-ulick-dalla-bernardina/",
@@ -51,7 +54,6 @@ const structuredData = {
         "PostgreSQL",
         "RabbitMQ",
         "Docker",
-        "Kubernetes",
         "AWS",
         "CI/CD",
         "Test Automation",
@@ -61,7 +63,7 @@ const structuredData = {
         "LangChain",
         "AI Agents",
       ],
-      "description": "Fullstack Developer specializing in Java/Spring Boot backend and React/Next.js frontend. 3+ years delivering measurable impact in public sector and SaaS. Currently specializing in Applied AI (RAG, Agents, MCP).",
+      "description": "Fullstack Developer specializing in Java/Spring Boot backend and React/Next.js frontend. 3+ years delivering measurable impact in public sector and SaaS. Specializing in Applied AI (AI agents, LLM integration via APIs; ongoing studies in RAG, LangGraph, MCP).",
       "alumniOf": {
         "@type": "EducationalOrganization",
         "name": "IFES - Instituto Federal do Espírito Santo",
@@ -69,25 +71,25 @@ const structuredData = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://gabrielulick.com.br/#website",
-      "url": "https://gabrielulick.com.br",
+      "@id": `${siteUrl}/#website`,
+      "url": siteUrl,
       "name": "Gabriel Ulick Dalla Bernardina | Portfolio",
       "description": "Portfolio of Gabriel Ulick Dalla Bernardina - Junior Fullstack Developer",
       "publisher": {
-        "@id": "https://gabrielulick.com.br/#person",
+        "@id": `${siteUrl}/#person`,
       },
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://gabrielulick.com.br/#projects",
+          "urlTemplate": `${siteUrl}/#projects`,
         },
         "query-input": "required name=search_term_string",
       },
     },
     {
       "@type": "ItemList",
-      "@id": "https://gabrielulick.com.br/#projects",
+      "@id": `${siteUrl}/#projects`,
       "name": "Featured Projects",
       "description": "Fullstack projects built with Java/Spring Boot and React/Next.js",
       "itemListElement": [
@@ -96,8 +98,20 @@ const structuredData = {
           "position": 1,
           "item": {
             "@type": "SoftwareApplication",
+            "name": "Pico — Trip and Fleet Management System",
+            "url": `${siteUrl}/projects/pico`,
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web, Android",
+            "description": "Offline-first trip and fleet management: Next.js web dashboard + Android app (React/Capacitor) with local SQLite and sync. Prisma, PostgreSQL, NextAuth, Turborepo monorepo.",
+          },
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
             "name": "Harpia E-commerce Platform",
-            "url": "https://github.com/GabrielUlick/harpia-ecommerce",
+            "url": `${siteUrl}/projects/harpia-ecommerce`,
             "applicationCategory": "E-commerce",
             "operatingSystem": "Web",
             "offers": {
@@ -110,11 +124,11 @@ const structuredData = {
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "item": {
             "@type": "SoftwareApplication",
             "name": "IntegraVISA - Health Surveillance System",
-            "url": "https://gabrielulick.com.br/projects/integravisa",
+            "url": `${siteUrl}/projects/integravisa`,
             "applicationCategory": "Public Sector",
             "operatingSystem": "Web",
             "description": "System for municipal health surveillance built with Next.js (latest), TypeScript, Tailwind CSS and shadcn/ui.",
@@ -122,26 +136,26 @@ const structuredData = {
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "item": {
             "@type": "SoftwareApplication",
             "name": "FOU - Academic Event Management",
-            "url": "https://github.com/GabrielUlick/fou-events",
+            "url": `${siteUrl}/projects/fou-events`,
             "applicationCategory": "Education",
             "operatingSystem": "Web, Mobile",
-            "description": "Multi-platform event management: Next.js, Spring Boot, Kotlin/Jetpack Compose, Mapbox, PostgreSQL. 80% check-in time reduction.",
+            "description": "Multi-platform event management: Next.js, Spring Boot, Kotlin/Jetpack Compose, Mapbox, PostgreSQL. QR code check-in with offline reading.",
           },
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "item": {
             "@type": "SoftwareApplication",
             "name": "Pedido Perfeito - WhatsApp Delivery Chatbot",
-            "url": "https://gabrielulick.com.br/projects/pedido-perfeito",
+            "url": `${siteUrl}/projects/pedido-perfeito`,
             "applicationCategory": "Automation",
             "operatingSystem": "Web",
-            "description": "WhatsApp chatbot for delivery automation. Spring Boot, Python/FastAPI, RabbitMQ, PostgreSQL. 90% error reduction, 25% ticket increase.",
+            "description": "WhatsApp chatbot for delivery automation with a guided conversational flow. Spring Boot, Python/FastAPI, RabbitMQ, PostgreSQL.",
           },
         },
       ],
@@ -150,12 +164,12 @@ const structuredData = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gabrielulick.com.br"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Gabriel Ulick Dalla Bernardina | Fullstack Developer (Java/Spring Boot & React/Next.js)",
     template: "%s | Gabriel Ulick Dalla Bernardina",
   },
-  description: "Fullstack Developer at Basis Tecnologia. 3+ years building scalable systems with Java/Spring Boot (backend) and React/Next.js/Angular (frontend). Specializing in Applied AI (RAG, Agents, MCP). Public sector & SaaS expertise.",
+  description: "Fullstack Developer at Basis Tecnologia. 3+ years building scalable systems with Java/Spring Boot (backend) and React/Next.js/Angular (frontend). Specializing in Applied AI (AI agents, LLM integration via APIs). Public sector & SaaS expertise.",
   keywords: [
     "Fullstack Developer",
     "Java Developer",
@@ -168,7 +182,6 @@ export const metadata: Metadata = {
     "PostgreSQL",
     "RabbitMQ",
     "Docker",
-    "Kubernetes",
     "CI/CD",
     "Test Automation",
     "Software Architecture",
@@ -199,10 +212,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "https://gabrielulick.com.br",
+    url: siteUrl,
     siteName: "Gabriel Ulick Dalla Bernardina | Fullstack Developer Portfolio",
     title: "Gabriel Ulick Dalla Bernardina | Fullstack Developer (Java/Spring Boot & React/Next.js)",
-    description: "Fullstack Developer at Basis Tecnologia. 3+ years building scalable systems with Java/Spring Boot (backend) and React/Next.js/Angular (frontend). Specializing in Applied AI (RAG, Agents, MCP).",
+    description: "Fullstack Developer at Basis Tecnologia. 3+ years building scalable systems with Java/Spring Boot (backend) and React/Next.js/Angular (frontend). Specializing in Applied AI (AI agents, LLM integration via APIs).",
     images: [
       {
         url: "/images/og-default.jpg",
@@ -215,7 +228,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Gabriel Ulick Dalla Bernardina | Fullstack Developer (Java/Spring Boot & React/Next.js)",
-    description: "Fullstack Developer at Basis Tecnologia. 3+ years building scalable systems with Java/Spring Boot (backend) and React/Next.js/Angular (frontend). Specializing in Applied AI (RAG, Agents, MCP).",
+    description: "Fullstack Developer at Basis Tecnologia. 3+ years building scalable systems with Java/Spring Boot (backend) and React/Next.js/Angular (frontend). Specializing in Applied AI (AI agents, LLM integration via APIs).",
     images: ["/images/og-default.jpg"],
     creator: "@GabrielUlick",
   },
