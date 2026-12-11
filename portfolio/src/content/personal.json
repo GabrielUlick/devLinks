@@ -30,20 +30,24 @@
       {
         "name": "Português",
         "level": "Nativo",
-        "levelEn": "Native"
+        "levelEn": "Native",
+        "nameEn": "Portuguese"
       },
       {
         "name": "Inglês",
         "level": "Intermediário (B1)",
         "levelEn": "Intermediate (B1)",
-        "score": "Duolingo Score 100"
+        "score": "Duolingo Score 100",
+        "nameEn": "English"
       },
       {
         "name": "Espanhol",
         "level": "Básico",
-        "levelEn": "Basic"
+        "levelEn": "Basic",
+        "nameEn": "Spanish"
       }
-    ]
+    ],
+    "locationEn": "Colatina, ES, Brazil (Remote)"
   },
   "education": [
     {
@@ -61,8 +65,14 @@
         "title": "Harpia E-commerce Platform — Next.js 14 + Spring Boot 3 + PostgreSQL + Stripe",
         "description": "E-commerce production-ready: catálogo (Server Components/SEO), carrinho/checkout (Stripe Checkout PCI compliant), painel admin (RBAC, relatórios), API documentada (Swagger/OpenAPI), deploy Docker Compose. Arquitetura desacoplada, testes automatizados (JUnit/Mockito + Vitest/RTL).",
         "grade": "Nota máxima (10/10) — Banca IFES",
-        "date": "2024-12-10"
-      }
+        "date": "2024-12-10",
+        "descriptionEn": "Production-ready e-commerce: catalog (Server Components/SEO), cart/checkout (PCI-compliant Stripe Checkout), admin panel (RBAC, reports), documented API (Swagger/OpenAPI), Docker Compose deploy. Decoupled architecture, automated tests (JUnit/Mockito + Vitest/RTL).",
+        "gradeEn": "Top grade (10/10) — IFES Examination Board"
+      },
+      "degreeEn": "Bachelor's Degree in Information Systems",
+      "activitiesEn": [
+        "Harpia Junior Enterprise — capstone project (2023–2024)"
+      ]
     },
     {
       "id": "ifes-tech",
@@ -70,7 +80,8 @@
       "institution": "IFES - Instituto Federal do Espírito Santo",
       "location": "Colatina, ES",
       "startDate": "2015",
-      "endDate": "2017"
+      "endDate": "2017",
+      "degreeEn": "Integrated Technical High School in Computer Science"
     }
   ]
 }
