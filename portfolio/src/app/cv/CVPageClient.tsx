@@ -9,9 +9,6 @@ import { trackCVDownload, trackExternalLinkClick } from "@/components/providers/
 import { cn } from "@/lib/utils";
 import { CopyrightYear } from "@/components/layout/CopyrightYear";
 
-// Para reativar a versão em inglês: suba gabriel-ulick-cv-ats-en.pdf e
-// gabriel-ulick-cv-ats-en.docx em portfolio/public/cv/ e adicione as entradas
-// correspondentes a este array (href "/cv/gabriel-ulick-cv-ats-en.pdf" etc.).
 const cvFiles = [
   {
     name: "CV ATS - Português (PDF)",
@@ -28,6 +25,22 @@ const cvFiles = [
     href: "/cv/gabriel-ulick-cv-ats.docx",
     download: "Gabriel_Ulick_Dalla_Bernardina_CV_PT.docx",
     size: "~45 KB",
+    format: "DOCX",
+  },
+  {
+    name: "CV ATS - English (EN-US) (PDF)",
+    description: "Optimized for applicant tracking systems (ATS). PDF format, 2 pages.",
+    href: "/cv/gabriel-ulick-cv-ats-en.pdf",
+    download: "Gabriel_Ulick_Dalla_Bernardina_CV_EN.pdf",
+    size: "~59 KB",
+    format: "PDF",
+  },
+  {
+    name: "CV ATS - English (EN-US) (DOCX)",
+    description: "Editable Microsoft Word version. DOCX format, 2 pages.",
+    href: "/cv/gabriel-ulick-cv-ats-en.docx",
+    download: "Gabriel_Ulick_Dalla_Bernardina_CV_EN.docx",
+    size: "~40 KB",
     format: "DOCX",
   },
 ];
@@ -88,7 +101,7 @@ export default function CVPageClient() {
               Download do Currículo
             </h1>
             <p className="text-[var(--fg-secondary)] text-lg">
-              Versão otimizada para ATS (Sistema de Rastreamento de Candidatos) em português, disponível em PDF e DOCX.
+              Versões otimizadas para ATS (Sistema de Rastreamento de Candidatos) em português e inglês, disponíveis em PDF e DOCX.
             </p>
           </div>
 
@@ -183,7 +196,7 @@ export default function CVPageClient() {
               </li>
               <li className="flex items-start gap-3">
                 <CheckCircle className="h-5 w-5 text-[var(--accent-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Disponível em PDF para envio e em DOCX editável</span>
+                <span>Disponível em português e inglês, em PDF para envio e em DOCX editável</span>
               </li>
             </ul>
           </div>
