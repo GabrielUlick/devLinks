@@ -5,41 +5,23 @@ import { Target, TrendingUp, Lightbulb, Brain, Code, Server, Globe, Database, Aw
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/animations/ScrollReveal";
 import { cn } from "@/lib/utils";
 import { personal, education } from "@/content/personal";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { intlLocale, pick } from "@/lib/i18n";
 
-const highlights = [
-  { 
-    icon: Server, 
-    title: "Backend Engineering", 
-    description: "Java 21, Spring Boot 3, Spring Modulith, RabbitMQ, PostgreSQL/SQL Server, Hibernate/JPA, JWT/OAuth, Swagger/OpenAPI. Arquitetura modular, mensageria assíncrona, observabilidade, testes JUnit/Mockito.", 
-    color: "from-green-500 to-emerald-500" 
-  },
-  { 
-    icon: Globe, 
-    title: "Frontend Engineering", 
-    description: "React 18, Next.js 15 (App Router, Server Components, ISR), Angular 18, TypeScript, Tailwind CSS, Framer Motion. Performance (Core Web Vitals), SEO, DX, component libraries, state management (NgRx, React Context).", 
-    color: "from-blue-500 to-cyan-500" 
-  },
-  { 
-    icon: Database, 
-    title: "Data & Cloud-Native", 
-    description: "PostgreSQL (advanced indexing, partitioning), Redis, Docker, Docker Compose, AWS (Lambda, CloudWatch, S3, EC2), GitHub Actions CI/CD, Vercel, Nginx, Linux/Shell. Deploy automatizado, pipelines -40% tempo.", 
-    color: "from-orange-500 to-red-500" 
-  },
-  { 
-    icon: Brain, 
-    title: "IA Aplicada (em especialização)", 
-    description: "Agentes de IA e code assistants no fluxo diário de desenvolvimento; integração de LLMs via APIs. Estudos em andamento: RAG (LangChain, LlamaIndex), embeddings, vector DBs (Pinecone, Chroma, pgvector), agentes com LangGraph, MCP e avaliação (RAGAS, PromptFoo).", 
-    color: "from-purple-500 to-pink-500" 
-  },
+const highlightStyles = [
+  { icon: Server, color: "from-green-500 to-emerald-500" },
+  { icon: Globe, color: "from-blue-500 to-cyan-500" },
+  { icon: Database, color: "from-orange-500 to-red-500" },
+  { icon: Brain, color: "from-purple-500 to-pink-500" },
 ];
 
-const metrics = [
-  { label: "Otimização de Consultas", value: "−5s", description: "Endpoints de listagem Spring Boot otimizados com projeções JPA e indexação (Basis)", icon: TrendingUp },
-  { label: "Tempo de Deploy", value: "-40%", description: "Pipelines Docker + GitHub Actions CI/CD (SIAD)", icon: Code },
-  { label: "Captação de Leads", value: "+35%", description: "Landing page Next.js com foco em performance e SEO (SIAD)", icon: Target },
-  { label: "Erros de Integração", value: "-30%", description: "Integrações entre sistemas com tratamento de erros e retentativas (SIAD)", icon: Award },
-  { label: "Mobile Offline-First", value: "SQLite + Sync", description: "App de vendas offline-first com SQLite local e sincronização com a API (SIAD)", icon: TrendingUp },
-  { label: "Nota do TCC", value: "10/10", description: "E-commerce fullstack: Next.js + Spring Boot + PostgreSQL + Stripe + Docker (IFES)", icon: Award },
+const metricStyles = [
+  { value: "−5s", icon: TrendingUp },
+  { value: "-40%", icon: Code },
+  { value: "+35%", icon: Target },
+  { value: "-30%", icon: Award },
+  { value: "SQLite + Sync", icon: TrendingUp },
+  { value: "10/10", icon: Award },
 ];
 
 function parseContentDate(value: string): Date {
@@ -48,19 +30,32 @@ function parseContentDate(value: string): Date {
 }
 
 export function About() {
+  const { language, t } = useLanguage();
+  const locale = intlLocale(language);
+  const highlights = highlightStyles.map((style, index) => ({
+    ...style,
+    title: t.about.highlights[index].title,
+    description: t.about.highlights[index].description,
+  }));
+  const metrics = metricStyles.map((style, index) => ({
+    ...style,
+    label: t.about.metrics[index].label,
+    description: t.about.metrics[index].description,
+  }));
+
   return (
     <section id="about" className="section bg-[var(--bg-secondary)]" aria-labelledby="about-heading">
       <div className="container">
         <ScrollReveal className="text-center mb-16">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent-primary-dim)] text-[var(--accent-primary)] text-sm font-medium border border-[var(--accent-primary)]/30 mb-4">
             <Target className="h-4 w-4" aria-hidden="true" />
-            Sobre Mim
+            {t.about.badge}
           </span>
           <h2 id="about-heading" className="about-heading font-display text-3xl md:text-4xl font-bold text-[var(--fg-primary)] max-w-4xl mx-auto mb-4">
-            Desenvolvedor Fullstack com foco em <span className="text-[var(--accent-primary)]">qualidade de código</span> e <span className="text-[var(--accent-primary)]">impacto mensurável</span>
+            {t.about.headingStart} <span className="text-[var(--accent-primary)]">{t.about.headingAccent1}</span> {t.about.headingMiddle} <span className="text-[var(--accent-primary)]">{t.about.headingAccent2}</span>
           </h2>
           <p className="text-lg md:text-xl text-[var(--fg-secondary)] max-w-3xl mx-auto leading-relaxed">
-            {personal.bio}
+            {pick(language, personal.bio, personal.bioEn)}
           </p>
         </ScrollReveal>
 
@@ -87,7 +82,7 @@ export function About() {
           <div className="card p-6 md:p-8">
             <h3 className="font-display text-2xl font-semibold text-[var(--fg-primary)] mb-6 flex items-center gap-2">
               <GraduationCap className="h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-              Formação Acadêmica
+              {t.about.educationTitle}
             </h3>
             <div className="space-y-6">
               {education.map((edu, index) => (
@@ -95,24 +90,24 @@ export function About() {
                   <div className="absolute left-0 top-0 w-4 h-4 rounded-full bg-[var(--accent-primary)] border-4 border-[var(--bg-primary)] -ml-2" aria-hidden="true" />
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                     <div>
-                      <h4 className="font-semibold text-[var(--fg-primary)]">{edu.degree}</h4>
+                      <h4 className="font-semibold text-[var(--fg-primary)]">{pick(language, edu.degree, edu.degreeEn)}</h4>
                       <p className="text-[var(--fg-secondary)]">{edu.institution}</p>
-                      <p className="text-sm text-[var(--fg-muted)]">{edu.location} · {parseContentDate(edu.startDate).getFullYear()} – {edu.endDate ? parseContentDate(edu.endDate).getFullYear() : "Presente"}</p>
+                      <p className="text-sm text-[var(--fg-muted)]">{edu.location} · {parseContentDate(edu.startDate).getFullYear()} – {edu.endDate ? parseContentDate(edu.endDate).getFullYear() : t.about.present}</p>
                     </div>
                   </div>
                   {edu.grade && (
-                    <p className="mt-2 text-sm text-[var(--accent-primary)] font-medium">Nota: {edu.grade}</p>
+                    <p className="mt-2 text-sm text-[var(--accent-primary)] font-medium">{t.about.gradeLabel}: {language === "en" ? edu.grade.replace(",", ".") : edu.grade}</p>
                   )}
                   {edu.tcc && (
                     <div className="mt-4 p-4 bg-[var(--bg-tertiary)] rounded-lg border border-[var(--border-subtle)]">
                       <h5 className="font-medium text-[var(--fg-primary)] mb-1">{edu.tcc.title}</h5>
-                      <p className="text-sm text-[var(--fg-secondary)]">{edu.tcc.description}</p>
-                      <p className="mt-2 text-sm text-[var(--accent-primary)] font-medium">{edu.tcc.grade} · {parseContentDate(edu.tcc.date).toLocaleDateString("pt-BR")}</p>
+                      <p className="text-sm text-[var(--fg-secondary)]">{pick(language, edu.tcc.description, edu.tcc.descriptionEn)}</p>
+                      <p className="mt-2 text-sm text-[var(--accent-primary)] font-medium">{pick(language, edu.tcc.grade, edu.tcc.gradeEn)} · {parseContentDate(edu.tcc.date).toLocaleDateString(locale)}</p>
                     </div>
                   )}
                   {edu.activities && edu.activities.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-2">
-                      {edu.activities.map((activity, i) => (
+                      {(language === "en" && edu.activitiesEn ? edu.activitiesEn : edu.activities).map((activity, i) => (
                         <span key={i} className="badge badge-primary text-xs">{activity}</span>
                       ))}
                     </div>
@@ -121,11 +116,11 @@ export function About() {
               ))}
             </div>
             <div className="mt-8 border-t border-[var(--border-subtle)] pt-6">
-              <h4 className="font-semibold text-[var(--fg-primary)] mb-3">Idiomas</h4>
+              <h4 className="font-semibold text-[var(--fg-primary)] mb-3">{t.about.languagesTitle}</h4>
               <div className="flex flex-wrap gap-2">
                 {personal.languages.map((lang) => (
                   <span key={lang.name} className="badge badge-primary text-xs">
-                    {lang.name} — {lang.level}{lang.score ? ` (${lang.score})` : ""}
+                    {pick(language, lang.name, lang.nameEn)} — {pick(language, lang.level, lang.levelEn)}{lang.score ? ` (${lang.score})` : ""}
                   </span>
                 ))}
               </div>
@@ -136,7 +131,7 @@ export function About() {
         <ScrollReveal>
           <h3 className="font-display text-2xl font-semibold text-[var(--fg-primary)] mb-6 flex items-center gap-2 text-center">
             <Award className="h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-            Resultados Mensuráveis
+            {t.about.metricsTitle}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {metrics.map((metric, index) => (
@@ -166,11 +161,11 @@ export function About() {
           <div className="card p-6 md:p-8">
             <h3 className="font-display text-2xl font-semibold text-[var(--fg-primary)] mb-4 flex items-center gap-2">
               <Lightbulb className="h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-              Foco Atual de Estudos
+              {t.about.focusTitle}
             </h3>
-            <p className="text-[var(--fg-secondary)] mb-6">{personal.currentFocus}</p>
+            <p className="text-[var(--fg-secondary)] mb-6">{pick(language, personal.currentFocus, personal.currentFocusEn)}</p>
             <div className="flex flex-wrap gap-2">
-              {["RAG", "LangChain", "Agentes de IA", "MCP", "Engenharia de Prompts", "LLMs", "Embeddings", "Vector Search", "LLMOps"].map((skill) => (
+              {t.about.focusChips.map((skill) => (
                 <span key={skill} className="badge badge-primary">{skill}</span>
               ))}
             </div>
