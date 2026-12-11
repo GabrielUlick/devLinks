@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import experiences from "@/content/experience/experiences";
 import { trackExternalLinkClick } from "@/components/providers/AnalyticsProvider";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { intlLocale, pick } from "@/lib/i18n";
 
 const skillCategories: Record<string, string> = {
   "Java": "backend",
@@ -101,8 +103,8 @@ const skillCategories: Record<string, string> = {
   "VS Code": "devops",
 };
 
-function SkillBadge({ name }: { name: string }) {
-  const category = skillCategories[name] || "other";
+function SkillBadge({ name, categoryName }: { name: string; categoryName: string }) {
+  const category = skillCategories[categoryName] || "other";
   const categoryColors: Record<string, string> = {
     frontend: "bg-blue-500/10 text-blue-400 border-blue-500/20",
     backend: "bg-green-500/10 text-green-400 border-green-500/20",
@@ -122,6 +124,8 @@ function SkillBadge({ name }: { name: string }) {
 }
 
 export function Experience() {
+  const { language, t } = useLanguage();
+  const locale = intlLocale(language);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
 
   const toggleExpand = (id: string) => {
@@ -136,13 +140,13 @@ export function Experience() {
         <ScrollReveal className="text-center mb-16">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent-primary-dim)] text-[var(--accent-primary)] text-sm font-medium border border-[var(--accent-primary)]/30 mb-4">
             <Briefcase className="h-4 w-4" aria-hidden="true" />
-            Experiência Profissional
+            {t.experience.badge}
           </span>
           <h2 id="experience-heading" className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--fg-primary)] mb-4">
-            <span className="text-[var(--accent-primary)]">3+ anos</span> construindo sistemas escaláveis
+            <span className="text-[var(--accent-primary)]">{t.experience.headingAccent}</span> {t.experience.headingRest}
           </h2>
           <p className="text-lg md:text-xl text-[var(--fg-secondary)] max-w-3xl mx-auto">
-            De estagiário a desenvolvedor júnior, entregando valor em setor público, SaaS, e-commerce e mobile.
+            {t.experience.subtitle}
           </p>
         </ScrollReveal>
 
@@ -174,34 +178,34 @@ export function Experience() {
                           <Building2 className="h-5 w-5" aria-hidden="true" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-semibold text-[var(--fg-primary)]">{exp.role}</h3>
+                          <h3 className="font-semibold text-[var(--fg-primary)]">{pick(language, exp.role, exp.roleEn)}</h3>
                           <p className="text-[var(--fg-secondary)] text-sm">{exp.company}</p>
                         </div>
                       </div>
 
                       <div className="experience-meta flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
                         <span className={cn("badge badge-primary text-xs", exp.current ? "bg-[var(--accent-primary-dim)] text-[var(--accent-primary)]" : "")}>
-                          {exp.type}
+                          {pick(language, exp.type, exp.typeEn)}
                         </span>
                         <span className="badge text-xs">
                           <Calendar className="h-3 w-3 mr-1" aria-hidden="true" />
-                          {formatDateRange(exp.startDate, exp.endDate)}
+                          {formatDateRange(exp.startDate, exp.endDate, locale)}
                         </span>
                         <span className="badge text-xs">
                           <MapPin className="h-3 w-3 mr-1" aria-hidden="true" />
-                          {exp.location}
+                          {pick(language, exp.location, exp.locationEn)}
                         </span>
                       </div>
 
-                      <p className="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">{exp.description}</p>
+                      <p className="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">{pick(language, exp.description, exp.descriptionEn)}</p>
 
-                      <div className="experience-skills flex flex-wrap gap-2.5 mb-5" role="list" aria-label="Tecnologias utilizadas">
-                        {exp.skills.slice(0, 8).map((skill) => (
-                          <SkillBadge key={skill} name={skill} />
+                      <div className="experience-skills flex flex-wrap gap-2.5 mb-5" role="list" aria-label={t.experience.technologiesAria}>
+                        {exp.skills.slice(0, 8).map((skill, skillIndex) => (
+                          <SkillBadge key={skill} name={language === "en" ? exp.skillsEn[skillIndex] : skill} categoryName={skill} />
                         ))}
                         {exp.skills.length > 8 && (
                           <Badge variant="outline" className="text-xs">
-                            +{exp.skills.length - 8} mais
+                            {t.experience.more(exp.skills.length - 8)}
                           </Badge>
                         )}
                       </div>
@@ -217,10 +221,10 @@ export function Experience() {
                           <div className="border-t border-[var(--border-subtle)] pt-4">
                             <h4 className="font-medium text-[var(--fg-primary)] mb-3 flex items-center gap-2">
                               <CheckCircle className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-                              Principais Contribuições
+                              {t.experience.keyContributions}
                             </h4>
                             <ul className="space-y-2 text-[var(--fg-secondary)] text-sm">
-                              {exp.achievements.map((achievement, i) => (
+                              {(language === "en" ? exp.achievementsEn : exp.achievements).map((achievement, i) => (
                                 <li key={i} className="flex items-start gap-2 pl-6 relative">
                                   <span className="absolute left-0 top-1 w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
                                   {achievement}
@@ -233,14 +237,14 @@ export function Experience() {
                             <div className="border-t border-[var(--border-subtle)] pt-4">
                               <h4 className="font-medium text-[var(--fg-primary)] mb-3 flex items-center gap-2">
                                 <TrendingUp className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-                                Métricas de Impacto
+                                {t.experience.impactMetrics}
                               </h4>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {exp.metrics.map((metric, i) => (
                                   <div key={i} className="p-3 bg-[var(--bg-tertiary)] rounded-lg border border-[var(--border-subtle)]">
-                                    <div className="font-display text-lg font-bold text-[var(--accent-primary)]">{metric.value}</div>
-                                    <div className="text-xs text-[var(--fg-secondary)]">{metric.label}</div>
-                                    <div className="text-xs text-[var(--fg-muted)] mt-1">{metric.context}</div>
+                                    <div className="font-display text-lg font-bold text-[var(--accent-primary)]">{pick(language, metric.value, metric.valueEn)}</div>
+                                    <div className="text-xs text-[var(--fg-secondary)]">{pick(language, metric.label, metric.labelEn)}</div>
+                                    <div className="text-xs text-[var(--fg-muted)] mt-1">{pick(language, metric.context, metric.contextEn)}</div>
                                   </div>
                                 ))}
                               </div>
@@ -249,14 +253,14 @@ export function Experience() {
 
                           {exp.media.length > 0 && (
                             <div className="border-t border-[var(--border-subtle)] pt-4">
-                              <h4 className="font-medium text-[var(--fg-primary)] mb-3">Mídia do Projeto</h4>
+                              <h4 className="font-medium text-[var(--fg-primary)] mb-3">{t.experience.projectMedia}</h4>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {exp.media.map((media, i) => (
                                   <div key={i} className="aspect-video bg-[var(--bg-tertiary)] rounded-lg border border-[var(--border-subtle)] overflow-hidden relative group">
                                     {media.type === "image" && (
                                         <img
                                           src={media.url}
-                                          alt={media.alt}
+                                          alt={pick(language, media.alt, media.altEn)}
                                           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                           loading="lazy"
                                         />
@@ -283,11 +287,11 @@ export function Experience() {
                         {expandedItems.includes(exp.id) ? (
                           <>
                             <ChevronUp className="h-4 w-4" aria-hidden="true" />
-                            Recolher detalhes
+                            {t.experience.hideDetails}
                           </>
                         ) : (
                           <>
-                            Ver detalhes
+                            {t.experience.viewDetails}
                             <ChevronDown className="h-4 w-4" aria-hidden="true" />
                           </>
                         )}
