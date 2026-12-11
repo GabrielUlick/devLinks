@@ -5,13 +5,7 @@
     "issuer": "Udemy",
     "date": "2025-06",
     "url": "",
-    "skills": [
-      "JUnit 5",
-      "Mockito",
-      "Spring Boot",
-      "REST APIs",
-      "Testes Automatizados"
-    ],
+    "skills": ["JUnit 5", "Mockito", "Spring Boot", "REST APIs", "Testes Automatizados"],
     "category": "testing",
     "featured": true
   },
@@ -21,12 +15,7 @@
     "issuer": "Udemy",
     "date": "2025-06",
     "url": "",
-    "skills": [
-      "Apache Kafka",
-      "Mensageria",
-      "Streaming",
-      "Event-Driven"
-    ],
+    "skills": ["Apache Kafka", "Mensageria", "Streaming", "Event-Driven"],
     "category": "messaging",
     "featured": true
   },
@@ -36,13 +25,7 @@
     "issuer": "Udemy",
     "date": "2025-06",
     "url": "",
-    "skills": [
-      "RabbitMQ",
-      "AMQP",
-      "Mensageria",
-      "Filas",
-      "Dead Letter Queue"
-    ],
+    "skills": ["RabbitMQ", "AMQP", "Mensageria", "Filas", "Dead Letter Queue"],
     "category": "messaging",
     "featured": true
   },
@@ -52,15 +35,7 @@
     "issuer": "Fundação Escola Técnica Liberato Salzano Vieira da Cunha",
     "date": "2025-03",
     "url": "",
-    "skills": [
-      "AWS",
-      "Cloud Computing",
-      "EC2",
-      "S3",
-      "RDS",
-      "IAM",
-      "VPC"
-    ],
+    "skills": ["AWS", "Cloud Computing", "EC2", "S3", "RDS", "IAM", "VPC"],
     "category": "devops",
     "featured": true
   },
@@ -70,12 +45,7 @@
     "issuer": "Faculdade Novo Milênio",
     "date": "2023-11",
     "url": "",
-    "skills": [
-      "Microsserviços",
-      "Arquitetura Distribuída",
-      "Spring Cloud",
-      "Docker"
-    ],
+    "skills": ["Microsserviços", "Arquitetura Distribuída", "Spring Cloud", "Docker"],
     "category": "backend",
     "featured": false
   },
@@ -85,12 +55,7 @@
     "issuer": "IFES",
     "date": "2023-06",
     "url": "",
-    "skills": [
-      "Flutter",
-      "Dart",
-      "Mobile Development",
-      "Cross-platform"
-    ],
+    "skills": ["Flutter", "Dart", "Mobile Development", "Cross-platform"],
     "category": "mobile",
     "featured": false
   },
@@ -100,12 +65,7 @@
     "issuer": "Comunidade Técnica",
     "date": "2021-12",
     "url": "",
-    "skills": [
-      "Chatbots",
-      "Automação",
-      "WhatsApp API",
-      "Node.js"
-    ],
+    "skills": ["Chatbots", "Automação", "WhatsApp API", "Node.js"],
     "category": "ai",
     "featured": false
   },
@@ -115,12 +75,7 @@
     "issuer": "IFES",
     "date": "2019-11",
     "url": "",
-    "skills": [
-      "Redes de Computadores",
-      "Cabeamento Estruturado",
-      "Infraestrutura",
-      "Padrões TIA/EIA"
-    ],
+    "skills": ["Redes de Computadores", "Cabeamento Estruturado", "Infraestrutura", "Padrões TIA/EIA"],
     "category": "devops",
     "featured": false
   },
@@ -130,12 +85,7 @@
     "issuer": "Udemy / Estudo Próprio",
     "date": "2025-06",
     "url": "",
-    "skills": [
-      "Apache Kafka",
-      "Kafka Streams",
-      "ksqlDB",
-      "Schema Registry"
-    ],
+    "skills": ["Apache Kafka", "Kafka Streams", "ksqlDB", "Schema Registry"],
     "category": "messaging",
     "featured": false,
     "inProgress": true
@@ -146,13 +96,7 @@
     "issuer": "Udemy / Estudo Próprio",
     "date": "2025-06",
     "url": "",
-    "skills": [
-      "RabbitMQ",
-      "Clustering",
-      "High Availability",
-      "Quorum Queues",
-      "Streams"
-    ],
+    "skills": ["RabbitMQ", "Clustering", "High Availability", "Quorum Queues", "Streams"],
     "category": "messaging",
     "featured": false,
     "inProgress": true
@@ -163,13 +107,7 @@
     "issuer": "Estudo Próprio / Documentação Oficial",
     "date": "2023-10",
     "url": "",
-    "skills": [
-      "Java 21",
-      "Virtual Threads",
-      "Pattern Matching",
-      "Records",
-      "Sealed Classes"
-    ],
+    "skills": ["Java 21", "Virtual Threads", "Pattern Matching", "Records", "Sealed Classes"],
     "category": "backend",
     "featured": false,
     "inProgress": true
@@ -180,13 +118,7 @@
     "issuer": "Estudo Próprio / AWS Skill Builder",
     "date": "2023-04",
     "url": "",
-    "skills": [
-      "Microsserviços",
-      "Spring Cloud",
-      "AWS ECS/EKS",
-      "Service Mesh",
-      "Observabilidade"
-    ],
+    "skills": ["Microsserviços", "Spring Cloud", "AWS ECS/EKS", "Service Mesh", "Observabilidade"],
     "category": "backend",
     "featured": false,
     "inProgress": true
