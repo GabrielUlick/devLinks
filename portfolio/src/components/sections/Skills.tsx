@@ -203,7 +203,7 @@ export function Skills() {
         >
         <StaggerContainer staggerDelay={0.08} className="skills-stack">
           {filteredCategories.map((category, catIndex) => (
-            <StaggerItem key={category.id}>
+            <StaggerItem key={category.id} className="min-w-0">
               <ScrollReveal delay={catIndex * 0.05}>
                   <AccordionItem value={category.id} className="border-b-0">
                       <AccordionTrigger className={cn(
