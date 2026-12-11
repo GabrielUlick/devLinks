@@ -45,7 +45,7 @@
     "issuer": "Faculdade Novo Milênio",
     "date": "2023-11",
     "url": "",
-    "skills": ["Microsserviços", "Arquitetura Distribuída", "Spring Cloud", "Docker", "Kubernetes"],
+    "skills": ["Microsserviços", "Arquitetura Distribuída", "Spring Cloud", "Docker"],
     "category": "backend",
     "featured": false
   },

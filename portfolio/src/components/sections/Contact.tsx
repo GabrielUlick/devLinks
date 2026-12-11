@@ -239,7 +239,18 @@ export function Contact() {
                     <FileText className="h-4 w-4" aria-hidden="true" />
                     <span>Baixar PDF (ATS)</span>
                   </Button>
-                  <Button variant="outline" className="flex-1 gap-2">
+                  <Button
+                    variant="outline"
+                    className="flex-1 gap-2"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      trackCVDownload("contact");
+                      const link = document.createElement("a");
+                      link.href = "/cv/gabriel-ulick-cv-ats.docx";
+                      link.download = "Gabriel_Ulick_Dalla_Bernardina_CV.docx";
+                      link.click();
+                    }}
+                  >
                     <FileText className="h-4 w-4" aria-hidden="true" />
                     <span>Baixar DOCX</span>
                   </Button>

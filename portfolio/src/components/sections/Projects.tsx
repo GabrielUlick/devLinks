@@ -148,18 +148,7 @@ export function Projects() {
                           <ProjectCover project={project} />
                           <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)]/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                           
-                          <div className="absolute top-3 left-3 right-3 flex justify-between">
-                            <div className="flex gap-2">
-                              <Badge className={cn("text-xs", categoryColors[project.category] || "")}>
-                                {project.featured && <Star className="h-3 w-3 mr-1" aria-hidden="true" />}
-                                {categories.find(c => c.id === project.category)?.name || project.category}
-                              </Badge>
-                              {project.status === "in-progress" && (
-                                <Badge variant="secondary" className="text-xs bg-[var(--accent-warm)]/10 text-[var(--accent-warm)] border-[var(--accent-warm)]/20">
-                                  Em andamento
-                                </Badge>
-                              )}
-                            </div>
+                          <div className="absolute top-3 left-3 right-3 flex justify-end">
                             <div className="flex gap-1 justify-end">
                               {project.links.github && (
                                 <a
@@ -196,6 +185,17 @@ export function Projects() {
                         </div>
 
                         <div className="p-6">
+                          <div className="flex flex-wrap gap-2 mb-3">
+                            <Badge className={cn("text-xs", categoryColors[project.category] || "")}>
+                              {project.featured && <Star className="h-3 w-3 mr-1" aria-hidden="true" />}
+                              {categories.find(c => c.id === project.category)?.name || project.category}
+                            </Badge>
+                            {project.status === "in-progress" && (
+                              <Badge variant="secondary" className="text-xs bg-[var(--accent-warm)]/10 text-[var(--accent-warm)] border-[var(--accent-warm)]/20">
+                                Em andamento
+                              </Badge>
+                            )}
+                          </div>
                           <div className="flex items-start justify-between gap-4 mb-3">
                             <div>
                               <h3 className="font-display text-xl font-bold text-[var(--fg-primary)] group-hover:text-[var(--accent-primary)] transition-colors">

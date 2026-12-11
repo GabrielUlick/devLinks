@@ -9,6 +9,9 @@ import { trackCVDownload, trackExternalLinkClick } from "@/components/providers/
 import { cn } from "@/lib/utils";
 import { CopyrightYear } from "@/components/layout/CopyrightYear";
 
+// Para reativar a versão em inglês: suba gabriel-ulick-cv-ats-en.pdf e
+// gabriel-ulick-cv-ats-en.docx em portfolio/public/cv/ e adicione as entradas
+// correspondentes a este array (href "/cv/gabriel-ulick-cv-ats-en.pdf" etc.).
 const cvFiles = [
   {
     name: "CV ATS - Português (PDF)",
@@ -85,7 +88,7 @@ export default function CVPageClient() {
               Download do Currículo
             </h1>
             <p className="text-[var(--fg-secondary)] text-lg">
-              Versões otimizadas para ATS (Sistema de Rastreamento de Candidatos) em português e inglês.
+              Versão otimizada para ATS (Sistema de Rastreamento de Candidatos) em português, disponível em PDF e DOCX.
             </p>
           </div>
 
@@ -180,7 +183,7 @@ export default function CVPageClient() {
               </li>
               <li className="flex items-start gap-3">
                 <CheckCircle className="h-5 w-5 text-[var(--accent-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Versões PT-BR e EN-US para candidaturas nacionais e internacionais</span>
+                <span>Disponível em PDF para envio e em DOCX editável</span>
               </li>
             </ul>
           </div>
