@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Phone, MapPin, GitBranch, Link2, Send, Loader2, CheckCircle, AlertCircle, MessageSquare, FileText } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/animations/ScrollReveal";
@@ -15,22 +15,28 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { pick, type Dictionary } from "@/lib/i18n";
 
-const contactSchema = z.object({
-  name: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
-  email: z.string().email("E-mail inválido"),
-  subject: z.string().min(5, "Assunto deve ter pelo menos 5 caracteres"),
-  message: z.string().min(20, "Mensagem deve ter pelo menos 20 caracteres"),
-  role: z.string().optional(),
-  source: z.string().optional(),
-  honeypot: z.string().optional(),
-});
+function createContactSchema(t: Dictionary) {
+  return z.object({
+    name: z.string().min(2, t.contact.validation.nameMin),
+    email: z.string().email(t.contact.validation.emailInvalid),
+    subject: z.string().min(5, t.contact.validation.subjectMin),
+    message: z.string().min(20, t.contact.validation.messageMin),
+    role: z.string().optional(),
+    source: z.string().optional(),
+    honeypot: z.string().optional(),
+  });
+}
 
-type ContactFormData = z.infer<typeof contactSchema>;
+type ContactFormData = z.infer<ReturnType<typeof createContactSchema>>;
 
 export function Contact() {
+  const { language, t } = useLanguage();
+  const contactSchema = useMemo(() => createContactSchema(t), [t]);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  
+
   const {
     register,
     handleSubmit,
@@ -62,13 +68,13 @@ export function Contact() {
       setSubmitStatus("success");
       reset();
       trackContactForm(data.source || "portfolio", data.role);
-      toast.success("Mensagem enviada com sucesso!", {
-        description: "Responderei o mais breve possível.",
+      toast.success(t.contact.toastSuccess, {
+        description: t.contact.toastSuccessDescription,
       });
     } catch {
       setSubmitStatus("error");
-      toast.error("Erro ao enviar mensagem", {
-        description: "Tente novamente ou entre em contato diretamente por e-mail/WhatsApp.",
+      toast.error(t.contact.toastError, {
+        description: t.contact.toastErrorDescription,
       });
     }
   };
@@ -79,7 +85,7 @@ export function Contact() {
       label: "E-mail",
       value: personal.email,
       href: `mailto:${personal.email}`,
-      description: "Respondo em até 24h úteis",
+      description: t.contact.emailReply,
       color: "from-blue-500 to-cyan-500",
       content: (
         <>
@@ -89,7 +95,7 @@ export function Contact() {
           <div className="min-w-0 flex-1">
             <h3 className="font-semibold text-[var(--fg-primary)]">E-mail</h3>
             <p className="break-all text-[var(--fg-secondary)]">{personal.email}</p>
-            <p className="text-xs text-[var(--fg-muted)]">Respondo em até 24h úteis</p>
+            <p className="text-xs text-[var(--fg-muted)]">{t.contact.emailReply}</p>
           </div>
         </>
       ),
@@ -98,8 +104,8 @@ export function Contact() {
       icon: Phone,
       label: "WhatsApp",
       value: personal.phone,
-      href: `https://wa.me/${personal.phone.replace(/\D/g, "")}?text=Olá%2C%20vim%20pelo%20seu%20portfólio%20😊`,
-      description: "Resposta mais rápida",
+      href: `https://wa.me/${personal.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t.contact.whatsappPrefill)}`,
+      description: t.contact.whatsappFastest,
       color: "from-green-500 to-emerald-500",
       external: true,
       content: (
@@ -117,16 +123,16 @@ export function Contact() {
               </svg>
             </div>
             <p className="break-all text-[var(--fg-secondary)]">{personal.phone}</p>
-            <p className="text-xs text-[var(--fg-muted)]">Resposta mais rápida</p>
+            <p className="text-xs text-[var(--fg-muted)]">{t.contact.whatsappFastest}</p>
           </div>
         </>
       ),
     },
     {
       icon: MapPin,
-      label: "Localização",
-      value: personal.location,
-      description: "Disponível para trabalho remoto",
+      label: t.contact.locationLabel,
+      value: pick(language, personal.location, personal.locationEn),
+      description: t.contact.remoteAvailable,
       color: "from-purple-500 to-pink-500",
       content: (
         <>
@@ -134,9 +140,9 @@ export function Contact() {
             <MapPin className="h-6 w-6" aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="font-semibold text-[var(--fg-primary)]">Localização</h3>
-            <p className="break-all text-[var(--fg-secondary)]">{personal.location}</p>
-            <p className="text-xs text-[var(--fg-muted)]">Disponível para trabalho remoto</p>
+            <h3 className="font-semibold text-[var(--fg-primary)]">{t.contact.locationLabel}</h3>
+            <p className="break-all text-[var(--fg-secondary)]">{pick(language, personal.location, personal.locationEn)}</p>
+            <p className="text-xs text-[var(--fg-muted)]">{t.contact.remoteAvailable}</p>
           </div>
         </>
       ),
@@ -146,7 +152,7 @@ export function Contact() {
       label: "GitHub",
       value: "github.com/GabrielUlick",
       href: personal.github,
-      description: "Código aberto e projetos",
+      description: t.contact.githubDescription,
       color: "from-gray-500 to-slate-500",
       external: true,
       content: (
@@ -164,7 +170,7 @@ export function Contact() {
               </svg>
             </div>
             <p className="break-all text-[var(--fg-secondary)]">github.com/GabrielUlick</p>
-            <p className="text-xs text-[var(--fg-muted)]">Código aberto e projetos</p>
+            <p className="text-xs text-[var(--fg-muted)]">{t.contact.githubDescription}</p>
           </div>
         </>
       ),
@@ -177,13 +183,13 @@ export function Contact() {
         <ScrollReveal className="text-center mb-16">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent-primary-dim)] text-[var(--accent-primary)] text-sm font-medium border border-[var(--accent-primary)]/30 mb-4">
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
-            Entre em Contato
+            {t.contact.badge}
           </span>
           <h2 id="contact-heading" className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--fg-primary)] mb-4">
-            Vamos <span className="text-[var(--accent-primary)]">conversar</span> sobre seu próximo projeto
+            {t.contact.headingStart} <span className="text-[var(--accent-primary)]">{t.contact.headingAccent}</span> {t.contact.headingRest}
           </h2>
           <p className="text-lg md:text-xl text-[var(--fg-secondary)] max-w-3xl mx-auto">
-            Estou aberto a novas oportunidades, colaborações e desafios técnicos interessantes.
+            {t.contact.subtitle}
           </p>
         </ScrollReveal>
 
@@ -219,10 +225,10 @@ export function Contact() {
               <div className="card p-6">
                 <h3 className="font-display text-xl font-semibold text-[var(--fg-primary)] mb-4 flex items-center gap-2">
                   <FileText className="h-5 w-5 text-[var(--accent-primary)]" aria-hidden="true" />
-                  Baixar Currículo
+                  {t.contact.cvCardTitle}
                 </h3>
                 <p className="text-[var(--fg-secondary)] mb-4">
-                  Versão otimizada para ATS (Sistema de Rastreamento de Candidatos), em PDF e DOCX.
+                  {t.contact.cvCardText}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Button
@@ -231,13 +237,13 @@ export function Contact() {
                       e.preventDefault();
                       trackCVDownload("contact");
                       const link = document.createElement("a");
-                      link.href = "/cv/gabriel-ulick-cv-ats.pdf";
-                      link.download = "Gabriel_Ulick_Dalla_Bernardina_CV.pdf";
+                      link.href = language === "en" ? "/cv/gabriel-ulick-cv-ats-en.pdf" : "/cv/gabriel-ulick-cv-ats.pdf";
+                      link.download = language === "en" ? "Gabriel_Ulick_Dalla_Bernardina_CV_EN.pdf" : "Gabriel_Ulick_Dalla_Bernardina_CV.pdf";
                       link.click();
                     }}
                   >
                     <FileText className="h-4 w-4" aria-hidden="true" />
-                    <span>Baixar PDF (ATS)</span>
+                    <span>{t.contact.downloadPdf}</span>
                   </Button>
                   <Button
                     variant="outline"
@@ -246,13 +252,13 @@ export function Contact() {
                       e.preventDefault();
                       trackCVDownload("contact");
                       const link = document.createElement("a");
-                      link.href = "/cv/gabriel-ulick-cv-ats.docx";
-                      link.download = "Gabriel_Ulick_Dalla_Bernardina_CV.docx";
+                      link.href = language === "en" ? "/cv/gabriel-ulick-cv-ats-en.docx" : "/cv/gabriel-ulick-cv-ats.docx";
+                      link.download = language === "en" ? "Gabriel_Ulick_Dalla_Bernardina_CV_EN.docx" : "Gabriel_Ulick_Dalla_Bernardina_CV.docx";
                       link.click();
                     }}
                   >
                     <FileText className="h-4 w-4" aria-hidden="true" />
-                    <span>Baixar DOCX</span>
+                    <span>{t.contact.downloadDocx}</span>
                   </Button>
                 </div>
               </div>
@@ -263,7 +269,7 @@ export function Contact() {
             <ScrollReveal>
               <div className="card p-6 md:p-8 h-full">
                 <h3 className="font-display text-xl font-semibold text-[var(--fg-primary)] mb-6">
-                  Enviar Mensagem Direta
+                  {t.contact.formTitle}
                 </h3>
 
                 <AnimatePresence mode="wait">
@@ -277,10 +283,10 @@ export function Contact() {
                       <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-500/10 text-green-500 mb-4">
                         <CheckCircle className="h-8 w-8" aria-hidden="true" />
                       </div>
-                      <h3 className="font-display text-2xl font-bold text-[var(--fg-primary)] mb-2">Mensagem Enviada!</h3>
-                      <p className="text-[var(--fg-secondary)] mb-6">Obrigado por entrar em contato. Responderei o mais breve possível.</p>
+                      <h3 className="font-display text-2xl font-bold text-[var(--fg-primary)] mb-2">{t.contact.sentTitle}</h3>
+                      <p className="text-[var(--fg-secondary)] mb-6">{t.contact.sentText}</p>
                       <Button onClick={() => setSubmitStatus("idle")} variant="outline">
-                        Enviar outra mensagem
+                        {t.contact.sendAnother}
                       </Button>
                     </motion.div>
                   ) : (
@@ -293,7 +299,7 @@ export function Contact() {
                     >
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                          <Label htmlFor="name">Nome completo *</Label>
+                          <Label htmlFor="name">{t.contact.labelName}</Label>
                           <Input
                             id="name"
                             placeholder="Gabriel Ulick Dalla Bernardina"
@@ -308,7 +314,7 @@ export function Contact() {
                           )}
                         </div>
                         <div>
-                          <Label htmlFor="email">E-mail *</Label>
+                          <Label htmlFor="email">{t.contact.labelEmail}</Label>
                           <Input
                             id="email"
                             type="email"
@@ -326,10 +332,10 @@ export function Contact() {
                       </div>
 
                       <div>
-                        <Label htmlFor="subject">Assunto *</Label>
+                        <Label htmlFor="subject">{t.contact.labelSubject}</Label>
                         <Input
                           id="subject"
-                          placeholder="Oportunidade de trabalho / Colaboração / Dúvida técnica"
+                          placeholder={t.contact.placeholderSubject}
                           {...register("subject")}
                           aria-invalid={!!errors.subject}
                           aria-describedby={errors.subject ? "subject-error" : undefined}
@@ -342,10 +348,10 @@ export function Contact() {
                       </div>
 
                       <div>
-                        <Label htmlFor="message">Mensagem *</Label>
+                        <Label htmlFor="message">{t.contact.labelMessage}</Label>
                         <Textarea
                           id="message"
-                          placeholder="Conte-me sobre sua oportunidade, projeto ou dúvida..."
+                          placeholder={t.contact.placeholderMessage}
                           rows={5}
                           {...register("message")}
                           aria-invalid={!!errors.message}
@@ -370,18 +376,18 @@ export function Contact() {
                         {submitStatus === "submitting" ? (
                           <>
                             <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-                            Enviando...
+                            {t.contact.sending}
                           </>
                         ) : (
                           <>
                             <Send className="h-5 w-5" aria-hidden="true" />
-                            Enviar Mensagem
+                            {t.contact.sendMessage}
                           </>
                         )}
                       </Button>
 
                       <p className="text-xs text-[var(--fg-muted)] text-center">
-                        Ao enviar, você concorda com o processamento dos seus dados para fins de contato.
+                        {t.contact.privacyNote}
                       </p>
                     </motion.form>
                   )}
@@ -394,17 +400,17 @@ export function Contact() {
         <ScrollReveal className="mt-16">
           <div className="card p-6 md:p-8 text-center">
             <h3 className="font-display text-2xl font-semibold text-[var(--fg-primary)] mb-2">
-              Disponibilidade Atual
+              {t.contact.availabilityTitle}
             </h3>
             <p className="text-[var(--fg-secondary)] mb-6 max-w-2xl mx-auto">
-              Atualmente atuando como Desenvolvedor de Software Júnior na Basis Tecnologia, mas sempre aberto a conversar sobre oportunidades alinhadas com meus objetivos de crescimento em Java/Spring Boot, qualidade de código e IA aplicada.
+              {t.contact.availabilityText}
             </p>
             <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[var(--accent-primary-dim)] border border-[var(--accent-primary)]/30">
               <span className="relative flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent-primary)] opacity-75" aria-hidden="true" />
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-[var(--accent-primary)]" aria-hidden="true" />
               </span>
-              <span className="font-medium text-[var(--accent-primary)]">Aberto a conversas e networking</span>
+              <span className="font-medium text-[var(--accent-primary)]">{t.contact.availabilityPill}</span>
             </div>
           </div>
         </ScrollReveal>
