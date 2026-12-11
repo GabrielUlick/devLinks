@@ -9,6 +9,8 @@ import { categoryColors, categories, localProjectAssets, projects } from "@/cont
 import { trackExternalLinkClick, trackProjectView } from "@/components/providers/AnalyticsProvider";
 import { LongDescription } from "@/components/sections/LongDescription";
 import Link from "next/link";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { intlLocale, pick } from "@/lib/i18n";
 
 interface ProjectDetailPageProps {
   project: typeof projects[0];
@@ -25,18 +27,20 @@ const handleProjectClick = (project: typeof projects[0]) => {
 };
 
 function ProjectCover({ project, hideTitle = false }: { project: typeof projects[0]; hideTitle?: boolean }) {
+  const { language, t } = useLanguage();
   const image = localProjectAssets[project.id]?.hero;
+  const title = pick(language, project.title, project.titleEn);
 
   if (!image) {
     return (
       <div
         className="project-cover-placeholder"
         role="img"
-        aria-label={`${project.title} — capa editorial do projeto`}
+        aria-label={t.projects.coverAria(title)}
       >
-        <span className="project-cover-kicker">ARQUIVO / {project.category}</span>
-        {!hideTitle && <strong>{project.title}</strong>}
-        {!hideTitle && <span className="project-cover-signature">GABRIEL ULICK · PROJETOS</span>}
+        <span className="project-cover-kicker">{t.projects.coverKicker} / {project.category}</span>
+        {!hideTitle && <strong>{title}</strong>}
+        {!hideTitle && <span className="project-cover-signature">{t.projects.coverSignature}</span>}
       </div>
     );
   }
@@ -44,7 +48,7 @@ function ProjectCover({ project, hideTitle = false }: { project: typeof projects
   return (
     <Image
       src={image}
-      alt={project.title}
+      alt={title}
       fill
       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       unoptimized={image.endsWith(".gif")}
@@ -55,6 +59,13 @@ function ProjectCover({ project, hideTitle = false }: { project: typeof projects
 }
 
 export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
+  const { language, t } = useLanguage();
+  const locale = intlLocale(language);
+  const title = pick(language, project.title, project.titleEn);
+  const categoryName = (id: string) => {
+    const category = categories.find((c) => c.id === id);
+    return category ? pick(language, category.name, category.nameEn) : id;
+  };
   const projectGallery = localProjectAssets[project.id]?.gallery ?? [];
 
   return (
@@ -71,11 +82,11 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                   <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                 </svg>
               )}
-              {categories.find(c => c.id === project.category)?.name || project.category}
+              {categoryName(project.category)}
             </Badge>
             {project.status === "in-progress" && (
               <Badge variant="secondary" className="text-xs bg-[var(--accent-warm)]/10 text-[var(--accent-warm)] border-[var(--accent-warm)]/20">
-                Em andamento
+                {t.projects.inProgress}
               </Badge>
             )}
           </div>
@@ -83,9 +94,9 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
         <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-end">
           <div>
-            <p className="text-sm text-[var(--fg-muted)]">{project.role} · {formatDateRange(project.startDate, project.endDate)}</p>
+            <p className="text-sm text-[var(--fg-muted)]">{pick(language, project.role, project.roleEn)} · {formatDateRange(project.startDate, project.endDate, locale)}</p>
             <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--fg-primary)] mt-1 max-w-3xl">
-              {project.title}
+              {title}
             </h1>
           </div>
           <div className="flex gap-2">
@@ -95,7 +106,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-[var(--bg-primary)]/80 backdrop-blur-sm text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-primary)] transition-all"
-                aria-label={`GitHub: ${project.title}`}
+                aria-label={`GitHub: ${title}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   handleProjectClick(project);
@@ -110,7 +121,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-[var(--accent-primary)] text-[var(--fg-inverse)] hover:bg-[var(--accent-primary)]/90 transition-all shadow-[var(--shadow-glow)]"
-                aria-label={`Demo: ${project.title}`}
+                aria-label={`Demo: ${title}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   handleProjectClick(project);
@@ -129,7 +140,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             <Link
               href="/#projects"
               className="p-2 rounded-full bg-[var(--bg-tertiary)] text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-primary)] transition-all"
-              aria-label="Voltar para projetos"
+              aria-label={t.projectDetail.backToProjects}
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </Link>
@@ -148,13 +159,13 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           </div>
 
           <LongDescription
-            text={project.longDescription}
+            text={pick(language, project.longDescription, project.longDescriptionEn)}
             className="prose prose-invert mb-12 max-w-none text-[var(--fg-secondary)]"
           />
 
           {project.metrics.length > 0 && (
             <section className="mb-12" aria-labelledby="metrics-heading">
-              <h2 id="metrics-heading" className="font-display text-2xl font-bold text-[var(--fg-primary)] mb-6">Métricas de Impacto</h2>
+              <h2 id="metrics-heading" className="font-display text-2xl font-bold text-[var(--fg-primary)] mb-6">{t.projectDetail.impactMetrics}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {project.metrics.map((metric, i) => (
                   <motion.div
@@ -165,9 +176,9 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                     transition={{ delay: i * 0.1, duration: 0.5 }}
                     className="p-6 bg-[var(--bg-tertiary)] rounded-xl border border-[var(--border-subtle)]"
                   >
-                    <div className="font-display text-3xl font-bold text-[var(--accent-primary)] mb-2">{metric.value}</div>
-                    <div className="text-sm text-[var(--fg-secondary)] font-medium mb-1">{metric.label}</div>
-                    <div className="text-xs text-[var(--fg-muted)]">{metric.context}</div>
+                    <div className="font-display text-3xl font-bold text-[var(--accent-primary)] mb-2">{pick(language, metric.value, metric.valueEn)}</div>
+                    <div className="text-sm text-[var(--fg-secondary)] font-medium mb-1">{pick(language, metric.label, metric.labelEn)}</div>
+                    <div className="text-xs text-[var(--fg-muted)]">{pick(language, metric.context, metric.contextEn)}</div>
                   </motion.div>
                 ))}
               </div>
@@ -176,7 +187,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
           {projectGallery.length > 0 && (
             <section className="mb-12" aria-labelledby="gallery-heading">
-              <h2 id="gallery-heading" className="font-display text-2xl font-bold text-[var(--fg-primary)] mb-6">Capturas de Tela</h2>
+              <h2 id="gallery-heading" className="font-display text-2xl font-bold text-[var(--fg-primary)] mb-6">{t.projectDetail.screenshots}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {projectGallery.map((img, i) => (
                   <motion.div
@@ -189,7 +200,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                   >
                     <Image
                       src={img}
-                      alt={`${project.title} - captura ${i + 1}`}
+                      alt={t.projects.screenshotAlt(title, i + 1)}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -202,7 +213,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           )}
 
           <section className="mb-12" aria-labelledby="links-heading">
-            <h2 id="links-heading" className="font-display text-2xl font-bold text-[var(--fg-primary)] mb-6">Links do Projeto</h2>
+            <h2 id="links-heading" className="font-display text-2xl font-bold text-[var(--fg-primary)] mb-6">{t.projectDetail.projectLinks}</h2>
             <div className="flex flex-wrap gap-4">
               {project.links.github && (
                 <a
@@ -216,7 +227,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                   }}
                 >
                   <GitBranch className="h-5 w-5" aria-hidden="true" />
-                  <span className="font-medium">Ver código no GitHub</span>
+                  <span className="font-medium">{t.projects.viewCode}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
@@ -232,7 +243,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                   }}
                 >
                   <ExternalLink className="h-5 w-5" aria-hidden="true" />
-                  <span className="font-medium">Ver demonstração</span>
+                  <span className="font-medium">{t.projects.viewDemo}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
@@ -242,7 +253,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                   className="flex items-center gap-3 px-6 py-3 rounded-lg border border-[var(--border-default)] text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-all"
                 >
                   <Code className="h-5 w-5" aria-hidden="true" />
-                  <span className="font-medium">Case study completo</span>
+                  <span className="font-medium">{t.projects.fullCaseStudy}</span>
                 </a>
               )}
             </div>
@@ -254,7 +265,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
               className="inline-flex items-center gap-2 text-[var(--accent-primary)] hover:text-[var(--accent-secondary)] font-medium transition-colors"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-              Voltar para todos os projetos
+              {t.projectDetail.backToAllProjects}
             </Link>
           </footer>
         </div>
