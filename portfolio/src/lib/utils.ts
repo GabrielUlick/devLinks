@@ -22,20 +22,20 @@ function dateForDisplay(date: string | Date): Date {
   return new Date(date);
 }
 
-export function formatDate(date: string | Date, options?: Intl.DateTimeFormatOptions): string {
+export function formatDate(date: string | Date, options?: Intl.DateTimeFormatOptions, locale: string = "pt-BR"): string {
   const d = dateForDisplay(date);
-  return d.toLocaleDateString("pt-BR", {
+  return d.toLocaleDateString(locale, {
     month: "short",
     year: "numeric",
     ...options,
   });
 }
 
-export function formatDateRange(start: string, end?: string | null): string {
+export function formatDateRange(start: string, end?: string | null, locale: string = "pt-BR"): string {
   const dateOptions: Intl.DateTimeFormatOptions = { month: "short", year: "numeric" };
-  const startStr = formatDate(start, dateOptions);
-  const endStr = end ? formatDate(end, dateOptions) : "Presente";
-  
+  const startStr = formatDate(start, dateOptions, locale);
+  const endStr = end ? formatDate(end, dateOptions, locale) : locale === "en-US" ? "Present" : "Presente";
+
   return `${startStr} – ${endStr}`;
 }
 

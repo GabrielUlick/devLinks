@@ -5,9 +5,24 @@
     "issuer": "Udemy",
     "date": "2025-06",
     "url": "",
-    "skills": ["JUnit 5", "Mockito", "Spring Boot", "REST APIs", "Testes Automatizados"],
+    "skills": [
+      "JUnit 5",
+      "Mockito",
+      "Spring Boot",
+      "REST APIs",
+      "Testes Automatizados"
+    ],
     "category": "testing",
-    "featured": true
+    "featured": true,
+    "nameEn": "Testing with JUnit 5, Mockito and Spring Boot (REST APIs)",
+    "issuerEn": "Udemy",
+    "skillsEn": [
+      "JUnit 5",
+      "Mockito",
+      "Spring Boot",
+      "REST APIs",
+      "Automated Testing"
+    ]
   },
   {
     "id": "apache-kafka",
@@ -15,9 +30,22 @@
     "issuer": "Udemy",
     "date": "2025-06",
     "url": "",
-    "skills": ["Apache Kafka", "Mensageria", "Streaming", "Event-Driven"],
+    "skills": [
+      "Apache Kafka",
+      "Mensageria",
+      "Streaming",
+      "Event-Driven"
+    ],
     "category": "messaging",
-    "featured": true
+    "featured": true,
+    "nameEn": "Apache Kafka",
+    "issuerEn": "Udemy",
+    "skillsEn": [
+      "Apache Kafka",
+      "Messaging",
+      "Streaming",
+      "Event-Driven"
+    ]
   },
   {
     "id": "rabbitmq",
@@ -25,9 +53,24 @@
     "issuer": "Udemy",
     "date": "2025-06",
     "url": "",
-    "skills": ["RabbitMQ", "AMQP", "Mensageria", "Filas", "Dead Letter Queue"],
+    "skills": [
+      "RabbitMQ",
+      "AMQP",
+      "Mensageria",
+      "Filas",
+      "Dead Letter Queue"
+    ],
     "category": "messaging",
-    "featured": true
+    "featured": true,
+    "nameEn": "RabbitMQ in Practice",
+    "issuerEn": "Udemy",
+    "skillsEn": [
+      "RabbitMQ",
+      "AMQP",
+      "Messaging",
+      "Queues",
+      "Dead Letter Queue"
+    ]
   },
   {
     "id": "aws-fundation",
@@ -35,9 +78,28 @@
     "issuer": "Fundação Escola Técnica Liberato Salzano Vieira da Cunha",
     "date": "2025-03",
     "url": "",
-    "skills": ["AWS", "Cloud Computing", "EC2", "S3", "RDS", "IAM", "VPC"],
+    "skills": [
+      "AWS",
+      "Cloud Computing",
+      "EC2",
+      "S3",
+      "RDS",
+      "IAM",
+      "VPC"
+    ],
     "category": "devops",
-    "featured": true
+    "featured": true,
+    "nameEn": "Developing on AWS",
+    "issuerEn": "Fundação Escola Técnica Liberato Salzano Vieira da Cunha",
+    "skillsEn": [
+      "AWS",
+      "Cloud Computing",
+      "EC2",
+      "S3",
+      "RDS",
+      "IAM",
+      "VPC"
+    ]
   },
   {
     "id": "microservices-practice",
@@ -45,9 +107,22 @@
     "issuer": "Faculdade Novo Milênio",
     "date": "2023-11",
     "url": "",
-    "skills": ["Microsserviços", "Arquitetura Distribuída", "Spring Cloud", "Docker"],
+    "skills": [
+      "Microsserviços",
+      "Arquitetura Distribuída",
+      "Spring Cloud",
+      "Docker"
+    ],
     "category": "backend",
-    "featured": false
+    "featured": false,
+    "nameEn": "TALK: MICROSERVICES IN PRACTICE",
+    "issuerEn": "Faculdade Novo Milênio",
+    "skillsEn": [
+      "Microservices",
+      "Distributed Architecture",
+      "Spring Cloud",
+      "Docker"
+    ]
   },
   {
     "id": "flutter-intro",
@@ -55,9 +130,22 @@
     "issuer": "IFES",
     "date": "2023-06",
     "url": "",
-    "skills": ["Flutter", "Dart", "Mobile Development", "Cross-platform"],
+    "skills": [
+      "Flutter",
+      "Dart",
+      "Mobile Development",
+      "Cross-platform"
+    ],
     "category": "mobile",
-    "featured": false
+    "featured": false,
+    "nameEn": "Mini-course: Introduction to Flutter (Dart)",
+    "issuerEn": "IFES",
+    "skillsEn": [
+      "Flutter",
+      "Dart",
+      "Mobile Development",
+      "Cross-platform"
+    ]
   },
   {
     "id": "hello-bot",
@@ -65,9 +153,22 @@
     "issuer": "Comunidade Técnica",
     "date": "2021-12",
     "url": "",
-    "skills": ["Chatbots", "Automação", "WhatsApp API", "Node.js"],
+    "skills": [
+      "Chatbots",
+      "Automação",
+      "WhatsApp API",
+      "Node.js"
+    ],
     "category": "ai",
-    "featured": false
+    "featured": false,
+    "nameEn": "Hello Bot 2.0",
+    "issuerEn": "Technical Community",
+    "skillsEn": [
+      "Chatbots",
+      "Automation",
+      "WhatsApp API",
+      "Node.js"
+    ]
   },
   {
     "id": "structured-cabling",
@@ -75,9 +176,22 @@
     "issuer": "IFES",
     "date": "2019-11",
     "url": "",
-    "skills": ["Redes de Computadores", "Cabeamento Estruturado", "Infraestrutura", "Padrões TIA/EIA"],
+    "skills": [
+      "Redes de Computadores",
+      "Cabeamento Estruturado",
+      "Infraestrutura",
+      "Padrões TIA/EIA"
+    ],
     "category": "devops",
-    "featured": false
+    "featured": false,
+    "nameEn": "Networking Workshop: Structured Cabling",
+    "issuerEn": "IFES",
+    "skillsEn": [
+      "Computer Networks",
+      "Structured Cabling",
+      "Infrastructure",
+      "TIA/EIA Standards"
+    ]
   },
   {
     "id": "kafka-ongoing",
@@ -85,10 +199,23 @@
     "issuer": "Udemy / Estudo Próprio",
     "date": "2025-06",
     "url": "",
-    "skills": ["Apache Kafka", "Kafka Streams", "ksqlDB", "Schema Registry"],
+    "skills": [
+      "Apache Kafka",
+      "Kafka Streams",
+      "ksqlDB",
+      "Schema Registry"
+    ],
     "category": "messaging",
     "featured": false,
-    "inProgress": true
+    "inProgress": true,
+    "nameEn": "Apache Kafka (Ongoing Study)",
+    "issuerEn": "Udemy / Self-study",
+    "skillsEn": [
+      "Apache Kafka",
+      "Kafka Streams",
+      "ksqlDB",
+      "Schema Registry"
+    ]
   },
   {
     "id": "rabbitmq-ongoing",
@@ -96,10 +223,25 @@
     "issuer": "Udemy / Estudo Próprio",
     "date": "2025-06",
     "url": "",
-    "skills": ["RabbitMQ", "Clustering", "High Availability", "Quorum Queues", "Streams"],
+    "skills": [
+      "RabbitMQ",
+      "Clustering",
+      "High Availability",
+      "Quorum Queues",
+      "Streams"
+    ],
     "category": "messaging",
     "featured": false,
-    "inProgress": true
+    "inProgress": true,
+    "nameEn": "Advanced RabbitMQ (Ongoing Study)",
+    "issuerEn": "Udemy / Self-study",
+    "skillsEn": [
+      "RabbitMQ",
+      "Clustering",
+      "High Availability",
+      "Quorum Queues",
+      "Streams"
+    ]
   },
   {
     "id": "java-ongoing",
@@ -107,10 +249,25 @@
     "issuer": "Estudo Próprio / Documentação Oficial",
     "date": "2023-10",
     "url": "",
-    "skills": ["Java 21", "Virtual Threads", "Pattern Matching", "Records", "Sealed Classes"],
+    "skills": [
+      "Java 21",
+      "Virtual Threads",
+      "Pattern Matching",
+      "Records",
+      "Sealed Classes"
+    ],
     "category": "backend",
     "featured": false,
-    "inProgress": true
+    "inProgress": true,
+    "nameEn": "Advanced Java (Ongoing Study)",
+    "issuerEn": "Self-study / Official Documentation",
+    "skillsEn": [
+      "Java 21",
+      "Virtual Threads",
+      "Pattern Matching",
+      "Records",
+      "Sealed Classes"
+    ]
   },
   {
     "id": "microservices-aws-ongoing",
@@ -118,9 +275,24 @@
     "issuer": "Estudo Próprio / AWS Skill Builder",
     "date": "2023-04",
     "url": "",
-    "skills": ["Microsserviços", "Spring Cloud", "AWS ECS/EKS", "Service Mesh", "Observabilidade"],
+    "skills": [
+      "Microsserviços",
+      "Spring Cloud",
+      "AWS ECS/EKS",
+      "Service Mesh",
+      "Observabilidade"
+    ],
     "category": "backend",
     "featured": false,
-    "inProgress": true
+    "inProgress": true,
+    "nameEn": "Microservices and AWS (Ongoing Study)",
+    "issuerEn": "Self-study / AWS Skill Builder",
+    "skillsEn": [
+      "Microservices",
+      "Spring Cloud",
+      "AWS ECS/EKS",
+      "Service Mesh",
+      "Observability"
+    ]
   }
 ]

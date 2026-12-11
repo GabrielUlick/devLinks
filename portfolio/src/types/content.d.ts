@@ -7,6 +7,7 @@ declare module '@/content/personal' {
     tagline: string;
     taglineEn: string;
     location: string;
+    locationEn: string;
     email: string;
     phone: string;
     github: string;
@@ -29,6 +30,7 @@ declare module '@/content/personal' {
     };
     languages: Array<{
       name: string;
+      nameEn: string;
       level: string;
       levelEn: string;
       score?: string;
@@ -37,16 +39,20 @@ declare module '@/content/personal' {
   export const education: Array<{
     id: string;
     degree: string;
+    degreeEn: string;
     institution: string;
     location: string;
     startDate: string;
     endDate: string | null;
     grade?: string;
     activities?: string[];
+    activitiesEn?: string[];
     tcc?: {
       title: string;
       description: string;
+      descriptionEn: string;
       grade: string;
+      gradeEn: string;
       date: string;
     };
   }>;
@@ -59,7 +65,9 @@ declare module '@/content/experience/experiences' {
     role: string;
     roleEn: string;
     type: string;
+    typeEn: string;
     location: string;
+    locationEn: string;
     startDate: string;
     endDate: string | null;
     current: boolean;
@@ -69,15 +77,21 @@ declare module '@/content/experience/experiences' {
     achievementsEn: string[];
     metrics: Array<{
       label: string;
+      labelEn: string;
       value: string;
+      valueEn: string;
       context: string;
+      contextEn: string;
     }>;
     skills: string[];
+    skillsEn: string[];
     media: Array<{
       type: string;
       url: string;
       alt: string;
+      altEn: string;
       caption: string;
+      captionEn: string;
     }>;
   }>;
   export default experiences;
@@ -87,6 +101,7 @@ declare module '@/content/projects/projects' {
   const projects: Array<{
     id: string;
     title: string;
+    titleEn: string;
     slug: string;
     status: string;
     role: string;
@@ -102,8 +117,11 @@ declare module '@/content/projects/projects' {
     stack: string[];
     metrics: Array<{
       label: string;
+      labelEn: string;
       value: string;
+      valueEn: string;
       context: string;
+      contextEn: string;
     }>;
     links: {
       github: string;
@@ -131,6 +149,7 @@ declare module '@/content/skills/skills' {
       color: string;
       skills: Array<{
         name: string;
+        nameEn: string;
         level: number;
         years: number;
         projects: string[];
@@ -138,6 +157,7 @@ declare module '@/content/skills/skills' {
       }>;
     }>;
     proficiencyScale: Record<string, string>;
+    proficiencyScaleEn: Record<string, string>;
   };
   export default skillsData;
 }
@@ -146,10 +166,13 @@ declare module '@/content/certifications/certifications' {
   const certifications: Array<{
     id: string;
     name: string;
+    nameEn: string;
     issuer: string;
+    issuerEn: string;
     date: string;
     url: string;
     skills: string[];
+    skillsEn: string[];
     category: string;
     featured: boolean;
     inProgress?: boolean;

@@ -29,12 +29,18 @@
       {
         "label": "Otimização de consultas",
         "value": "Até 5s de redução no tempo de resposta",
-        "context": "Telas de listagem em sistemas Spring Boot/Java"
+        "context": "Telas de listagem em sistemas Spring Boot/Java",
+        "labelEn": "Query optimization",
+        "valueEn": "Up to 5s reduction in response time",
+        "contextEn": "Listing screens in Spring Boot/Java systems"
       },
       {
         "label": "Cobertura de testes",
         "value": "Aumento significativo",
-        "context": "JUnit e Mockito em serviços críticos"
+        "context": "JUnit e Mockito em serviços críticos",
+        "labelEn": "Test coverage",
+        "valueEn": "Significant increase",
+        "contextEn": "JUnit and Mockito in critical services"
       }
     ],
     "skills": [
@@ -53,7 +59,25 @@
       "Engenharia de Prompts",
       "Agentes de IA"
     ],
-    "media": []
+    "media": [],
+    "typeEn": "Full-time",
+    "locationEn": "Colatina, ES · Remote",
+    "skillsEn": [
+      "Java",
+      "Spring Boot",
+      "Angular",
+      "TypeScript",
+      "RabbitMQ",
+      "Microsoft SQL Server",
+      "Hibernate/JPA",
+      "JUnit",
+      "Mockito",
+      "Git",
+      "IntelliJ IDEA",
+      "Generative AI",
+      "Prompt Engineering",
+      "AI Agents"
+    ]
   },
   {
     "id": "basis-intern",
@@ -85,7 +109,10 @@
       {
         "label": "Promoção",
         "value": "Estágio → Júnior em 11 meses",
-        "context": "Reconhecimento de performance e crescimento técnico"
+        "context": "Reconhecimento de performance e crescimento técnico",
+        "labelEn": "Promotion",
+        "valueEn": "Intern → Junior in 11 months",
+        "contextEn": "Recognition of performance and technical growth"
       }
     ],
     "skills": [
@@ -99,7 +126,20 @@
       "Mockito",
       "Git"
     ],
-    "media": []
+    "media": [],
+    "typeEn": "Internship",
+    "locationEn": "Colatina, ES · Remote",
+    "skillsEn": [
+      "Java",
+      "Spring Boot",
+      "Angular",
+      "TypeScript",
+      "RabbitMQ",
+      "Microsoft SQL Server",
+      "JUnit",
+      "Mockito",
+      "Git"
+    ]
   },
   {
     "id": "siad",
@@ -135,17 +175,26 @@
       {
         "label": "Tempo de deploy",
         "value": "-40%",
-        "context": "Pipelines Docker/CI-CD"
+        "context": "Pipelines Docker/CI-CD",
+        "labelEn": "Deploy time",
+        "valueEn": "-40%",
+        "contextEn": "Docker/CI-CD pipelines"
       },
       {
         "label": "Captação de leads",
         "value": "+35%",
-        "context": "Landing page Next.js"
+        "context": "Landing page Next.js",
+        "labelEn": "Lead generation",
+        "valueEn": "+35%",
+        "contextEn": "Next.js landing page"
       },
       {
         "label": "Erros de integração",
         "value": "-30%",
-        "context": "Melhorias em APIs e validações"
+        "context": "Melhorias em APIs e validações",
+        "labelEn": "Integration errors",
+        "valueEn": "-30%",
+        "contextEn": "API and validation improvements"
       }
     ],
     "skills": [
@@ -169,14 +218,36 @@
         "type": "image",
         "url": "/images/projects/siad/landing-page.jpg",
         "alt": "Landing Page SIAD",
-        "caption": "Landing Page institucional SIAD"
+        "caption": "Landing Page institucional SIAD",
+        "altEn": "SIAD Landing Page",
+        "captionEn": "SIAD institutional landing page"
       },
       {
         "type": "image",
         "url": "/images/projects/siad/mobile-app.jpg",
         "alt": "App Força de Vendas Offline-First",
-        "caption": "Aplicativo Mobile Força de Vendas Offline-First"
+        "caption": "Aplicativo Mobile Força de Vendas Offline-First",
+        "altEn": "Offline-First Sales Force App",
+        "captionEn": "Offline-First Sales Force Mobile App"
       }
+    ],
+    "typeEn": "Full-time",
+    "locationEn": "Colatina, ES · On-site",
+    "skillsEn": [
+      "Docker",
+      "SQLite",
+      "MySQL",
+      "TypeScript",
+      "Node.js",
+      "Next.js",
+      "React Native",
+      "Cloud Firestore",
+      "Firebase",
+      "React.js",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git"
     ]
   },
   {
@@ -219,7 +290,22 @@
       "CSS",
       "Git"
     ],
-    "media": []
+    "media": [],
+    "typeEn": "Freelance",
+    "locationEn": "Remote",
+    "skillsEn": [
+      "SASS",
+      "TypeORM",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "REST API",
+      "React.js",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git"
+    ]
   },
   {
     "id": "topbrands",
@@ -247,7 +333,10 @@
       {
         "label": "Usuários suportados",
         "value": "80+",
-        "context": "Infraestrutura completa"
+        "context": "Infraestrutura completa",
+        "labelEn": "Users supported",
+        "valueEn": "80+",
+        "contextEn": "Complete infrastructure"
       }
     ],
     "skills": [
@@ -257,7 +346,16 @@
       "Servidores",
       "Suporte técnico"
     ],
-    "media": []
+    "media": [],
+    "typeEn": "Full-time",
+    "locationEn": "Colatina, ES · On-site",
+    "skillsEn": [
+      "Infrastructure",
+      "Computer Networks",
+      "Hardware",
+      "Servers",
+      "Technical Support"
+    ]
   },
   {
     "id": "vulpe",
@@ -289,6 +387,15 @@
       "Windows",
       "Linux"
     ],
-    "media": []
+    "media": [],
+    "typeEn": "Part-time",
+    "locationEn": "Colatina, ES · On-site",
+    "skillsEn": [
+      "Computer Networks",
+      "Technical Support",
+      "Hardware",
+      "Windows",
+      "Linux"
+    ]
   }
 ]

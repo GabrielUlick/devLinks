@@ -8,6 +8,8 @@ import { cn, formatDate } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import certifications from "@/content/certifications/certifications";
 import { trackExternalLinkClick } from "@/components/providers/AnalyticsProvider";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { intlLocale, pick } from "@/lib/i18n";
 
 const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   testing: CheckCircle,
@@ -27,20 +29,14 @@ const categoryColors: Record<string, string> = {
   ai: "from-pink-500 to-rose-500",
 };
 
-const categoryLabels: Record<string, string> = {
-  testing: "Testes",
-  messaging: "Mensageria",
-  devops: "DevOps & Cloud",
-  backend: "Backend",
-  mobile: "Mobile",
-  ai: "IA/ML",
-};
-
 function hasRealCredentialUrl(url: string) {
   return Boolean(url) && !/UC-x{9}/i.test(url);
 }
 
 export function Certifications() {
+  const { language, t } = useLanguage();
+  const locale = intlLocale(language);
+  const categoryLabels = t.certifications.categoryLabels;
   const [filter, setFilter] = useState<"all" | "featured" | "in-progress" | string>("all");
 
   const filteredCerts = certifications.filter((cert) => {
@@ -58,18 +54,18 @@ export function Certifications() {
         <ScrollReveal className="text-center mb-12">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent-primary-dim)] text-[var(--accent-primary)] text-sm font-medium border border-[var(--accent-primary)]/30 mb-4">
             <Award className="h-4 w-4" aria-hidden="true" />
-            Certificações e Estudos
+            {t.certifications.badge}
           </span>
           <h2 id="certifications-heading" className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--fg-primary)] mb-4">
-            <span className="text-[var(--accent-primary)]">{certifications.filter(c => !c.inProgress).length}+ certificações</span> verificadas + estudos contínuos
+            <span className="text-[var(--accent-primary)]">{t.certifications.headingCount(certifications.filter(c => !c.inProgress).length)}</span> {t.certifications.headingRest}
           </h2>
           <p className="text-lg md:text-xl text-[var(--fg-secondary)] max-w-3xl mx-auto">
-            Compromisso com aprendizado contínuo e validação de competências técnicas.
+            {t.certifications.subtitle}
           </p>
         </ScrollReveal>
 
         <ScrollReveal className="mb-10">
-          <div className="flex flex-wrap gap-2 justify-center" role="group" aria-label="Filtrar certificações">
+          <div className="flex flex-wrap gap-2 justify-center" role="group" aria-label={t.certifications.filterAria}>
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -82,9 +78,9 @@ export function Certifications() {
                 )}
                 aria-pressed={filter === cat}
               >
-                {cat === "all" && "Todas"}
-                {cat === "featured" && "Destaque"}
-                {cat === "in-progress" && "Em andamento"}
+                {cat === "all" && t.certifications.filterAll}
+                {cat === "featured" && t.certifications.filterFeatured}
+                {cat === "in-progress" && t.certifications.filterInProgress}
                 {categoryLabels[cat] && categoryLabels[cat]}
               </button>
             ))}
@@ -109,35 +105,35 @@ export function Certifications() {
                       
                       <div className="flex-1 min-w-0">
                         <div className="certification-card-heading flex items-start justify-between gap-3 mb-3">
-                          <h3 className="font-semibold text-[var(--fg-primary)] leading-snug">{cert.name}</h3>
+                          <h3 className="font-semibold text-[var(--fg-primary)] leading-snug">{pick(language, cert.name, cert.nameEn)}</h3>
                           <div className="certification-statuses flex items-center gap-2 flex-shrink-0">
                             {cert.featured && (
-                              <span className="badge certification-badge badge-primary text-xs" title="Certificação em destaque">
+                              <span className="badge certification-badge badge-primary text-xs" title={t.certifications.featuredTitle}>
                                 <Award className="h-3 w-3 mr-1" aria-hidden="true" />
-                                Destaque
+                                {t.certifications.featuredBadge}
                               </span>
                             )}
                             {cert.inProgress && (
                               <span className="badge certification-badge text-xs bg-[var(--accent-warm)]/10 text-[var(--accent-warm)] border-[var(--accent-warm)]/20">
                                 <Sparkles className="h-3 w-3 mr-1" aria-hidden="true" />
-                                Em andamento
+                                {t.certifications.inProgressBadge}
                               </span>
                             )}
                           </div>
                         </div>
 
-                        <p className="text-[var(--fg-secondary)] text-sm mb-3">{cert.issuer}</p>
+                        <p className="text-[var(--fg-secondary)] text-sm mb-3">{pick(language, cert.issuer, cert.issuerEn)}</p>
 
                         <div className="certification-meta flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[var(--fg-muted)] mb-4">
                           <span className="flex items-center gap-1">
                             <Calendar className="h-3 w-3" aria-hidden="true" />
-                            {formatDate(cert.date, { month: "short", year: "numeric" })}
+                            {formatDate(cert.date, { month: "short", year: "numeric" }, locale)}
                           </span>
-                          <span className="flex items-center gap-1 text-[var(--accent-primary)] font-medium">{cert.category}</span>
+                          <span className="flex items-center gap-1 text-[var(--accent-primary)] font-medium">{categoryLabels[cert.category] ?? cert.category}</span>
                         </div>
 
                         <div className="certification-skills flex flex-wrap gap-2 mb-5">
-                          {cert.skills.slice(0, 5).map((skill) => (
+                          {(language === "en" ? cert.skillsEn : cert.skills).slice(0, 5).map((skill) => (
                             <Badge key={skill} variant="outline" className="certification-badge text-xs">
                               {skill}
                             </Badge>
@@ -155,7 +151,7 @@ export function Certifications() {
                             className="inline-flex items-center gap-1 text-sm text-[var(--accent-primary)] hover:text-[var(--accent-secondary)] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] rounded"
                             onClick={() => trackExternalLinkClick(cert.url, `Certificação: ${cert.name}`)}
                           >
-                            Ver credencial
+                            {t.certifications.viewCredential}
                             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         )}
@@ -170,7 +166,7 @@ export function Certifications() {
 
         {filteredCerts.length === 0 && (
           <div className="text-center py-16">
-            <p className="text-[var(--fg-secondary)]">Nenhuma certificação encontrada com este filtro.</p>
+            <p className="text-[var(--fg-secondary)]">{t.certifications.empty}</p>
           </div>
         )}
 
@@ -178,10 +174,10 @@ export function Certifications() {
           <div className="card p-6 md:p-8">
             <h3 className="font-display text-2xl font-semibold text-[var(--fg-primary)] mb-4 flex items-center gap-2">
               <Sparkles className="h-6 w-6 text-[var(--accent-primary)]" aria-hidden="true" />
-              Estudos Contínuos Atuais
+              {t.certifications.ongoingTitle}
             </h3>
             <p className="text-[var(--fg-secondary)] mb-6">
-              Mantendo-me atualizado com as tecnologias mais relevantes para desenvolvimento moderno e IA aplicada.
+              {t.certifications.ongoingSubtitle}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {certifications.filter(c => c.inProgress).map((cert, index) => (
@@ -200,11 +196,11 @@ export function Certifications() {
                          return <Icon className="h-5 w-5" aria-hidden="true" />;
                        })()}
                      </div>
-                    <h4 className="font-medium text-[var(--fg-primary)] text-sm">{cert.name}</h4>
+                    <h4 className="font-medium text-[var(--fg-primary)] text-sm">{pick(language, cert.name, cert.nameEn)}</h4>
                   </div>
-                  <p className="text-xs text-[var(--fg-muted)]">{cert.issuer}</p>
+                  <p className="text-xs text-[var(--fg-muted)]">{pick(language, cert.issuer, cert.issuerEn)}</p>
                   <div className="mt-2 flex flex-wrap gap-1">
-                    {cert.skills.slice(0, 3).map((skill) => (
+                    {(language === "en" ? cert.skillsEn : cert.skills).slice(0, 3).map((skill) => (
                       <Badge key={skill} variant="outline" className="text-[10px]">{skill}</Badge>
                     ))}
                   </div>

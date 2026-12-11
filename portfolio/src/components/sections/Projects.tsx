@@ -13,6 +13,8 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { projects, categories, categoryColors, localProjectAssets } from "@/content/projects/constants";
 import { trackExternalLinkClick, trackProjectView } from "@/components/providers/AnalyticsProvider";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { intlLocale, pick } from "@/lib/i18n";
 
 const handleProjectClick = (project: typeof projects[0]) => {
   trackProjectView(project.id, project.title);
@@ -25,6 +27,12 @@ const handleProjectClick = (project: typeof projects[0]) => {
 };
 
 export function Projects() {
+  const { language, t } = useLanguage();
+  const locale = intlLocale(language);
+  const categoryName = (id: string) => {
+    const category = categories.find((c) => c.id === id);
+    return category ? pick(language, category.name, category.nameEn) : id;
+  };
   const searchParams = useSearchParams();
   const router = useRouter();
   const [activeCategory, setActiveCategory] = useState("featured");
@@ -78,13 +86,13 @@ export function Projects() {
         <ScrollReveal className="text-center mb-12">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent-primary-dim)] text-[var(--accent-primary)] text-sm font-medium border border-[var(--accent-primary)]/30 mb-4">
             <Code className="h-4 w-4" aria-hidden="true" />
-            Projetos
+            {t.projects.badge}
           </span>
           <h2 id="projects-heading" className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--fg-primary)] mb-4">
-            <span className="text-[var(--accent-primary)]">{projects.length} projetos</span> entregues em produção e estudo
+            <span className="text-[var(--accent-primary)]">{t.projects.headingCount(projects.length)}</span> {t.projects.headingRest}
           </h2>
           <p className="text-lg md:text-xl text-[var(--fg-secondary)] max-w-3xl mx-auto">
-            De e-commerce completo a agentes de IA, passando por mobile offline-first e automações.
+            {t.projects.subtitle}
           </p>
         </ScrollReveal>
 
@@ -93,7 +101,7 @@ export function Projects() {
             {/* Mobile Select */}
             <div className="mb-4 lg:hidden">
               <label htmlFor="project-category-select" className="visually-hidden">
-                Filtrar projetos por categoria
+                {t.projects.filterLabel}
               </label>
               <select
                 id="project-category-select"
@@ -107,7 +115,7 @@ export function Projects() {
               >
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.id}>
-                    {cat.name}
+                    {pick(language, cat.name, cat.nameEn)}
                   </option>
                 ))}
               </select>
@@ -126,7 +134,7 @@ export function Projects() {
                   )}
                 >
                   <cat.icon className="h-4 w-4 mr-1.5" aria-hidden="true" />
-                  {cat.name}
+                  {pick(language, cat.name, cat.nameEn)}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -156,7 +164,7 @@ export function Projects() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="grid min-h-11 min-w-11 place-items-center rounded-full bg-[var(--bg-primary)]/80 backdrop-blur-sm text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-primary)] transition-all"
-                                  aria-label={`GitHub: ${project.title}`}
+                                  aria-label={`GitHub: ${pick(language, project.title, project.titleEn)}`}
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     handleProjectClick(project);
@@ -171,7 +179,7 @@ export function Projects() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="grid min-h-11 min-w-11 place-items-center rounded-full bg-[var(--bg-primary)]/80 backdrop-blur-sm text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-primary)] transition-all"
-                                  aria-label={`Demo: ${project.title}`}
+                                  aria-label={`Demo: ${pick(language, project.title, project.titleEn)}`}
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     handleProjectClick(project);
@@ -188,26 +196,26 @@ export function Projects() {
                           <div className="flex flex-wrap gap-2 mb-3">
                             <Badge className={cn("text-xs", categoryColors[project.category] || "")}>
                               {project.featured && <Star className="h-3 w-3 mr-1" aria-hidden="true" />}
-                              {categories.find(c => c.id === project.category)?.name || project.category}
+                              {categoryName(project.category)}
                             </Badge>
                             {project.status === "in-progress" && (
                               <Badge variant="secondary" className="text-xs bg-[var(--accent-warm)]/10 text-[var(--accent-warm)] border-[var(--accent-warm)]/20">
-                                Em andamento
+                                {t.projects.inProgress}
                               </Badge>
                             )}
                           </div>
                           <div className="flex items-start justify-between gap-4 mb-3">
                             <div>
                               <h3 className="font-display text-xl font-bold text-[var(--fg-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
-                                {project.title}
+                                {pick(language, project.title, project.titleEn)}
                               </h3>
-                              <p className="text-sm text-[var(--fg-muted)]">{project.role} · {formatDateRange(project.startDate, project.endDate)}</p>
+                              <p className="text-sm text-[var(--fg-muted)]">{pick(language, project.role, project.roleEn)} · {formatDateRange(project.startDate, project.endDate, locale)}</p>
                             </div>
                           </div>
 
-                          <p className="text-[var(--fg-secondary)] text-sm mb-4 line-clamp-3">{project.description}</p>
+                          <p className="text-[var(--fg-secondary)] text-sm mb-4 line-clamp-3">{pick(language, project.description, project.descriptionEn)}</p>
 
-                          <div className="flex flex-wrap gap-2 mb-4" role="list" aria-label="Tecnologias">
+                          <div className="flex flex-wrap gap-2 mb-4" role="list" aria-label={t.projects.technologiesAria}>
                             {project.stack.slice(0, 6).map((tech) => (
                               <Badge key={tech} variant="outline" className="text-xs">
                                 {tech}
@@ -225,8 +233,8 @@ export function Projects() {
                               <div className="grid grid-cols-2 gap-3">
                                 {project.metrics.slice(0, 2).map((metric, i) => (
                                   <div key={i} className="p-3 bg-[var(--bg-tertiary)] rounded-lg border border-[var(--border-subtle)]">
-                                    <div className="font-display text-lg font-bold text-[var(--accent-primary)]">{metric.value}</div>
-                                    <div className="text-xs text-[var(--fg-secondary)]">{metric.label}</div>
+                                    <div className="font-display text-lg font-bold text-[var(--accent-primary)]">{pick(language, metric.value, metric.valueEn)}</div>
+                                    <div className="text-xs text-[var(--fg-secondary)]">{pick(language, metric.label, metric.labelEn)}</div>
                                   </div>
                                 ))}
                               </div>
@@ -249,11 +257,11 @@ export function Projects() {
                             {expandedProject === project.id ? (
                               <>
                                 <ChevronRight className="h-4 w-4 rotate-90" aria-hidden="true" />
-                                Recolher
+                                {t.projects.collapse}
                               </>
                             ) : (
                               <>
-                                Ver detalhes
+                                {t.projects.viewDetails}
                                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
                               </>
                             )}
@@ -267,7 +275,7 @@ export function Projects() {
 
               {filteredProjects.length === 0 && (
                 <div className="text-center py-16">
-                  <p className="text-[var(--fg-secondary)]">Nenhum projeto encontrado nesta categoria.</p>
+                  <p className="text-[var(--fg-secondary)]">{t.projects.empty}</p>
                 </div>
               )}
             </motion.div>
@@ -288,18 +296,20 @@ export function Projects() {
 }
 
 function ProjectCover({ project }: { project: typeof projects[0] }) {
+  const { language, t } = useLanguage();
   const image = localProjectAssets[project.id]?.hero;
+  const title = pick(language, project.title, project.titleEn);
 
   if (!image) {
     return (
       <div
         className="project-cover-placeholder"
         role="img"
-        aria-label={`${project.title} — capa editorial do projeto`}
+        aria-label={t.projects.coverAria(title)}
       >
-        <span className="project-cover-kicker">ARQUIVO / {project.category}</span>
-        <strong>{project.title}</strong>
-        <span className="project-cover-signature">GABRIEL ULICK · PROJETOS</span>
+        <span className="project-cover-kicker">{t.projects.coverKicker} / {project.category}</span>
+        <strong>{title}</strong>
+        <span className="project-cover-signature">{t.projects.coverSignature}</span>
       </div>
     );
   }
@@ -307,7 +317,7 @@ function ProjectCover({ project }: { project: typeof projects[0] }) {
   return (
     <Image
       src={image}
-      alt={project.title}
+      alt={title}
       fill
       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       unoptimized={image.endsWith(".gif")}
@@ -318,6 +328,13 @@ function ProjectCover({ project }: { project: typeof projects[0] }) {
 }
 
 function ProjectDetailModal({ project, onClose }: { project: typeof projects[0]; onClose: () => void }) {
+  const { language, t } = useLanguage();
+  const locale = intlLocale(language);
+  const categoryName = (id: string) => {
+    const category = categories.find((c) => c.id === id);
+    return category ? pick(language, category.name, category.nameEn) : id;
+  };
+  const title = pick(language, project.title, project.titleEn);
   const projectGallery = localProjectAssets[project.id]?.gallery ?? [];
 
   return (
@@ -345,7 +362,7 @@ function ProjectDetailModal({ project, onClose }: { project: typeof projects[0];
         <button
           onClick={onClose}
           className="absolute top-4 right-4 z-10 grid min-h-11 min-w-11 place-items-center rounded-full bg-[var(--bg-primary)]/80 backdrop-blur-sm text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-primary)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
-          aria-label="Fechar detalhes do projeto"
+          aria-label={t.projects.closeDetails}
         >
           <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M18 6L6 18M6 6l12 12" />
@@ -358,37 +375,37 @@ function ProjectDetailModal({ project, onClose }: { project: typeof projects[0];
               <div className="flex items-center gap-2 mb-2">
                 <Badge className={cn(categoryColors[project.category] || "")}>
                   {project.featured && <Star className="h-3 w-3 mr-1" aria-hidden="true" />}
-                  {categories.find(c => c.id === project.category)?.name || project.category}
+                  {categoryName(project.category)}
                 </Badge>
                 {project.status === "in-progress" && (
                   <Badge variant="secondary" className="bg-[var(--accent-warm)]/10 text-[var(--accent-warm)] border-[var(--accent-warm)]/20">
-                    Em andamento
+                    {t.projects.inProgress}
                 </Badge>
                 )}
               </div>
               <h2 id="project-detail-title" className="font-display text-2xl md:text-3xl font-bold text-[var(--fg-primary)]">
-                {project.title}
+                {title}
               </h2>
-              <p className="text-[var(--fg-secondary)]">{project.role} · {formatDateRange(project.startDate, project.endDate)}</p>
+              <p className="text-[var(--fg-secondary)]">{pick(language, project.role, project.roleEn)} · {formatDateRange(project.startDate, project.endDate, locale)}</p>
             </div>
           </div>
 
           <LongDescription
-            text={project.longDescription}
+            text={pick(language, project.longDescription, project.longDescriptionEn)}
             className="prose prose-invert mb-6 max-w-none text-[var(--fg-secondary)]"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             {project.metrics.map((metric, i) => (
               <div key={i} className="p-4 bg-[var(--bg-tertiary)] rounded-xl border border-[var(--border-subtle)] text-center">
-                <div className="font-display text-2xl font-bold text-[var(--accent-primary)] mb-1">{metric.value}</div>
-                <div className="text-sm text-[var(--fg-secondary)]">{metric.label}</div>
-                <div className="text-xs text-[var(--fg-muted)] mt-1">{metric.context}</div>
+                <div className="font-display text-2xl font-bold text-[var(--accent-primary)] mb-1">{pick(language, metric.value, metric.valueEn)}</div>
+                <div className="text-sm text-[var(--fg-secondary)]">{pick(language, metric.label, metric.labelEn)}</div>
+                <div className="text-xs text-[var(--fg-muted)] mt-1">{pick(language, metric.context, metric.contextEn)}</div>
               </div>
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-2 mb-6" role="list" aria-label="Stack tecnológico">
+          <div className="flex flex-wrap gap-2 mb-6" role="list" aria-label={t.projects.techStackAria}>
             {project.stack.map((tech) => (
               <Badge key={tech} variant="outline">{tech}</Badge>
             ))}
@@ -396,13 +413,13 @@ function ProjectDetailModal({ project, onClose }: { project: typeof projects[0];
 
           {projectGallery.length > 0 && (
             <div className="mb-6">
-              <h3 className="font-medium text-[var(--fg-primary)] mb-3">Capturas de Tela</h3>
+              <h3 className="font-medium text-[var(--fg-primary)] mb-3">{t.projects.screenshots}</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {projectGallery.map((img, i) => (
                   <div key={i} className="aspect-video rounded-xl overflow-hidden border border-[var(--border-subtle)] group relative">
                     <Image
                       src={img}
-                      alt={`${project.title} - captura ${i + 1}`}
+                      alt={t.projects.screenshotAlt(title, i + 1)}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -427,7 +444,7 @@ function ProjectDetailModal({ project, onClose }: { project: typeof projects[0];
                 }}
               >
                 <GitBranch className="h-4 w-4" aria-hidden="true" />
-                <span>Ver código no GitHub</span>
+                <span>{t.projects.viewCode}</span>
               </a>
             )}
             {project.links.demo && (
@@ -442,7 +459,7 @@ function ProjectDetailModal({ project, onClose }: { project: typeof projects[0];
                 }}
               >
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                <span>Ver demonstração</span>
+                <span>{t.projects.viewDemo}</span>
               </a>
             )}
             {project.links.caseStudy && (
@@ -451,7 +468,7 @@ function ProjectDetailModal({ project, onClose }: { project: typeof projects[0];
                 className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border-default)] text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-all"
               >
                 <Code className="h-4 w-4" aria-hidden="true" />
-                <span>Case study completo</span>
+                <span>{t.projects.fullCaseStudy}</span>
               </a>
             )}
           </div>

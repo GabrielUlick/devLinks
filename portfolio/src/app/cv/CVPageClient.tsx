@@ -8,44 +8,52 @@ import { personal } from "@/content/personal";
 import { trackCVDownload, trackExternalLinkClick } from "@/components/providers/AnalyticsProvider";
 import { cn } from "@/lib/utils";
 import { CopyrightYear } from "@/components/layout/CopyrightYear";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import type { Dictionary } from "@/lib/i18n";
 
-const cvFiles = [
-  {
-    name: "CV ATS - Português (PDF)",
-    description: "Otimizado para sistemas de rastreamento de candidatos (ATS). Formato PDF, 2 páginas.",
-    href: "/cv/gabriel-ulick-cv-ats.pdf",
-    download: "Gabriel_Ulick_Dalla_Bernardina_CV_PT.pdf",
-    size: "~60 KB",
-    format: "PDF",
-    recommended: true,
-  },
-  {
-    name: "CV ATS - Português (DOCX)",
-    description: "Versão editável em Microsoft Word. Formato DOCX, 2 páginas.",
-    href: "/cv/gabriel-ulick-cv-ats.docx",
-    download: "Gabriel_Ulick_Dalla_Bernardina_CV_PT.docx",
-    size: "~45 KB",
-    format: "DOCX",
-  },
-  {
-    name: "CV ATS - English (EN-US) (PDF)",
-    description: "Optimized for applicant tracking systems (ATS). PDF format, 2 pages.",
-    href: "/cv/gabriel-ulick-cv-ats-en.pdf",
-    download: "Gabriel_Ulick_Dalla_Bernardina_CV_EN.pdf",
-    size: "~59 KB",
-    format: "PDF",
-  },
-  {
-    name: "CV ATS - English (EN-US) (DOCX)",
-    description: "Editable Microsoft Word version. DOCX format, 2 pages.",
-    href: "/cv/gabriel-ulick-cv-ats-en.docx",
-    download: "Gabriel_Ulick_Dalla_Bernardina_CV_EN.docx",
-    size: "~40 KB",
-    format: "DOCX",
-  },
-];
+function getCvFiles(t: Dictionary, language: "pt-BR" | "en") {
+  return [
+    {
+      name: t.cvPage.files.ptPdfName,
+      description: t.cvPage.files.ptPdfDescription,
+      href: "/cv/gabriel-ulick-cv-ats.pdf",
+      download: "Gabriel_Ulick_Dalla_Bernardina_CV_PT.pdf",
+      size: "~60 KB",
+      format: "PDF",
+      recommended: language === "pt-BR",
+    },
+    {
+      name: t.cvPage.files.ptDocxName,
+      description: t.cvPage.files.ptDocxDescription,
+      href: "/cv/gabriel-ulick-cv-ats.docx",
+      download: "Gabriel_Ulick_Dalla_Bernardina_CV_PT.docx",
+      size: "~45 KB",
+      format: "DOCX",
+      recommended: false,
+    },
+    {
+      name: t.cvPage.files.enPdfName,
+      description: t.cvPage.files.enPdfDescription,
+      href: "/cv/gabriel-ulick-cv-ats-en.pdf",
+      download: "Gabriel_Ulick_Dalla_Bernardina_CV_EN.pdf",
+      size: "~59 KB",
+      format: "PDF",
+      recommended: language === "en",
+    },
+    {
+      name: t.cvPage.files.enDocxName,
+      description: t.cvPage.files.enDocxDescription,
+      href: "/cv/gabriel-ulick-cv-ats-en.docx",
+      download: "Gabriel_Ulick_Dalla_Bernardina_CV_EN.docx",
+      size: "~40 KB",
+      format: "DOCX",
+      recommended: false,
+    },
+  ];
+}
 
-const handleDownload = (e: React.MouseEvent, file: typeof cvFiles[0], source: string) => {
+const handleDownload = (e: React.MouseEvent, file: ReturnType<typeof getCvFiles>[0], source: string) => {
   e.preventDefault();
   trackCVDownload(source);
   const link = document.createElement("a");
@@ -55,11 +63,14 @@ const handleDownload = (e: React.MouseEvent, file: typeof cvFiles[0], source: st
 };
 
 export default function CVPageClient() {
+  const { language, t } = useLanguage();
+  const cvFiles = getCvFiles(t, language);
+
   return (
     <div className="min-h-screen flex flex-col">
       <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md sticky top-0 z-[var(--z-sticky)]">
         <div className="container">
-          <nav className="flex h-16 items-center justify-between" aria-label="Navegação CV">
+          <nav className="flex h-16 items-center justify-between" aria-label={t.cvPage.navAria}>
             <Link
               href="/"
               className="font-display font-bold text-xl text-[var(--fg-primary)] hover:text-[var(--accent-primary)] transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] rounded-md px-2 py-1"
@@ -68,6 +79,7 @@ export default function CVPageClient() {
               <span>GU<span className="text-[var(--accent-primary)]">DB</span></span>
             </Link>
             <div className="flex items-center gap-4">
+              <LanguageSwitcher />
               <Link
                 href="https://www.linkedin.com/in/gabriel-ulick-dalla-bernardina/"
                 target="_blank"
@@ -98,14 +110,14 @@ export default function CVPageClient() {
               <FileText className="h-10 w-10 text-white" aria-hidden="true" />
             </div>
             <h1 className="font-display text-3xl md:text-4xl font-bold text-[var(--fg-primary)] mb-3">
-              Download do Currículo
+              {t.cvPage.title}
             </h1>
             <p className="text-[var(--fg-secondary)] text-lg">
-              Versões otimizadas para ATS (Sistema de Rastreamento de Candidatos) em português e inglês, disponíveis em PDF e DOCX.
+              {t.cvPage.subtitle}
             </p>
           </div>
 
-          <div className="space-y-4" role="list" aria-label="Arquivos de currículo disponíveis para download">
+          <div className="space-y-4" role="list" aria-label={t.cvPage.listAria}>
             {cvFiles.map((file, index) => (
               <motion.article
                 key={file.name}
@@ -121,7 +133,7 @@ export default function CVPageClient() {
                 {file.recommended && (
                   <div className="absolute top-2 right-2" aria-hidden="true">
                     <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-[var(--accent-primary)] text-[var(--fg-inverse)]">
-                      Recomendado
+                      {t.cvPage.recommended}
                     </span>
                   </div>
                 )}
@@ -146,10 +158,10 @@ export default function CVPageClient() {
                     size="sm"
                     className="gap-2"
                     onClick={(e) => handleDownload(e, file, `cv-page-${file.format.toLowerCase()}`)}
-                    aria-label={`Baixar ${file.name}`}
+                    aria-label={t.cvPage.downloadAria(file.name)}
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
-                    <span>Baixar</span>
+                    <span>{t.cvPage.download}</span>
                   </Button>
                   {file.href && (
                     <a
@@ -157,7 +169,7 @@ export default function CVPageClient() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="p-2 rounded-lg text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-tertiary)] transition-all"
-                      aria-label={`Visualizar ${file.name} no navegador`}
+                      aria-label={t.cvPage.viewAria(file.name)}
                       onClick={(e) => trackExternalLinkClick(file.href!, `View: ${file.name}`)}
                     >
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -171,33 +183,15 @@ export default function CVPageClient() {
           <div className="mt-12 p-6 card">
             <h3 className="font-display text-lg font-semibold text-[var(--fg-primary)] mb-4 flex items-center gap-2">
               <CheckCircle className="h-5 w-5 text-[var(--accent-primary)]" aria-hidden="true" />
-              O que torna este CV otimizado para ATS
+              {t.cvPage.atsTitle}
             </h3>
             <ul className="space-y-3 text-[var(--fg-secondary)]">
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-[var(--accent-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Formatação limpa sem colunas, tabelas ou gráficos que confundem parsers</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-[var(--accent-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Palavras-chave técnicas alinhadas com vagas de Fullstack/Java/Spring Boot/React</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-[var(--accent-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Seções padronizadas: Resumo, Experiência, Habilidades, Projetos, Educação, Certificações</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-[var(--accent-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Métricas quantificáveis em cada experiência (ex: -40% deploy time, +35% leads)</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-[var(--accent-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Fontes padrão do sistema (Inter) para renderização consistente</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-[var(--accent-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Disponível em português e inglês, em PDF para envio e em DOCX editável</span>
-              </li>
+              {t.cvPage.atsBullets.map((bullet) => (
+                <li key={bullet} className="flex items-start gap-3">
+                  <CheckCircle className="h-5 w-5 text-[var(--accent-primary)] flex-shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{bullet}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -207,7 +201,7 @@ export default function CVPageClient() {
               className="inline-flex items-center gap-2 text-[var(--accent-primary)] hover:text-[var(--accent-secondary)] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] rounded px-4 py-2"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Voltar ao Portfólio
+              {t.cvPage.backToPortfolio}
             </Link>
           </div>
         </div>
@@ -215,7 +209,7 @@ export default function CVPageClient() {
 
       <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-8">
         <div className="container text-center text-[var(--fg-muted)] text-sm">
-          © <CopyrightYear /> Gabriel Ulick Dalla Bernardina. Todos os direitos reservados.
+          © <CopyrightYear /> Gabriel Ulick Dalla Bernardina. {t.footer.rightsReserved}
         </div>
       </footer>
     </div>
