@@ -73,7 +73,7 @@ export function Projects() {
   };
 
   return (
-    <section id="projects" className="section bg-[var(--bg-secondary)]" aria-labelledby="projects-heading">
+    <section id="projects" className="section bg-[var(--bg-secondary)] overflow-x-clip" aria-labelledby="projects-heading">
       <div className="container">
         <ScrollReveal className="text-center mb-12">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent-primary-dim)] text-[var(--accent-primary)] text-sm font-medium border border-[var(--accent-primary)]/30 mb-4">
@@ -81,7 +81,7 @@ export function Projects() {
             Projetos
           </span>
           <h2 id="projects-heading" className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--fg-primary)] mb-4">
-            <span className="text-[var(--accent-primary)]">14+ projetos</span> entregues em produção e estudo
+            <span className="text-[var(--accent-primary)]">{projects.length} projetos</span> entregues em produção e estudo
           </h2>
           <p className="text-lg md:text-xl text-[var(--fg-secondary)] max-w-3xl mx-auto">
             De e-commerce completo a agentes de IA, passando por mobile offline-first e automações.

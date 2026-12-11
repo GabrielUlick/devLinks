@@ -26,7 +26,7 @@ const sectionItems: CommandItem[] = [
   { id: "hero", title: "Início", description: "Hero section com stack completo", category: "sections", href: "#hero", keywords: ["inicio", "home", "hero", "apresentacao"] },
   { id: "about", title: "Sobre Mim", description: "Highlights técnicos, formação, métricas", category: "sections", href: "#about", keywords: ["sobre", "about", "bio", "formacao", "metricas"] },
   { id: "experience", title: "Experiência", description: "Timeline: Basis, SIAD, Escopo, Top Brands, Vulpe", category: "sections", href: "#experience", keywords: ["experiencia", "trabalho", "carreira", "basis", "siad"] },
-  { id: "projects", title: "Projetos", description: "14+ projetos fullstack, mobile, IA", category: "sections", href: "#projects", keywords: ["projetos", "projects", "portfolio", "cases"] },
+  { id: "projects", title: "Projetos", description: "15 projetos fullstack, mobile, IA", category: "sections", href: "#projects", keywords: ["projetos", "projects", "portfolio", "cases"] },
   { id: "skills", title: "Habilidades", description: "71+ tecnologias organizadas por categoria", category: "sections", href: "#skills", keywords: ["habilidades", "skills", "tecnologias", "stack"] },
   { id: "certifications", title: "Certificações", description: "8+ certificações verificadas + estudos contínuos", category: "sections", href: "#certifications", keywords: ["certificacoes", "certificados", "cursos", "udemy"] },
   { id: "contact", title: "Contato", description: "Email, WhatsApp, LinkedIn, GitHub, formulário", category: "sections", href: "#contact", keywords: ["contato", "contact", "email", "whatsapp", "linkedin"] },

@@ -94,7 +94,7 @@ export function Skills() {
   ) / totalSkills;
 
   return (
-    <section id="skills" className="section" aria-labelledby="skills-heading">
+    <section id="skills" className="section overflow-x-clip" aria-labelledby="skills-heading">
       <div className="container">
         <ScrollReveal className="text-center mb-12">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent-primary-dim)] text-[var(--accent-primary)] text-sm font-medium border border-[var(--accent-primary)]/30 mb-4">
@@ -102,10 +102,10 @@ export function Skills() {
             Habilidades Técnicas
           </span>
           <h2 id="skills-heading" className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--fg-primary)] mb-4">
-            <span className="text-[var(--accent-primary)]">{totalSkills}+ tecnologias</span> dominadas em profundidade
+            <span className="text-[var(--accent-primary)]">Tecnologias</span> com que trabalho e estudo
           </h2>
           <p className="text-lg md:text-xl text-[var(--fg-secondary)] max-w-3xl mx-auto">
-            Proficiência medida em escala 1-5 (Especialista), com anos de experiência e projetos relacionados.
+            Proficiência em escala 1–5, com anos de experiência e projetos relacionados. Os itens de IA estão em especialização em andamento.
           </p>
         </ScrollReveal>
 
@@ -163,17 +163,17 @@ export function Skills() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="card p-6 text-center group">
               <div className="font-display text-4xl md:text-5xl font-bold bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] bg-clip-text text-transparent mb-1">
-                {totalSkills}+
+                {totalSkills}
               </div>
               <div className="text-[var(--fg-secondary)] font-medium">Tecnologias</div>
-              <div className="text-xs text-[var(--fg-muted)] mt-1">Listadas no LinkedIn</div>
+              <div className="text-xs text-[var(--fg-muted)] mt-1">Trabalho e estudo</div>
             </div>
             <div className="card p-6 text-center group">
               <div className="font-display text-4xl md:text-5xl font-bold bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] bg-clip-text text-transparent mb-1">
                 {avgProficiency.toFixed(1)}
               </div>
               <div className="text-[var(--fg-secondary)] font-medium">Proficiência Média</div>
-              <div className="text-xs text-[var(--fg-muted)] mt-1">Escala 1-5 (Especialista)</div>
+              <div className="text-xs text-[var(--fg-muted)] mt-1">Escala 1–5</div>
             </div>
             <div className="card p-6 text-center group">
               <div className="font-display text-4xl md:text-5xl font-bold bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] bg-clip-text text-transparent mb-1">
@@ -184,7 +184,7 @@ export function Skills() {
             </div>
             <div className="card p-6 text-center group">
               <div className="font-display text-4xl md:text-5xl font-bold bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] bg-clip-text text-transparent mb-1">
-                {projects.length}+
+                {projects.length}
               </div>
               <div className="text-[var(--fg-secondary)] font-medium">Projetos Relacionados</div>
               <div className="text-xs text-[var(--fg-muted)] mt-1">Cross-referenciados</div>
@@ -230,7 +230,7 @@ export function Skills() {
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: skillIndex * 0.03, duration: 0.3 }}
                             className={cn(
-                              "group relative p-4 rounded-lg transition-all",
+                              "group relative p-4 rounded-lg transition-all min-w-0 overflow-hidden",
                               selectedSkill === skill.name 
                                 ? "bg-[var(--accent-primary-dim)] border border-[var(--accent-primary)]/30" 
                                 : "bg-[var(--bg-tertiary)]/50 hover:bg-[var(--bg-tertiary)] border border-transparent"
@@ -247,16 +247,19 @@ export function Skills() {
                             }}
                           >
                             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                              <div className="flex items-center gap-3 flex-1 min-w-0 cursor-pointer">
+                              <div className="flex items-center gap-3 flex-1 min-w-0 cursor-pointer overflow-hidden">
                                 <div className="flex items-center gap-2">
                                   <div className={cn(
                                     "w-2 h-2 rounded-full",
                                     skill.level >= 4 ? "bg-[var(--accent-primary)]" : "bg-[var(--fg-muted)]"
                                   )} aria-hidden="true" />
                                   <span className="font-medium text-[var(--fg-primary)] truncate">{skill.name}</span>
+                                  {skill.studying && (
+                                    <Badge variant="secondary" className="text-[10px] whitespace-nowrap">em especialização</Badge>
+                                  )}
                                 </div>
                                 <div className="flex items-center gap-1 text-xs text-[var(--fg-muted)]">
-                                  <span className="font-mono">{skill.years} anos</span>
+                                  <span className="font-mono">{skill.years === 1 ? "1 ano" : `${String(skill.years).replace(".", ",")} anos`}</span>
                                   <span aria-hidden="true">·</span>
                                   <span>{skill.level}/5</span>
                                 </div>
