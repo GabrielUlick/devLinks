@@ -21,7 +21,8 @@
             "ai-langchain-agents",
             "integravisa",
             "pico"
-          ]
+          ],
+          "nameEn": "React"
         },
         {
           "name": "Next.js",
@@ -38,7 +39,8 @@
             "ai-prompt-engineering",
             "integravisa",
             "pico"
-          ]
+          ],
+          "nameEn": "Next.js"
         },
         {
           "name": "Angular",
@@ -49,7 +51,8 @@
             "basis-intern",
             "fou-events",
             "academic-control"
-          ]
+          ],
+          "nameEn": "Angular"
         },
         {
           "name": "TypeScript",
@@ -57,7 +60,8 @@
           "years": 3,
           "projects": [
             "all"
-          ]
+          ],
+          "nameEn": "TypeScript"
         },
         {
           "name": "JavaScript",
@@ -68,7 +72,8 @@
             "cep-api-search",
             "crud-animal",
             "siad-landing"
-          ]
+          ],
+          "nameEn": "JavaScript"
         },
         {
           "name": "Tailwind CSS",
@@ -82,7 +87,8 @@
             "portfolio",
             "integravisa",
             "pico"
-          ]
+          ],
+          "nameEn": "Tailwind CSS"
         },
         {
           "name": "shadcn/ui",
@@ -91,7 +97,8 @@
           "projects": [
             "integravisa",
             "portfolio"
-          ]
+          ],
+          "nameEn": "shadcn/ui"
         },
         {
           "name": "HTML5/CSS3",
@@ -100,7 +107,8 @@
           "projects": [
             "pokemon-listing",
             "portfolio"
-          ]
+          ],
+          "nameEn": "HTML5/CSS3"
         },
         {
           "name": "Framer Motion",
@@ -109,7 +117,8 @@
           "projects": [
             "siad-landing",
             "portfolio"
-          ]
+          ],
+          "nameEn": "Framer Motion"
         },
         {
           "name": "Mapbox GL JS",
@@ -117,7 +126,8 @@
           "years": 1,
           "projects": [
             "fou-events"
-          ]
+          ],
+          "nameEn": "Mapbox GL JS"
         },
         {
           "name": "Angular Material",
@@ -126,7 +136,8 @@
           "projects": [
             "academic-control",
             "basis-junior"
-          ]
+          ],
+          "nameEn": "Angular Material"
         }
       ]
     },
@@ -149,7 +160,8 @@
             "fou-events",
             "pedido-perfeito",
             "academic-control"
-          ]
+          ],
+          "nameEn": "Java"
         },
         {
           "name": "Spring Boot",
@@ -162,7 +174,8 @@
             "harpia-ecommerce",
             "fou-events",
             "pedido-perfeito"
-          ]
+          ],
+          "nameEn": "Spring Boot"
         },
         {
           "name": "Node.js",
@@ -175,7 +188,8 @@
             "cep-api-search",
             "ai-rag-chatbot",
             "ai-langchain-agents"
-          ]
+          ],
+          "nameEn": "Node.js"
         },
         {
           "name": "TypeScript (Backend)",
@@ -186,7 +200,8 @@
             "ai-rag-chatbot",
             "ai-langchain-agents",
             "ai-mcp-integration"
-          ]
+          ],
+          "nameEn": "TypeScript (Backend)"
         },
         {
           "name": "Go (Golang)",
@@ -194,7 +209,8 @@
           "years": 1,
           "projects": [
             "academic-control"
-          ]
+          ],
+          "nameEn": "Go (Golang)"
         },
         {
           "name": "Python",
@@ -206,7 +222,8 @@
             "ai-langchain-agents",
             "ai-mcp-integration",
             "ai-prompt-engineering"
-          ]
+          ],
+          "nameEn": "Python"
         },
         {
           "name": "REST APIs",
@@ -214,13 +231,15 @@
           "years": 3,
           "projects": [
             "all backend projects"
-          ]
+          ],
+          "nameEn": "REST APIs"
         },
         {
           "name": "GraphQL",
           "level": 3,
           "years": 1,
-          "projects": []
+          "projects": [],
+          "nameEn": "GraphQL"
         },
         {
           "name": "Microsserviços",
@@ -229,7 +248,8 @@
           "projects": [
             "basis-junior",
             "siad"
-          ]
+          ],
+          "nameEn": "Microservices"
         },
         {
           "name": "JWT/OAuth",
@@ -238,7 +258,8 @@
           "projects": [
             "harpia-ecommerce",
             "fou-events"
-          ]
+          ],
+          "nameEn": "JWT/OAuth"
         },
         {
           "name": "Swagger/OpenAPI",
@@ -247,7 +268,8 @@
           "projects": [
             "harpia-ecommerce",
             "siad"
-          ]
+          ],
+          "nameEn": "Swagger/OpenAPI"
         }
       ]
     },
@@ -267,7 +289,8 @@
             "fou-events",
             "crud-animal",
             "academic-control"
-          ]
+          ],
+          "nameEn": "React Native"
         },
         {
           "name": "Expo",
@@ -276,7 +299,8 @@
           "projects": [
             "crud-animal",
             "academic-control"
-          ]
+          ],
+          "nameEn": "Expo"
         },
         {
           "name": "Kotlin",
@@ -284,7 +308,8 @@
           "years": 1,
           "projects": [
             "fou-events"
-          ]
+          ],
+          "nameEn": "Kotlin"
         },
         {
           "name": "Jetpack Compose",
@@ -292,7 +317,8 @@
           "years": 1,
           "projects": [
             "fou-events"
-          ]
+          ],
+          "nameEn": "Jetpack Compose"
         },
         {
           "name": "SQLite (Mobile)",
@@ -302,7 +328,8 @@
             "siad",
             "crud-animal",
             "pico"
-          ]
+          ],
+          "nameEn": "SQLite (Mobile)"
         },
         {
           "name": "Offline-First",
@@ -312,7 +339,8 @@
             "siad",
             "crud-animal",
             "pico"
-          ]
+          ],
+          "nameEn": "Offline-First"
         },
         {
           "name": "Firebase",
@@ -320,7 +348,8 @@
           "years": 1,
           "projects": [
             "siad"
-          ]
+          ],
+          "nameEn": "Firebase"
         }
       ]
     },
@@ -342,7 +371,8 @@
             "escopo",
             "pedido-perfeito",
             "pico"
-          ]
+          ],
+          "nameEn": "PostgreSQL"
         },
         {
           "name": "MySQL",
@@ -350,7 +380,8 @@
           "years": 2,
           "projects": [
             "siad"
-          ]
+          ],
+          "nameEn": "MySQL"
         },
         {
           "name": "Microsoft SQL Server",
@@ -359,19 +390,22 @@
           "projects": [
             "basis-junior",
             "basis-intern"
-          ]
+          ],
+          "nameEn": "Microsoft SQL Server"
         },
         {
           "name": "MongoDB",
           "level": 3,
           "years": 1,
-          "projects": []
+          "projects": [],
+          "nameEn": "MongoDB"
         },
         {
           "name": "Redis",
           "level": 3,
           "years": 1,
-          "projects": []
+          "projects": [],
+          "nameEn": "Redis"
         },
         {
           "name": "SQLite",
@@ -382,7 +416,8 @@
             "crud-animal",
             "academic-control",
             "pico"
-          ]
+          ],
+          "nameEn": "SQLite"
         },
         {
           "name": "Cloud Firestore",
@@ -390,7 +425,8 @@
           "years": 1,
           "projects": [
             "siad"
-          ]
+          ],
+          "nameEn": "Cloud Firestore"
         },
         {
           "name": "Hibernate/JPA",
@@ -399,7 +435,8 @@
           "projects": [
             "basis-junior",
             "harpia-ecommerce"
-          ]
+          ],
+          "nameEn": "Hibernate/JPA"
         },
         {
           "name": "GORM (Go)",
@@ -407,7 +444,8 @@
           "years": 1,
           "projects": [
             "academic-control"
-          ]
+          ],
+          "nameEn": "GORM (Go)"
         },
         {
           "name": "TypeORM",
@@ -415,7 +453,8 @@
           "years": 1,
           "projects": [
             "escopo"
-          ]
+          ],
+          "nameEn": "TypeORM"
         },
         {
           "name": "Prisma ORM",
@@ -423,7 +462,8 @@
           "years": 1,
           "projects": [
             "pico"
-          ]
+          ],
+          "nameEn": "Prisma ORM"
         }
       ]
     },
@@ -442,7 +482,8 @@
             "basis-junior",
             "basis-intern",
             "pedido-perfeito"
-          ]
+          ],
+          "nameEn": "RabbitMQ"
         },
         {
           "name": "Apache Kafka",
@@ -450,7 +491,8 @@
           "years": 1,
           "projects": [
             "certification"
-          ]
+          ],
+          "nameEn": "Apache Kafka"
         },
         {
           "name": "WebSocket",
@@ -458,7 +500,8 @@
           "years": 1,
           "projects": [
             "pedido-perfeito"
-          ]
+          ],
+          "nameEn": "WebSocket"
         }
       ]
     },
@@ -481,7 +524,8 @@
             "pedido-perfeito",
             "portfolio",
             "pico"
-          ]
+          ],
+          "nameEn": "Docker"
         },
         {
           "name": "Docker Compose",
@@ -492,7 +536,8 @@
             "fou-events",
             "academic-control",
             "portfolio"
-          ]
+          ],
+          "nameEn": "Docker Compose"
         },
         {
           "name": "AWS (Lambda, CloudWatch, S3, EC2)",
@@ -500,7 +545,8 @@
           "years": 3,
           "projects": [
             "certification"
-          ]
+          ],
+          "nameEn": "AWS (Lambda, CloudWatch, S3, EC2)"
         },
         {
           "name": "CI/CD (GitHub Actions)",
@@ -512,7 +558,8 @@
             "siad",
             "portfolio",
             "ai-prompt-engineering"
-          ]
+          ],
+          "nameEn": "CI/CD (GitHub Actions)"
         },
         {
           "name": "Vercel",
@@ -525,7 +572,8 @@
             "patient-registration",
             "cep-api-search",
             "portfolio"
-          ]
+          ],
+          "nameEn": "Vercel"
         },
         {
           "name": "Nginx",
@@ -533,7 +581,8 @@
           "years": 1,
           "projects": [
             "academic-control"
-          ]
+          ],
+          "nameEn": "Nginx"
         },
         {
           "name": "Linux/Shell",
@@ -543,7 +592,8 @@
             "topbrands",
             "vulpe",
             "all projects"
-          ]
+          ],
+          "nameEn": "Linux/Shell"
         }
       ]
     },
@@ -563,7 +613,8 @@
             "basis-intern",
             "harpia-ecommerce",
             "pedido-perfeito"
-          ]
+          ],
+          "nameEn": "JUnit 5"
         },
         {
           "name": "Mockito",
@@ -574,7 +625,8 @@
             "basis-intern",
             "harpia-ecommerce",
             "pedido-perfeito"
-          ]
+          ],
+          "nameEn": "Mockito"
         },
         {
           "name": "Vitest",
@@ -583,7 +635,8 @@
           "projects": [
             "harpia-ecommerce",
             "portfolio"
-          ]
+          ],
+          "nameEn": "Vitest"
         },
         {
           "name": "React Testing Library",
@@ -592,7 +645,8 @@
           "projects": [
             "harpia-ecommerce",
             "portfolio"
-          ]
+          ],
+          "nameEn": "React Testing Library"
         },
         {
           "name": "Testes de Integração",
@@ -601,13 +655,15 @@
           "projects": [
             "basis-junior",
             "harpia-ecommerce"
-          ]
+          ],
+          "nameEn": "Integration Testing"
         },
         {
           "name": "Testes E2E",
           "level": 2,
           "years": 0.5,
-          "projects": []
+          "projects": [],
+          "nameEn": "E2E Testing"
         }
       ]
     },
@@ -627,7 +683,8 @@
             "ai-langchain-agents",
             "ai-prompt-engineering"
           ],
-          "studying": true
+          "studying": true,
+          "nameEn": "RAG (Retrieval-Augmented Generation)"
         },
         {
           "name": "LangChain",
@@ -638,7 +695,8 @@
             "ai-langchain-agents",
             "ai-prompt-engineering"
           ],
-          "studying": true
+          "studying": true,
+          "nameEn": "LangChain"
         },
         {
           "name": "LangGraph",
@@ -647,7 +705,8 @@
           "projects": [
             "ai-langchain-agents"
           ],
-          "studying": true
+          "studying": true,
+          "nameEn": "LangGraph"
         },
         {
           "name": "LLMs (GPT-4o, Claude)",
@@ -659,7 +718,8 @@
             "ai-mcp-integration",
             "ai-prompt-engineering"
           ],
-          "studying": true
+          "studying": true,
+          "nameEn": "LLMs (GPT-4o, Claude)"
         },
         {
           "name": "Embeddings & Vector Search",
@@ -669,7 +729,8 @@
             "ai-rag-chatbot",
             "ai-langchain-agents"
           ],
-          "studying": true
+          "studying": true,
+          "nameEn": "Embeddings & Vector Search"
         },
         {
           "name": "MCP (Model Context Protocol)",
@@ -678,7 +739,8 @@
           "projects": [
             "ai-mcp-integration"
           ],
-          "studying": true
+          "studying": true,
+          "nameEn": "MCP (Model Context Protocol)"
         },
         {
           "name": "Engenharia de Prompts",
@@ -689,7 +751,8 @@
             "ai-rag-chatbot",
             "ai-langchain-agents"
           ],
-          "studying": true
+          "studying": true,
+          "nameEn": "Prompt Engineering"
         },
         {
           "name": "Agentes de IA",
@@ -698,7 +761,8 @@
           "projects": [
             "ai-langchain-agents"
           ],
-          "studying": true
+          "studying": true,
+          "nameEn": "AI Agents"
         },
         {
           "name": "LLMOps / Observabilidade",
@@ -708,7 +772,8 @@
             "ai-prompt-engineering",
             "ai-rag-chatbot"
           ],
-          "studying": true
+          "studying": true,
+          "nameEn": "LLMOps / Observability"
         },
         {
           "name": "Avaliação de Prompts (PromptFoo)",
@@ -717,7 +782,8 @@
           "projects": [
             "ai-prompt-engineering"
           ],
-          "studying": true
+          "studying": true,
+          "nameEn": "Prompt Evaluation (PromptFoo)"
         }
       ]
     },
@@ -734,7 +800,8 @@
           "years": 3,
           "projects": [
             "all professional"
-          ]
+          ],
+          "nameEn": "Agile Methodologies (Scrum/Kanban)"
         },
         {
           "name": "Code Review",
@@ -744,7 +811,8 @@
             "basis-junior",
             "escopo",
             "siad"
-          ]
+          ],
+          "nameEn": "Code Review"
         },
         {
           "name": "Mentoria/Onboarding",
@@ -754,7 +822,8 @@
             "basis-junior",
             "basis-intern",
             "siad"
-          ]
+          ],
+          "nameEn": "Mentoring/Onboarding"
         },
         {
           "name": "Análise de Requisitos",
@@ -765,7 +834,8 @@
             "siad",
             "escopo",
             "harpia-ecommerce"
-          ]
+          ],
+          "nameEn": "Requirements Analysis"
         },
         {
           "name": "Arquitetura de Software",
@@ -776,7 +846,8 @@
             "integravisa",
             "fou-events",
             "pedido-perfeito"
-          ]
+          ],
+          "nameEn": "Software Architecture"
         },
         {
           "name": "Comunicação Técnica",
@@ -784,7 +855,8 @@
           "years": 3,
           "projects": [
             "all"
-          ]
+          ],
+          "nameEn": "Technical Communication"
         },
         {
           "name": "Inglês Técnico (B1)",
@@ -793,7 +865,8 @@
           "projects": [
             "ai projects",
             "documentation"
-          ]
+          ],
+          "nameEn": "Technical English (B1)"
         },
         {
           "name": "Resolução de Problemas",
@@ -801,7 +874,8 @@
           "years": 3,
           "projects": [
             "all"
-          ]
+          ],
+          "nameEn": "Problem Solving"
         }
       ]
     }
@@ -812,5 +886,12 @@
     "3": "Pleno - Implementa de forma autônoma, boas práticas",
     "4": "Sênior - Domínio profundo, arquitetura, mentoria",
     "5": "Especialista - Referência técnica, inovação, comunidade"
+  },
+  "proficiencyScaleEn": {
+    "1": "Beginner - Basic knowledge, needs guidance",
+    "2": "Junior - Can implement with supervision",
+    "3": "Mid-level - Implements autonomously, best practices",
+    "4": "Senior - Deep mastery, architecture, mentoring",
+    "5": "Specialist - Technical reference, innovation, community"
   }
 }
