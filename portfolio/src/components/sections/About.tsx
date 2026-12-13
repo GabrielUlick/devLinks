@@ -102,7 +102,7 @@ export function About() {
                     <div className="mt-4 p-4 bg-[var(--bg-tertiary)] rounded-lg border border-[var(--border-subtle)]">
                       <h5 className="font-medium text-[var(--fg-primary)] mb-1">{edu.tcc.title}</h5>
                       <p className="text-sm text-[var(--fg-secondary)]">{pick(language, edu.tcc.description, edu.tcc.descriptionEn)}</p>
-                      <p className="mt-2 text-sm text-[var(--accent-primary)] font-medium">{pick(language, edu.tcc.grade, edu.tcc.gradeEn)} · {parseContentDate(edu.tcc.date).toLocaleDateString(locale)}</p>
+                      <p className="mt-2 text-sm text-[var(--accent-primary)] font-medium">{pick(language, edu.tcc.grade, edu.tcc.gradeEn)} · {parseContentDate(edu.tcc.date).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}</p>
                     </div>
                   )}
                   {edu.activities && edu.activities.length > 0 && (
