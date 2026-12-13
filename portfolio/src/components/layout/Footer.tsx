@@ -152,16 +152,6 @@ export function Footer() {
                 <GitBranch className="h-4 w-4" aria-hidden="true" />
                 <span>{t.footer.viewGithubRepos}</span>
               </Link>
-              <Link
-                href={personal.devlinks}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-[var(--fg-secondary)] hover:text-[var(--accent-primary)] transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] rounded px-1.5 py-1"
-                onClick={() => trackExternalLinkClick(personal.devlinks, "DevLinks Antigo")}
-              >
-                <Globe className="h-4 w-4" aria-hidden="true" />
-                <span>{t.footer.devlinksPrevious}</span>
-              </Link>
             </div>
           </div>
         </div>

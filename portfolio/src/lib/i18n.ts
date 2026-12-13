@@ -232,7 +232,6 @@ export interface Dictionary {
     resourcesTitle: string;
     downloadCvPdf: string;
     viewGithubRepos: string;
-    devlinksPrevious: string;
     rightsReserved: string;
     builtWith: string;
     builtWithLong: string;
@@ -532,7 +531,6 @@ const ptBR: Dictionary = {
     resourcesTitle: "Recursos",
     downloadCvPdf: "Baixar CV (PDF)",
     viewGithubRepos: "Ver repositórios no GitHub",
-    devlinksPrevious: "DevLinks (versão anterior)",
     rightsReserved: "Todos os direitos reservados.",
     builtWith: "Feito com Next.js 15",
     builtWithLong: "Desenvolvido com Next.js 15, TypeScript, Tailwind CSS v4 e Framer Motion. Hospedado na Vercel.",
@@ -854,7 +852,6 @@ const en: Dictionary = {
     resourcesTitle: "Resources",
     downloadCvPdf: "Download CV (PDF)",
     viewGithubRepos: "View GitHub repositories",
-    devlinksPrevious: "DevLinks (previous version)",
     rightsReserved: "All rights reserved.",
     builtWith: "Built with Next.js 15",
     builtWithLong: "Built with Next.js 15, TypeScript, Tailwind CSS v4, and Framer Motion. Hosted on Vercel.",
