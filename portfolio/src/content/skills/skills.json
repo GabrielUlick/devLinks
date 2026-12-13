@@ -709,7 +709,7 @@
           "nameEn": "LangGraph"
         },
         {
-          "name": "LLMs (GPT-4o, Claude)",
+          "name": "LLMs (integração via APIs)",
           "level": 2,
           "years": 1,
           "projects": [
@@ -719,7 +719,7 @@
             "ai-prompt-engineering"
           ],
           "studying": true,
-          "nameEn": "LLMs (GPT-4o, Claude)"
+          "nameEn": "LLMs (API integration)"
         },
         {
           "name": "Embeddings & Vector Search",
