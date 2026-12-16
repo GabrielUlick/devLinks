@@ -300,7 +300,7 @@ const ptBR: Dictionary = {
   },
   header: {
     available: "Disponível para oportunidades",
-    bannerDetail: "Início imediato | Remoto (Brasil) | CLT/PJ",
+    bannerDetail: "Remoto (Brasil) | CLT/PJ",
     talkToMe: "Falar comigo",
     quickActions: "Ações rápidas",
     mainNav: "Navegação principal",
@@ -621,7 +621,7 @@ const en: Dictionary = {
   },
   header: {
     available: "Available for opportunities",
-    bannerDetail: "Immediate start | Remote (Brazil) | CLT/PJ",
+    bannerDetail: "Remote (Brazil) | CLT/PJ",
     talkToMe: "Talk to me",
     quickActions: "Quick actions",
     mainNav: "Main navigation",
