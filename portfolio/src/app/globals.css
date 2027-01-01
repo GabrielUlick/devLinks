@@ -2075,3 +2075,75 @@ body {
 .recruiter-banner-inner {
   padding-block: 0.625rem;
 }
+@media (max-width: 767px) {
+  /* Mobile portrait: use the full width and move the floating cards
+     below the photo so they never cover the face. */
+  .hero-portrait-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    width: 100%;
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .hero-portrait-wrap::before {
+    display: none;
+  }
+
+  .hero-portrait-index {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .hero-portrait-frame {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    aspect-ratio: 1 / 0.92;
+  }
+
+  .hero-portrait {
+    object-position: center 18%;
+  }
+
+  .hero-caption {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 0.2rem;
+  }
+
+  .hero-tech-card {
+    position: static;
+    min-width: 0;
+    animation: none;
+    transform: none;
+  }
+
+  .hero-tech-card-backend {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .hero-tech-card-frontend {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  .hero-tech-card-cloud {
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  .hero-role-card {
+    position: static;
+    grid-column: 2;
+    grid-row: 5;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    padding: 0.72rem 0.82rem;
+    transform: none;
+  }
+}
